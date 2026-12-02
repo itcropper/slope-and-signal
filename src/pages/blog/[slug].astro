@@ -1,0 +1,29 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const d = post.data;
+const fmt = (x: Date) => x.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const path = `/blog/${post.id}/`;
+const jsonld = {
+  '@context': 'https://schema.org', '@type': 'BlogPosting',
+  headline: d.title, description: d.description,
+  datePublished: d.pubDate.toISOString(), dateModified: (d.updatedDate ?? d.pubDate).toISOString(),
+  author: { '@type': 'Person', name: 'Ian' },
+  publisher: { '@type': 'Organization', name: 'Slope & Signal' },
+  mainEntityOfPage: new URL(path, Astro.site).href,
+};
+---
+<Base title={`${d.title} | Slope & Signal`} description={d.description} path={path} type="article" jsonld={jsonld}>
+  <article>
+    <h1>{d.title}</h1>
+    <p class="meta">{fmt(d.pubDate)}{d.updatedDate && ` · Updated ${fmt(d.updatedDate)}`}</p>
+    <Content />
+  </article>
+  <div class="cta"><strong>Want this kind of digging on your funnel?</strong><br>A one-week growth audit finds where you leak and what to fix first.<br><a href="/#contact">Start an audit</a></div>
+</Base>
