@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!--ARTIFACT-START-->
-<title>Growth Check | Slope &amp; Signal</title>
+<title>Free Checkup | Slope &amp; Signal</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="A two-minute growth check for online stores and software companies. Answer ten questions, get a score and the three places to look first.">
+<meta name="description" content="A free two-minute growth checkup for online stores and software companies. Answer ten questions, get a score and the three places to look first.">
 <link rel="canonical" href="https://slopeandsignal.com/growth-check/">
 <meta name="theme-color" content="#eceef1">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Slope &amp; Signal">
-<meta property="og:title" content="The two-minute growth check">
+<meta property="og:title" content="The free two-minute growth checkup">
 <meta property="og:description" content="Ten questions, a score, and the three places your funnel probably leaks.">
 <meta property="og:url" content="https://slopeandsignal.com/growth-check/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -140,14 +140,14 @@ main{max-width:640px;margin:0 auto;padding-block:28px 50vh}
 <header class="top g">
   <div class="in">
     <a href="/">Slope <span class="amp">&amp;</span> Signal</a>
-    <span class="count" id="count" aria-live="polite">Growth check</span>
+    <span class="count" id="count" aria-live="polite">Free checkup</span>
   </div>
 </header>
 <div class="bar" aria-hidden="true"><i id="prog"></i></div>
 <p class="preview g" id="previewNote" hidden><b>Preview.</b> Answers stay in this tab and aren't saved anywhere.</p>
 
 <main class="g" id="log" aria-live="polite">
-  <noscript><p class="host">This growth check needs JavaScript. You can also email <a href="mailto:hello@slopeandsignal.com">hello@slopeandsignal.com</a> with a line about your business.</p></noscript>
+  <noscript><p class="host">This checkup needs JavaScript. You can also email <a href="mailto:hello@slopeandsignal.com">hello@slopeandsignal.com</a> with a line about your business.</p></noscript>
 </main>
 
 <script>
@@ -221,7 +221,7 @@ main{max-width:640px;margin:0 auto;padding-block:28px 50vh}
   // kind: choice | text | email | multi. Steps with main:true count toward progress.
   var STEPS = [
     { id:'who', kind:'choice',
-      ask: function(){ return ['Hey, I\'m Ian.', 'This growth check takes about two minutes. A few quick questions, then you get a score and what I\'d do first.', 'Are you here for you, or for your company?']; },
+      ask: function(){ return ['Hey, I\'m Ian.', 'This checkup takes about two minutes. A few quick questions, then you get a score and what I\'d do first.', 'Are you here for you, or for your company?']; },
       options: function(){ return [['me','For me'],['co','For my company']]; } },
 
     { id:'name', main:true, kind:'text', max:80,
@@ -535,7 +535,7 @@ main{max-width:640px;margin:0 auto;padding-block:28px 50vh}
       recommended_modules: mods, referrer: ref || null, utm: utm, quiz_version: VERSION
     });
     var wrap = el('section', 'turn after'); log.appendChild(wrap); markCurrent(wrap);
-    await hostSay(wrap, [isCo() ? 'Here\'s the growth check for ' + name() + '.' : 'Here\'s your growth check, ' + name() + '.']);
+    await hostSay(wrap, [isCo() ? 'Here\'s the checkup for ' + name() + '.' : 'Here\'s your checkup, ' + name() + '.']);
     var weakKeys = sc.weak.map(function(w){ return w.k; });
     var card = el('article', 'res say');
     card.innerHTML =
