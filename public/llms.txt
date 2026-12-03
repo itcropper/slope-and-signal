@@ -8,5 +8,6 @@ Plans are flat fees with no retainer: a $100 focus session (one 25-minute call),
 
 - [Home](https://slopeandsignal.com/): what a growth audit covers, the audit modules, pricing, FAQ and a contact form.
 - [Free growth checkup](https://slopeandsignal.com/growth-check/): about ten questions, then a score across five areas, the first three things to fix and a suggested plan.
+- [Sample growth audit report](https://slopeandsignal.com/sample/): a worked example for a made-up online store, showing the funnel report, ranked next steps and a sized test.
 - [Pricing](https://slopeandsignal.com/#price): the five plans and what each includes.
 - [FAQ](https://slopeandsignal.com/#faq): who it's for, what you provide, what you get, data safety and how fast work can start.

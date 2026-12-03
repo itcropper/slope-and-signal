@@ -176,6 +176,15 @@ main{max-width:640px;margin:0 auto;padding-block:28px 50vh}
 .rev .chip{font-size:14px;padding:7px 13px;text-transform:none;letter-spacing:0}
 .actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 
+.about-checkup{border-top:1.5px solid var(--line);padding-block:48px 72px}
+.about-checkup .ac{max-width:640px;margin:0 auto}
+.about-checkup h2{font-size:24px;line-height:1.15;margin:0 0 12px}
+.about-checkup h3{font-size:17px;margin:22px 0 8px}
+.about-checkup p,.about-checkup li{color:var(--mut);font-size:16px}
+.about-checkup ul{padding-left:20px;margin:0 0 18px}
+.about-checkup li{margin:0 0 6px}
+.about-checkup b{color:var(--ink)}
+
 @media (prefers-reduced-motion: reduce){
   .say{animation:none;opacity:1;transform:none}
   .typing i{animation:none;opacity:.6}
@@ -198,6 +207,23 @@ main{max-width:640px;margin:0 auto;padding-block:28px 50vh}
 <main class="g" id="log" aria-live="polite">
   <noscript><p class="host">This checkup needs JavaScript. You can also <a href="/#contact">use the contact form</a> and tell me about your business.</p></noscript>
 </main>
+
+<section class="about-checkup g" aria-labelledby="ac-h">
+  <div class="ac">
+    <h2 id="ac-h">What the free growth checkup covers</h2>
+    <p>It's a two-minute chat, about ten questions, for online stores and software startups. At the end you get a score from 0 to 100 across five areas, the three things I'd fix first, and the plan I'd suggest.</p>
+    <h3>The five areas</h3>
+    <ul>
+      <li><b>Measurement:</b> whether you know your main number and would notice if it dropped.</li>
+      <li><b>Testing:</b> how you decide whether a change worked.</li>
+      <li><b>Path to purchase, or activation:</b> where shoppers give up, or whether new users reach the thing that makes your product worth it.</li>
+      <li><b>Repeat customers, or retention:</b> how many people come back.</li>
+      <li><b>Speed to ship:</b> how fast a small change can go live.</li>
+    </ul>
+    <p>Your answers, name and email are saved so I can see your results if you ask for help. I don't sell or share them.</p>
+    <p>Want to see what a full audit looks like? Here's <a href="/sample/">a sample report</a>, or you can <a href="/#contact">tell me what you want to fix</a>.</p>
+  </div>
+</section>
 
 <script>
 (function(){
@@ -928,7 +954,7 @@ main{max-width:640px;margin:0 auto;padding-block:28px 50vh}
         : '<p class="why">25 minutes on your ' + esc(metricLower()) + '. We both come prepared.</p>') +
       '<p class="why">' + esc(why) + '</p>' +
       (base ? '<p class="fine" style="font-size:15px">For scale: a 10% lift on ' + base.toLocaleString('en-US') + ' ' + unit() + ' a month is ' + (base / 10).toLocaleString('en-US') + ' more every month.</p>' : '') +
-      '<p>' + esc(gives) + '</p>' +
+      '<p>' + esc(gives) + (plan.id === 'focus' ? '' : ' <a href="/sample/?src=checkup" target="_blank" rel="noopener">See a sample report</a>') + '</p>' +
       (FOUNDING_LINE ? '<p><b>' + esc(FOUNDING_LINE) + '</b></p>' : '') +
       (plan.id === 'focus' && (GUARANTEE_LINE || CREDIT_LINE) ? '<p>' + esc([GUARANTEE_LINE, CREDIT_LINE].filter(Boolean).join(' ')) + '</p>' : '') +
       '<div class="ctas"></div>';

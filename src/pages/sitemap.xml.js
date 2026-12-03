@@ -2,8 +2,9 @@ import { getCollection } from 'astro:content';
 // Every public page. Update lastmod when a page's content changes meaningfully, not on every build.
 // Keep shared-result links (#r=) and ?src= variants out.
 const STATIC = [
-  { path: '/', lastmod: '2026-12-03' },
-  { path: '/growth-check/', lastmod: '2026-12-03' },
+  { path: '/', lastmod: '2026-12-04' },
+  { path: '/growth-check/', lastmod: '2026-12-04' },
+  { path: '/sample/', lastmod: '2026-12-04' },
 ];
 export async function GET({ site }) {
   const posts = await getCollection('blog', ({ data }) => !data.draft);

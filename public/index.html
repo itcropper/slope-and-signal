@@ -322,6 +322,12 @@ a{color:inherit}
 .about .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:40px}
 @media (max-width:800px){.about .grid{grid-template-columns:1fr}}
 .about p{font-size:clamp(19px,1.8vw,23px);line-height:1.4;margin:0 0 18px;max-width:46ch}
+.glance{display:grid;grid-template-columns:max-content 1fr;gap:8px 20px;margin:34px 0 0;padding-top:20px;border-top:2px solid var(--ink);font-size:16px;max-width:560px}
+.glance dt{font-weight:700;color:var(--mut)}
+.glance dt:first-child{grid-column:1/-1;color:var(--ink);font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.glance dt:first-child + dd{display:none}
+.glance dd{margin:0}
+@media (max-width:480px){.glance{grid-template-columns:1fr;gap:0}.glance dd{margin-bottom:8px}}
 
 /* faq */
 .faq{padding-block:90px 60px}
@@ -359,6 +365,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 .price .tier .tb:hover{background:#ff6a4f}
 .pnote a{color:var(--bg)}
 .pnote a:hover{color:var(--hot)}
+.smp{text-underline-offset:3px}.smp:hover{color:var(--hot)}
+.price .tier .smp{font-size:15px;color:#c9ccd3}
 .found{margin:14px 0 0;font-size:18px;font-weight:700;color:var(--bg)}
 
 /* contact form */
@@ -438,7 +446,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   <section class="mods g" id="modules">
     <div class="wrap">
       <p class="eyebrow">The menu</p>
-      <h2 class="up">The modules</h2>
+      <h2 class="up">Growth audit modules</h2>
       <ol class="list">
         <li class="item"><span class="n">01</span><h3>Funnel report</h3><p>Every step from first visit to purchase or signup, with the drop-off at each one.</p></li>
         <li class="item"><span class="n">02</span><h3>User flow review</h3><p>A walk through your key flows to find friction, confusion and dead ends.</p></li>
@@ -459,7 +467,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     <p class="eyebrow" id="how-h">How it works</p>
     <div class="cw"><article class="card" style="--n:0"><span class="num">01</span><h3>Take the free checkup</h3><p>Two minutes. You get a score across five areas, the first three things I'd fix, and the plan I'd suggest.</p></article></div>
     <div class="cw"><article class="card" style="--n:1"><span class="num">02</span><h3>Talk it through</h3><p>$100 for 25 minutes. You pick the focus, we both come prepared, and you leave with the first thing to try.</p></article></div>
-    <div class="cw"><article class="card" style="--n:2"><span class="num">03</span><h3>Go deeper, from $500</h3><p>A one-week audit when you want the full plan. I dig into your analytics, flows and data, then hand you a ranked list of fixes, each with an owner, a metric and a first step.</p></article></div>
+    <div class="cw"><article class="card" style="--n:2"><span class="num">03</span><h3>Go deeper, from $500</h3><p>A one-week audit when you want the full plan. I dig into your analytics, flows and data, then hand you a ranked list of fixes, each with an owner, a metric and a first step. <a class="smp" href="/sample/">See a sample report</a></p></article></div>
   </section>
 
   <section class="inline g" aria-label="Get started">
@@ -468,12 +476,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 
   <section class="price g" id="price">
     <div class="wrap">
-      <p class="eyebrow">Price</p>
-      <h2 class="up">Pick your depth</h2>
+      <p class="eyebrow">Pick your depth</p>
+      <h2 class="up">Growth audit pricing</h2>
       <div class="tiers">
         <article class="tier"><p class="tp">$100</p><h3>Focus session</h3><ul><li>One 25-minute call</li><li>You pick the focus, and we both come prepared</li><li>You leave with the first thing to try</li><li>If you don't leave with one thing worth trying, I'll refund it</li><li data-credit>Counts toward a bigger plan if you go further</li></ul><a class="btn tb" href="/?plan=focus#contact" data-plan="focus" data-cta="price-focus">Request a session</a></article>
         <article class="tier"><p class="tp">$250</p><h3>Snapshot</h3><ul><li>One module of your choice</li><li>Written findings</li><li>A 30-minute call to walk through them</li></ul><a class="btn tb" href="/?plan=snapshot#contact" data-plan="snapshot" data-cta="price-snapshot">Start with this</a></article>
-        <article class="tier"><p class="tp">$500</p><h3>Focused audit</h3><ul><li>Two modules of your choice</li><li>Ranked next steps</li><li>A 45-minute readout</li></ul><a class="btn tb" href="/?plan=focused#contact" data-plan="focused" data-cta="price-focused">Start with this</a></article>
+        <article class="tier"><p class="tp">$500</p><h3>Focused audit</h3><ul><li>Two modules of your choice</li><li>Ranked next steps</li><li>A 45-minute readout</li></ul><a class="smp" href="/sample/" data-cta="price-sample">See a sample report</a><a class="btn tb" href="/?plan=focused#contact" data-plan="focused" data-cta="price-focused">Start with this</a></article>
         <article class="tier top"><p class="tag">Recommended for 100 to 1,000 orders or signups a month</p><p class="tp">$1,000</p><h3>Full audit</h3><ul><li>Three modules of your choice</li><li>One week of digging</li><li>Kickoff, readout and ranked next steps</li></ul><a class="btn tb" href="/?plan=full#contact" data-plan="full" data-cta="price-full">Start with this</a></article>
         <article class="tier top"><p class="tag">Recommended for 1,000+ orders or signups a month</p><p class="tp">$2,500</p><h3>Full audit plus a month</h3><ul><li>Three modules of your choice</li><li>Kickoff, readout and ranked next steps</li><li>Four weekly check-ins while you ship the first fixes</li></ul><a class="btn tb" href="/?plan=month#contact" data-plan="month" data-cta="price-month">Start with this</a></article>
       </div>
@@ -487,16 +495,25 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
       <h2 class="up">Hi, I'm Ian</h2>
       <div>
         <!-- hook: headshot goes here once Ian sends it -->
-        <p>I've spent about 13 years building software, including leading growth and experimentation at TrainingPeaks, now part of Garmin. Most of that time has gone into A/B testing programs, product-led growth and the data that tells you whether any of it worked.</p>
+        <p>Slope &amp; Signal is a growth audit practice for online stores and software startups. I've spent about 13 years building software, including leading growth and experimentation at TrainingPeaks, now part of Garmin. Most of that time has gone into A/B testing programs, product-led growth and the data that tells you whether any of it worked.</p>
         <!-- hook: one or two career results from Ian go here -->
         <p>Slope &amp; Signal is how I bring that to teams that can't justify a full-time growth lead yet. Based in Southern Oregon, working with teams anywhere.</p>
+        <dl class="glance">
+          <dt>At a glance</dt><dd></dd>
+          <dt>What</dt><dd>Growth audits for online stores and software startups</dd>
+          <dt>Who it's for</dt><dd>Teams with traffic and data but no full-time growth lead</dd>
+          <dt>Turnaround</dt><dd>One week for a full audit</dd>
+          <dt>Price</dt><dd>Free checkup, then flat fees from $100 to $2,500</dd>
+          <dt>Where</dt><dd>Southern Oregon, working with teams anywhere</dd>
+          <dt>Started</dt><dd>2026</dd>
+        </dl>
       </div>
     </div>
   </section>
 
   <section class="faq g" id="faq">
     <div class="wrap">
-      <h2 class="up">Questions</h2>
+      <h2 class="up">Growth audit FAQ</h2>
       <details><summary>Who is the growth audit for?</summary><p>Startups and online stores that have traffic and data but no full-time growth lead to make sense of it.</p></details>
       <details><summary>What do I need to provide?</summary><p>For the $100 session, just a few lines on what you want to fix. For the Snapshot and up, read access to your analytics and store or product data, plus one kickoff call.</p></details>
       <details><summary>What happens on the $100 call?</summary><p>You tell me the one number you want to move. I look at your site before we talk. In 25 minutes we pick the first thing to try, and you leave with it written down. If it isn't worth it, I refund it.</p></details>
