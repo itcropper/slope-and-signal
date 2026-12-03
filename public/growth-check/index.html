@@ -122,6 +122,33 @@ main{max-width:640px;margin:0 auto;padding-block:28px 50vh}
 .play .num{color:var(--hot);font-weight:800;font-size:18px;line-height:1.35;font-variation-settings:"wdth" 62}
 .play .steps li div{display:grid;gap:4px}
 
+/* results v2 */
+.leak{margin:0;font-size:clamp(26px,4.8vw,40px);line-height:1.04;font-weight:800;font-variation-settings:"wdth" 84;max-width:22ch;text-wrap:balance}
+.qs{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+.qs li{font-size:19px;font-weight:650;line-height:1.3;padding-left:16px;border-left:3px solid var(--hot);max-width:42ch}
+.plan{gap:16px}
+.plan .pp{display:flex;align-items:baseline;gap:14px 18px;flex-wrap:wrap}
+.plan .pp b{font-size:clamp(56px,12vw,88px);line-height:.85;font-weight:900;letter-spacing:-.03em;color:var(--hot);font-variation-settings:"wdth" 70}
+.plan .pp h3{margin:0;font-size:clamp(24px,4.2vw,32px);font-weight:800;line-height:1;font-variation-settings:"wdth" 86}
+.plan p{margin:0;max-width:56ch}
+.plan .why{font-size:18px;font-weight:600}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.go.line{background:transparent;color:var(--ink);border:1.5px solid var(--ink);text-decoration:none;display:inline-block}
+.go.line:hover{background:var(--bg)}
+.go.hot:hover{background:#ff6a4f}
+.more{border:1.5px solid var(--line);border-radius:20px;background:var(--card);padding:18px clamp(18px,3.5vw,28px)}
+.more summary{cursor:pointer;font-weight:750;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.more summary::-webkit-details-marker{display:none}
+.more summary::after{content:"+";color:var(--hot);font-weight:900}
+.more[open] summary::after{content:"\2212"}
+.more .steps{margin-top:18px}
+.who{margin:0;font-size:15px;color:var(--mut)}
+.who b{color:var(--ink);font-weight:650}
+.who .ghost{font-size:14px;padding:0 4px}
+.flbl{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.planline{margin:0;font-weight:750;font-size:17px}
+.actions .ghost{text-decoration:underline}
+
 /* review card */
 .rev{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:clamp(18px,3.5vw,28px);display:grid;gap:16px}
 .rev label{display:grid;gap:4px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
@@ -153,7 +180,7 @@ main{max-width:640px;margin:0 auto;padding-block:28px 50vh}
 <p class="preview g" id="previewNote" hidden><b>Preview.</b> Answers stay in this tab and aren't saved anywhere.</p>
 
 <main class="g" id="log" aria-live="polite">
-  <noscript><p class="host">This checkup needs JavaScript. You can also email <a href="mailto:hello@slopeandsignal.com">hello@slopeandsignal.com</a> with a line about your business.</p></noscript>
+  <noscript><p class="host">This checkup needs JavaScript. You can also <a href="/#contact">use the contact form</a> and tell me about your business.</p></noscript>
 </main>
 
 <script>
@@ -161,7 +188,17 @@ main{max-width:640px;margin:0 auto;padding-block:28px 50vh}
   // ---- config: fill in after the Supabase project exists ----
   var SB_URL = 'https://cdbaztbdvjnfwoqofwem.supabase.co';   // bygone-dev project, ss_ tables
   var SB_KEY = 'sb_publishable_gw7J93HIngfCrAhiREykXw_3fKfpURd';   // publishable key (sb_publishable_...), safe to ship: the tables only accept inserts
-  var VERSION = 'growth-check-v1';
+  var VERSION = 'growth-check-v2';
+
+  // ---- hooks waiting on Ian: fill or flip these when he decides ----
+  var BOOKING_URL = '';     // booking link for the $100 focus session (Cal.com or Calendly)
+  var ALERTS_ON = false;    // true once new inquiries email Ian; the thank-you then promises one business day
+  var SOFT_CLOSE = true;    // keeps the "give these a shot first" lines Ian asked for; the audit suggests turning them off
+  var ROLE_Q = false;       // asks "What's your role?" after the first question (turns on rule R0 and the role lines)
+  var CHECKIN_Q = false;    // "Want me to check in once in three weeks?" needs the email service
+  var FOUNDING_LINE = 'My first five clients get 20% off in exchange for an honest testimonial.';   // founding-client offer on the plan card ('' hides it)
+  var GUARANTEE_LINE = 'If you don\'t leave with one thing worth trying, I\'ll refund it.';         // refund promise on the $100 plan card ('' hides it)
+  var CREDIT_LINE = 'The $100 counts toward a bigger plan if you go further.';                    // waiting on Ian's confirmation ('' hides it)
 
   var preview = !SB_URL || !SB_KEY;
   if (preview) document.getElementById('previewNote').hidden = false;
@@ -205,6 +242,7 @@ main{max-width:640px;margin:0 auto;padding-block:28px 50vh}
   var S = { id: uuid(), a: {} };
   var params = new URLSearchParams(location.search), utm = {};
   ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){ var v = params.get(k); if (v) utm[k] = v.slice(0, 120); });
+  if (params.get('src')) utm.src = params.get('src').slice(0, 40);
   var ref = (document.referrer || '').slice(0, 300);
 
   function name(){ return S.a.name || 'friend'; }
@@ -227,8 +265,13 @@ main{max-width:640px;margin:0 auto;padding-block:28px 50vh}
   // kind: choice | text | email | multi. Steps with main:true count toward progress.
   var STEPS = [
     { id:'who', kind:'choice',
-      ask: function(){ return ['Hey, I\'m Ian.', 'This checkup takes about two minutes. A few quick questions, then you get a score and what I\'d do first.', 'Are you here for you, or for your company?']; },
+      ask: function(){ return ['Hey, I\'m Ian.', 'Two minutes, then you get a score across five areas, the first three things I\'d fix, and the plan I\'d suggest.', 'Are you here for you, or for your company?']; },
       options: function(){ return [['me','For me'],['co','For my company']]; } },
+
+    { id:'role', kind:'choice', skip: function(){ return !ROLE_Q; },
+      ask: function(){ return ['What\'s your role?']; },
+      options: function(){ return [['founder','Founder or owner'],['marketing','Marketing or growth'],['product','Product or engineering'],['agency','Consultant or agency'],['learn','Just learning']]; },
+      ack: function(){ return null; } },
 
     { id:'name', main:true, kind:'text', max:80,
       placeholder: function(){ return isCo() ? 'Company name' : 'First name'; },
@@ -338,7 +381,6 @@ main{max-width:640px;margin:0 auto;padding-block:28px 50vh}
     { id:'email', kind:'email',
       ask: function(){ return [isCo() ? 'That\'s everything. The score for ' + name() + ' is ready.' : 'That\'s everything, ' + name() + '. Your score is ready.', 'What\'s the best email for you? Your results show up right here, and it\'s how I\'d reach you if you want help.']; } }
   ];
-  var MAIN_TOTAL = STEPS.filter(function(s){ return s.main; }).length;
 
   // ---- scoring ----
   function scores(){
@@ -358,7 +400,7 @@ main{max-width:640px;margin:0 auto;padding-block:28px 50vh}
       {k:'spd', label:'Speed to ship', v:spd}
     ];
     var overall = Math.round(areas.reduce(function(t,x){ return t + x.v; }, 0) / areas.length);
-    var weak = areas.slice().sort(function(x,y){ return x.v - y.v; }).slice(0,3);
+    var m = metricArea(), weak = areas.slice().sort(function(x,y){ return (x.v - y.v) || ((y.k === m) - (x.k === m)); }).slice(0,3);
     return {areas:areas, overall:overall, weak:weak};
   }
   function verdict(n){
@@ -379,11 +421,64 @@ main{max-width:640px;margin:0 auto;padding-block:28px 50vh}
     if (k === 'ret') return '08';
     return '05';
   }
-  function modules(weak){
-    var out = [];
-    weak.forEach(function(w){ var m = moduleFor(w.k); if (out.indexOf(m) < 0) out.push(m); });
-    ['01','03','02'].forEach(function(m){ if (out.length < 3 && out.indexOf(m) < 0) out.push(m); });
-    return out.slice(0,3);
+  // ---- recommended plan (brief Part 2: rules R0 to R6, first match wins) ----
+  var PLANS = {
+    focus:    {name:'Focus session',      price:'$100',   n:0},
+    snapshot: {name:'Snapshot',           price:'$250',   n:1},
+    focused:  {name:'Focused audit',      price:'$500',   n:2},
+    month:    {name:'Audit plus a month', price:'$2,500', n:3}
+  };
+  var SCALE_LABEL = {lt100:'under 100', '100':'100 to 1,000', '1k':'1,000 to 10,000', '10k':'more than 10,000'};
+  var METRIC_MODS = {conv:['01','06'], aov:['06','03'], repeat:['08','05'], traffic:['05','01'], signups:['02','01'], activation:['07','01'], paid:['07','05'], retention:['08','07']};
+  // the area that lines up with the number they chose, used to break ties
+  function metricArea(){ return ({conv:'fun', aov:'fun', signups:'fun', activation:'fun', paid:'fun', repeat:'ret', retention:'ret', traffic:'meas'})[S.a.metric]; }
+  function ranked(sc){ var m = metricArea(); return sc.areas.slice().sort(function(x,y){ return (x.v - y.v) || ((y.k === m) - (x.k === m)); }); }
+  function areaV(sc, k){ return sc.areas.filter(function(x){ return x.k === k; })[0].v; }
+  function planFor(sc){
+    var a = S.a, meas = areaV(sc, 'meas');
+    if (a.role === 'learn') return {id:'none', rule:'R0', alt:'focus'};
+    if (a.scale === 'lt100') return {id:'focus', rule:'R1', alt:'ask'};
+    if (meas < 40 && (a.scale === '100' || a.scale === '1k')) return {id:'snapshot', rule:'R2', alt:'focus'};
+    if (a.scale === '10k' && a.speed !== 'nodev') return {id:'month', rule:'R3', alt:'focused'};
+    if (a.scale === '10k') return {id:'focused', rule:'R4', alt:'focus'};
+    if (a.scale === '1k' && (a.speed === 'day' || a.speed === 'week') && sc.overall < 75) return {id:'month', rule:'R5', alt:'focused'};
+    return {id:'focused', rule:'R6', alt:'focus'};
+  }
+  function pickModules(sc, n){
+    var r = ranked(sc), mm = METRIC_MODS[S.a.metric] || ['01','03'], out = [];
+    var order = (areaV(sc, 'meas') < 40 ? ['09'] : []).concat([mm[0], moduleFor(r[0].k), mm[1], moduleFor(r[1].k), '01', '03', '05']);
+    order.forEach(function(m){ if (out.indexOf(m) < 0) out.push(m); });
+    return out.slice(0, n);
+  }
+  function planModules(id, sc){ var P = PLANS[id]; return P && P.n ? pickModules(sc, P.n) : []; }
+  function listJoin(xs){ return xs.length < 2 ? (xs[0] || '') : xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1]; }
+
+  function leak(sc){
+    var k = ranked(sc)[0].k, ecom = T() === 'ecom';
+    if (k === 'meas') return 'You can\'t see where it breaks yet';
+    if (k === 'test') return 'You\'re changing things without knowing what worked';
+    if (k === 'fun'){
+      if (!ecom) return 'New users aren\'t reaching value fast enough';
+      if (S.a.funnel === 'unsure') return 'Shoppers are leaving somewhere you can\'t see';
+      return 'Your ' + ({product:'product page', cart:'cart', checkout:'checkout'})[S.a.funnel] + ' is probably costing you orders';
+    }
+    if (k === 'ret') return ecom ? 'First-time buyers aren\'t coming back' : 'People sign up and drift away';
+    return 'Good fixes wait too long to ship';
+  }
+
+  function questions(sc){
+    var k = ranked(sc)[0].k, ecom = T() === 'ecom';
+    if (k === 'meas') return ['Which step between first visit and ' + (ecom ? 'order' : 'signup') + ' is quietly broken right now?', 'Do your analytics and your ' + (ecom ? 'store' : 'billing') + ' numbers agree on last month\'s total?'];
+    if (k === 'test') return S.a.scale === 'lt100'
+      ? ['Which one big change is worth a month of your traffic?', 'What do your last ten ' + (ecom ? 'customers' : 'users') + ' say almost stopped them?']
+      : ['Did your last few wins actually win, or was it noise?', 'Which test should run next, and how long does it need?'];
+    if (k === 'fun') return ecom
+      ? ['Which step loses the most shoppers, and is it the same on phones?', 'What\'s the single biggest objection on that step?']
+      : ['What action separates users who stay from users who leave?', 'How long does it take a new user to get there, and where do they stall?'];
+    if (k === 'ret') return ecom
+      ? ['How long do repeat buyers wait between orders, and when should you reach out?', 'Which first products turn into repeat customers?']
+      : ['Which first-week behavior predicts someone still being here in month three?', 'Which group of signups leaves fastest, and why?'];
+    return ['Which three fixes are worth your limited dev time, in what order?', 'What can change this month without a developer at all?'];
   }
   // ---- things to try: picked from their answers ----
   var FOR_METRIC = {
@@ -512,18 +607,38 @@ main{max-width:640px;margin:0 auto;padding-block:28px 50vh}
     return groups;
   }
 
+  // three tips up front: metric, weakest area, second weakest (skipping the area the metric already covers)
+  function firstThree(sc){
+    var overlap = ({retention:'ret', repeat:'ret'})[S.a.metric], picks = [];
+    var mt = FOR_METRIC[S.a.metric] || [];
+    if (mt[0]) picks.push(mt[0]);
+    ranked(sc).filter(function(w){ return w.k !== overlap; }).forEach(function(w){
+      if (picks.length >= 3) return;
+      var tip = forArea(w.k)[0];
+      if (tip && !picks.some(function(p){ return p[0] === tip[0]; })) picks.push(tip);
+    });
+    return picks;
+  }
+  // everything else the playbook would have shown, minus the three above
+  function moreTips(sc, first){
+    var seen = first.map(function(p){ return p[0]; }), out = [];
+    playbook(sc).forEach(function(g){ g.items.forEach(function(it){ if (seen.indexOf(it[0]) < 0){ seen.push(it[0]); out.push(it); } }); });
+    return out;
+  }
+
   // ---- rendering ----
   function setProgress(){
-    var done = STEPS.filter(function(s){ return s.main && S.a[s.id] != null; }).length;
-    prog.style.width = Math.round(done / MAIN_TOTAL * 100) + '%';
-    count.textContent = done >= MAIN_TOTAL ? 'Your results' : 'Question ' + Math.min(done + 1, MAIN_TOTAL) + ' of ' + MAIN_TOTAL;
+    var list = STEPS.filter(function(s){ return !(s.skip && s.skip()); }), total = list.length;
+    var done = list.filter(function(s){ return S.a[s.id] != null; }).length;
+    prog.style.width = (done ? Math.max(8, Math.round(done / total * 100)) : 3) + '%';
+    count.textContent = done >= total ? 'Your results' : 'Question ' + Math.min(done + 1, total) + ' of ' + total;
   }
 
   async function hostSay(container, lines, cls){
     for (var i = 0; i < lines.length; i++){
       var t = el('div', 'typing', '<i></i><i></i><i></i>'); t.setAttribute('aria-hidden','true');
       container.appendChild(t); scrollEnd(t);
-      await wait(Math.min(1100, 380 + lines[i].length * 9));
+      await wait(cls === 'soft' ? 300 : Math.min(1100, 380 + lines[i].length * 9));
       t.remove();
       var p = el('p', 'host say' + (cls ? ' ' + cls : ''), esc(lines[i]));
       container.appendChild(p); scrollEnd(p);
@@ -541,6 +656,7 @@ main{max-width:640px;margin:0 auto;padding-block:28px 50vh}
     var turn = el('section', 'turn'); turn.dataset.i = i; log.appendChild(turn);
     markCurrent(turn);
     setProgress();
+    if (i === 0 && !S.started){ S.started = true; track('checkup_start', null, { src: utm.src || null, utm: utm }); }
     await hostSay(turn, st.ask());
     if (my !== token) return;
     renderControl(turn, st, i);
@@ -590,6 +706,7 @@ main{max-width:640px;margin:0 auto;padding-block:28px 50vh}
   async function answer(turn, st, i, value, label){
     var my = ++token;
     S.a[st.id] = value;
+    track(st.id === 'email' ? 'email_submit' : 'step_answer', st.id, st.kind === 'choice' ? { v: value } : null);
     if (st.after) st.after(value);
     // the controls give way to the visitor's answer pill
     var ctrl = turn.querySelector('.opts, form'); if (ctrl) ctrl.remove();
@@ -633,21 +750,40 @@ main{max-width:640px;margin:0 auto;padding-block:28px 50vh}
     }).then(function(r){ return {ok: r.ok, status: r.status}; }).catch(function(){ return {ok:false}; });
   }
 
+  // ---- events: one insert per funnel step, so drop-off is visible in ss_events ----
+  function track(event, step, props){
+    if (S.hp) return;
+    var row = { session_id: S.id, event: event, step: step || null, props: props || null, page: location.pathname.slice(0, 300) };
+    if (preview){ try { console.info('[preview] event', row); } catch(e){} return; }
+    try {
+      fetch(SB_URL + '/rest/v1/ss_events', { method:'POST', keepalive:true,
+        headers:{ 'apikey': SB_KEY, 'Content-Type':'application/json', 'Prefer':'return=minimal' },
+        body: JSON.stringify(row) }).catch(function(){});
+    } catch(e){}
+  }
+
   // ---- results ----
   async function finish(turn){
-    var sc = scores(), mods = modules(sc.weak), v = verdict(sc.overall);
-    S.result = {sc:sc, mods:mods};
+    var my = token;
+    var sc = scores(), v = verdict(sc.overall), plan = planFor(sc);
+    var mods = planModules(plan.id, sc);
+    S.result = {sc:sc, plan:plan, mods:mods};
     save('ss_growth_checks', {
       id: S.id, first_name: isCo() ? null : S.a.name, company: isCo() ? S.a.name : null, here_for: S.a.who, email: S.a.email, business_type: T(),
       answers: S.a, scores: sc.areas.reduce(function(o,x){ o[x.k] = x.v; return o; }, {}),
       overall: sc.overall, weak_areas: sc.weak.map(function(w){ return w.k; }),
-      recommended_modules: mods, referrer: ref || null, utm: utm, quiz_version: VERSION
+      recommended_modules: pickModules(sc, 3), recommended_plan: plan.id, role: S.a.role || null,
+      referrer: ref || null, utm: utm, quiz_version: VERSION
     });
+    track('results_view', null, { overall: sc.overall, weak: sc.weak.map(function(w){ return w.k; }), plan: plan.id, rule: plan.rule });
+
     var wrap = el('section', 'turn after'); log.appendChild(wrap); markCurrent(wrap);
     await hostSay(wrap, [isCo() ? 'Here\'s the checkup for ' + name() + '.' : 'Here\'s your checkup, ' + name() + '.']);
+    if (my !== token) return;
     var weakKeys = sc.weak.map(function(w){ return w.k; });
     var card = el('article', 'res say');
     card.innerHTML =
+      '<div style="display:grid;gap:8px"><p class="lbl">Biggest leak</p><h2 class="leak">' + esc(leak(sc)) + '</h2></div>' +
       '<div class="score"><b>' + sc.overall + '</b><span>out of 100</span><h2>' + esc(v[0]) + '</h2></div>' +
       '<p style="margin:0;font-size:18px;max-width:52ch">' + esc(v[1]) + '</p>' +
       '<ul class="areas">' + sc.areas.map(function(x){
@@ -657,169 +793,228 @@ main{max-width:640px;margin:0 auto;padding-block:28px 50vh}
     wrap.appendChild(card);
     requestAnimationFrame(function(){ requestAnimationFrame(function(){ card.querySelectorAll('.t i').forEach(function(i){ i.style.width = i.dataset.w + '%'; }); }); });
     scrollEnd(card);
-    await wait(900);
-    await tryThese(sc);
-    await wait(700);
-    offer();
-  }
+    await wait(900); if (my !== token) return;
 
-  async function tryThese(sc){
-    var t = el('section', 'turn after'); log.appendChild(t); markCurrent(t);
-    await hostSay(t, ['Here are some things to try for now, picked from your answers. You can do all of these without me.']);
-    var n = 0;
-    var card = el('article', 'res play say');
-    card.innerHTML = playbook(sc).map(function(g){
-      return '<div class="grp"><p class="lbl">' + esc(g.head) + '</p><ol class="steps">' + g.items.map(function(it){
-        n++; return '<li><span class="num">' + (n < 10 ? '0' : '') + n + '</span><div><h3>' + esc(it[0]) + '</h3><p>' + esc(it[1]) + '</p></div></li>';
-      }).join('') + '</ol></div>';
-    }).join('');
-    t.appendChild(card); scrollEnd(card);
-    await wait(900);
-    await hostSay(t, ['I can go a lot deeper on any of these with your actual data if you want to work together.', 'If you\'d rather give these a shot first and see whether you need me, that\'s a good plan too. This page stays here.']);
-  }
+    // 1. Do this first: three tips
+    var first = firstThree(sc);
+    var t1 = el('section', 'turn after'); log.appendChild(t1); markCurrent(t1);
+    await hostSay(t1, [SOFT_CLOSE ? 'Here are some things to try for now, picked from your answers. You can do all of these without me.' : 'Do these three first. They\'re picked from your answers.']);
+    if (my !== token) return;
+    t1.appendChild(tipCard('Do this first', first, 1)); scrollEnd(t1.lastChild);
+    await wait(900); if (my !== token) return;
 
-  async function offer(){
-    var t = el('section', 'turn after'); log.appendChild(t); markCurrent(t);
-    await hostSay(t, ['So, want to talk?', 'Plans start at $100 for a 25-minute focus session. A few more questions and I\'ll have what I need to reply properly.']);
+    // 2. What I'd answer with your data
+    var t2 = el('section', 'turn after'); log.appendChild(t2); markCurrent(t2);
+    await hostSay(t2, ['These are the questions I\'d answer with your actual data:']);
+    if (my !== token) return;
+    var ql = el('ol', 'qs say', questions(sc).map(function(q){ return '<li>' + esc(q) + '</li>'; }).join(''));
+    t2.appendChild(ql); scrollEnd(ql);
+    await wait(700); if (my !== token) return;
+
+    // 3. The plan, or for "just learning" a light $100 mention
+    var t3 = el('section', 'turn after'); log.appendChild(t3); markCurrent(t3);
+    S.ctas = [];
+    if (plan.id !== 'none'){
+      t3.appendChild(planCard(plan, mods, sc)); scrollEnd(t3.lastChild);
+      await wait(700); if (my !== token) return;
+    }
+
+    // 4. The rest of the tips, folded away
+    var rest = moreTips(sc, first);
+    if (rest.length){
+      var d = el('details', 'more play say');
+      d.innerHTML = '<summary>' + rest.length + ' more thing' + (rest.length > 1 ? 's' : '') + ' you can try</summary>' + tipList(rest, first.length + 1);
+      d.addEventListener('toggle', function(){ if (d.open) track('more_tips_open'); });
+      t3.appendChild(d); scrollEnd(d);
+      await wait(500); if (my !== token) return;
+    }
+
+    // 5. Close
+    var t4 = el('section', 'turn after'); log.appendChild(t4); markCurrent(t4);
+    var lines = SOFT_CLOSE ? ['I can go a lot deeper on any of these with your actual data if you want to work together.', 'If you\'d rather give these a shot first and see whether you need me, that\'s a good plan too. This page stays here.'] : [];
+    if (plan.id === 'none') lines.push('If you ever want to talk it through, a focus session is $100.');
+    else lines.push('Want me to do this for ' + (isCo() ? name() : 'you') + '?');
+    await hostSay(t4, lines);
+    if (my !== token) return;
     var box = el('div', 'opts one');
-    [['yes','Yes, let\'s talk'],['no','I\'ll try these first']].forEach(function(o, n){
+    var main = plan.id === 'none' ? ['focus', 'Book a $100 session'] : [plan.id, primaryLabel(plan.id)];
+    [[main[0], main[1]], ['try', 'I\'ll try these first']].forEach(function(o, n){
       var b = el('button', 'opt say', '<span class="k">' + (n+1) + '</span><span>' + esc(o[1]) + '</span>'); b.type = 'button';
       b.addEventListener('click', function(){
-        box.remove();
-        var p = el('div', 'me say', esc(o[1])); p.style.cursor = 'default'; t.appendChild(p);
-        if (o[0] === 'yes') inquiry(); else bye();
+        if (o[0] === 'try'){ endCtas(t4, o[1]); bye(); return; }
+        choosePlan(o[0], o[1], 'close', t4);
       });
       box.appendChild(b);
     });
-    t.appendChild(box); scrollEnd(box);
+    S.ctas.push(box);
+    t4.appendChild(box); scrollEnd(box);
+  }
+
+  function tipList(items, start){
+    return '<ol class="steps">' + items.map(function(it, j){
+      var n = start + j; return '<li><span class="num">' + (n < 10 ? '0' : '') + n + '</span><div><h3>' + esc(it[0]) + '</h3><p>' + esc(it[1]) + '</p></div></li>';
+    }).join('') + '</ol>';
+  }
+  function tipCard(head, items, start){
+    var c = el('article', 'res play say');
+    c.innerHTML = '<div class="grp"><p class="lbl">' + esc(head) + '</p>' + tipList(items, start) + '</div>';
+    return c;
+  }
+
+  function primaryLabel(id){ return id === 'focus' ? 'Book my session' : 'Start my ' + PLANS[id].name; }
+
+  function planCard(plan, mods, sc){
+    var P = PLANS[plan.id], ecom = T() === 'ecom', r = ranked(sc);
+    var why;
+    if (plan.rule === 'R1') why = 'At your volume, the fastest win is picking the right thing to fix. That\'s a conversation, not a full audit.';
+    else if (plan.rule === 'R2') why = 'Your numbers need to be trustworthy before anything else, and that\'s one module.';
+    else why = 'You\'re getting ' + SCALE_LABEL[S.a.scale] + ' ' + unit() + ' a month and want to move ' + metricLower() + '. Your weakest spots are ' +
+      r[0].label.toLowerCase() + ' and ' + r[1].label.toLowerCase() + ', so I\'d start with ' + listJoin(mods.map(function(m){ return MODULES[m].toLowerCase(); })) + '.';
+    var base = ({'100':100, '1k':1000, '10k':10000})[S.a.scale];
+    var gives = ({
+      focus: 'You pick the focus. We both prep. You leave with the first thing to try.',
+      snapshot: 'You give me read access. I do the digging. You get written findings and a 30-minute call to walk through them.',
+      focused: 'You give me read access and one kickoff call. I do the digging. You get a ranked list with owners and first moves, and a 45-minute readout.',
+      month: 'You give me read access and one kickoff call. I do the digging. You get a ranked list with owners and first moves, then four weekly check-ins while you ship.'
+    })[plan.id];
+    var c = el('article', 'res plan say');
+    c.innerHTML =
+      '<p class="lbl">What I\'d suggest for ' + esc(isCo() ? name() : 'you') + '</p>' +
+      '<div class="pp"><b>' + P.price + '</b><h3>' + esc(P.name) + '</h3></div>' +
+      (mods.length
+        ? '<div class="mods">' + mods.concat(['10']).map(function(m){ return '<span class="mod"><span class="n">' + m + '</span>' + esc(MODULES[m]) + '</span>'; }).join('') + '</div>'
+        : '<p class="why">25 minutes on your ' + esc(metricLower()) + '. We both come prepared.</p>') +
+      '<p class="why">' + esc(why) + '</p>' +
+      (base ? '<p class="fine" style="font-size:15px">For scale: a 10% lift on ' + base.toLocaleString('en-US') + ' ' + unit() + ' a month is ' + (base / 10).toLocaleString('en-US') + ' more every month.</p>' : '') +
+      '<p>' + esc(gives) + '</p>' +
+      (FOUNDING_LINE ? '<p><b>' + esc(FOUNDING_LINE) + '</b></p>' : '') +
+      (plan.id === 'focus' && (GUARANTEE_LINE || CREDIT_LINE) ? '<p>' + esc([GUARANTEE_LINE, CREDIT_LINE].filter(Boolean).join(' ')) + '</p>' : '') +
+      '<div class="ctas"></div>';
+    var ctas = c.querySelector('.ctas');
+    var b1 = el('button', 'go hot', esc(primaryLabel(plan.id)) + ' →'); b1.type = 'button';
+    b1.addEventListener('click', function(){ choosePlan(plan.id, primaryLabel(plan.id), 'card', c.parentNode); });
+    ctas.appendChild(b1);
+    var b2;
+    if (plan.alt === 'ask'){
+      b2 = el('a', 'go line', 'Ask me a question'); b2.href = '/?plan=focus&src=checkup#contact';
+      b2.addEventListener('click', function(){ track('secondary_cta_click', null, { plan: plan.id, alt: 'ask' }); });
+    } else {
+      var lbl = plan.alt === 'focused' ? 'Focused audit, $500' : 'Start with a $100 focus session';
+      b2 = el('button', 'go line', esc(lbl)); b2.type = 'button';
+      b2.addEventListener('click', function(){ track('secondary_cta_click', null, { plan: plan.id, alt: plan.alt }); choosePlan(plan.alt, lbl, 'secondary', c.parentNode); });
+    }
+    ctas.appendChild(b2);
+    S.ctas.push(ctas);
+    return c;
+  }
+
+  // removes every plan button so only one path stays open, and shows the visitor's pick as a pill
+  function endCtas(turn, label){
+    (S.ctas || []).forEach(function(x){ x.remove(); });
+    S.ctas = [];
+    var p = el('div', 'me say', esc(label)); p.style.cursor = 'default'; turn.appendChild(p);
+  }
+
+  function choosePlan(id, label, where, turn){
+    if (where !== 'secondary') track('plan_cta_click', null, { plan: id, where: where });
+    endCtas(turn, label);
+    if (id === 'focus' && BOOKING_URL){ location.href = BOOKING_URL; return; }
+    inquiryForm(id);
   }
 
   async function bye(){
+    track('try_first_click');
     var t = el('section', 'turn after'); log.appendChild(t); markCurrent(t);
-    await hostSay(t, ['Sounds good' + hi() + '. Give them a few weeks and see what moves.', 'If you get stuck or want a second set of eyes, email hello@slopeandsignal.com and mention your score.']);
-    var a = el('p', 'say', '<a class="go" href="/" style="text-decoration:none;display:inline-block">Back to Slope &amp; Signal</a>'); t.appendChild(a); scrollEnd(a);
+    if (CHECKIN_Q){
+      await hostSay(t, ['Sounds good' + hi() + '. Want me to check in once in three weeks to see what moved? One email, that\'s it.']);
+      var ok = await askChoice(t, [['yes','Yes, check in'],['no','No thanks']]);
+      track('checkin_answer', null, { ok: ok === 'yes', growth_check_id: S.id });
+      await hostSay(t, [ok === 'yes' ? 'Deal. Talk in three weeks.' : 'No problem. This page stays here if you want it.'], 'soft');
+    } else {
+      await hostSay(t, ['Sounds good' + hi() + '. Give them a few weeks and see what moves.', 'If you get stuck or want a second set of eyes, the contact form on the home page reaches me. Mention your score.']);
+    }
+    var a = el('p', 'say actions', '<a class="go" href="/" style="text-decoration:none;display:inline-block">Back to Slope &amp; Signal</a><a class="ghost" href="/?src=checkup#contact">Open the contact form</a>');
+    t.appendChild(a); scrollEnd(a);
   }
 
-  // ---- inquiry: a short chat, then one review card ----
-  var TOOLS = {
-    ecom: ['Shopify','GA4','Klaviyo','Meta ads','Google ads','Hotjar or Clarity','An A/B testing tool','Stripe'],
-    saas: ['GA4','Segment','Amplitude','Mixpanel','PostHog','Stripe','Customer.io','An A/B testing tool']
-  };
-  async function inquiry(){
-    S.inq = { tools: [] };
-    var t1 = el('section', 'turn after'); log.appendChild(t1); markCurrent(t1);
-    await hostSay(t1, ['Great. What\'s the website?']);
-    var site = await askText(t1, 'yourcompany.com', 'url', 200);
-    S.inq.website = site;
-    await hostSay(t1, [T() === 'ecom' ? 'Got it. I\'ll take a look at the store before we talk.' : 'Got it. I\'ll poke around the signup flow before we talk.'], 'soft');
-
-    var t2 = el('section', 'turn after'); log.appendChild(t2); markCurrent(t2);
-    await hostSay(t2, ['Which of these do you already use? Pick any that apply.']);
-    S.inq.tools = await askMulti(t2, TOOLS[T()].concat(['None of these']));
-    var tl = S.inq.tools.filter(function(x){ return x !== 'None of these'; });
-    await hostSay(t2, [tl.length ? 'Good, that\'s enough to work with. We sort out access after we talk.' : 'That\'s fine. Part of the audit can be getting the basics set up.'], 'soft');
-
-    var t3 = el('section', 'turn after'); log.appendChild(t3); markCurrent(t3);
-    await hostSay(t3, ['You said ' + metricLower() + ' is the number to move. What would make the next 90 days a clear win?']);
-    S.inq.win = await askText(t3, S.a.metric === 'conv' ? 'Conversion from 1.8% to 2.5%' : S.a.metric === 'activation' ? 'Half of new signups reach the aha moment' : 'A rough target is fine', 'text', 400);
-
-    var t4 = el('section', 'turn after'); log.appendChild(t4); markCurrent(t4);
-    await hostSay(t4, ['When would you want to start?']);
-    S.inq.timing = await askChoice(t4, [['now','This month'],['next','Next month'],['explore','Just exploring']]);
-
-    var t5 = el('section', 'turn after'); log.appendChild(t5); markCurrent(t5);
-    await hostSay(t5, ['Here\'s what I\'ll get. Change anything, then send it over.']);
-    review(t5);
-  }
-
-  function askText(turn, ph, kind, max){
-    return new Promise(function(res){
-      var f = el('form', 'say'); f.noValidate = true;
-      f.innerHTML = '<div class="field"><input id="iq-' + Math.random().toString(36).slice(2,7) + '" type="' + (kind === 'url' ? 'url' : 'text') + '" ' + (kind === 'url' ? 'inputmode="url" autocomplete="url"' : '') + ' maxlength="' + max + '" placeholder="' + esc(ph) + '" aria-label="' + esc(ph) + '"><button class="go" type="submit" disabled>OK →</button></div>';
-      var inp = f.querySelector('input'), go = f.querySelector('.go');
-      inp.addEventListener('input', function(){ go.disabled = !inp.value.trim(); });
-      f.addEventListener('submit', function(e){ e.preventDefault(); var v = inp.value.trim().slice(0, max); if (!v) return; f.remove(); var p = el('div', 'me say', esc(v)); p.style.cursor = 'default'; turn.appendChild(p); res(v); });
-      turn.appendChild(f); scrollEnd(f); setTimeout(function(){ inp.focus({preventScroll:true}); }, 60);
-    });
-  }
   function askChoice(turn, opts){
     return new Promise(function(res){
-      var box = el('div', 'opts');
+      var box = el('div', 'opts one');
       opts.forEach(function(o, n){ var b = el('button', 'opt say', '<span class="k">' + (n+1) + '</span><span>' + esc(o[1]) + '</span>'); b.type = 'button';
         b.addEventListener('click', function(){ box.remove(); var p = el('div', 'me say', esc(o[1])); p.style.cursor = 'default'; turn.appendChild(p); res(o[0]); }); box.appendChild(b); });
       turn.appendChild(box); scrollEnd(box);
     });
   }
-  function askMulti(turn, list){
-    return new Promise(function(res){
-      var wrap = el('div', 'say'), chips = el('div', 'chips'), picked = [];
-      list.forEach(function(x){ var c = el('button', 'chip', esc(x)); c.type = 'button'; c.setAttribute('aria-pressed','false');
-        c.addEventListener('click', function(){
-          var on = c.getAttribute('aria-pressed') !== 'true';
-          if (x === 'None of these' && on){ picked = []; chips.querySelectorAll('.chip').forEach(function(o){ o.setAttribute('aria-pressed','false'); }); }
-          else if (on){ var none = chips.lastChild; if (none.getAttribute('aria-pressed') === 'true'){ none.setAttribute('aria-pressed','false'); picked = picked.filter(function(p){ return p !== 'None of these'; }); } }
-          c.setAttribute('aria-pressed', on ? 'true' : 'false');
-          picked = on ? picked.concat([x]) : picked.filter(function(p){ return p !== x; });
-          go.disabled = !picked.length;
-        }); chips.appendChild(c); });
-      var go = el('button', 'go', 'Next →'); go.type = 'button'; go.disabled = true; go.style.marginTop = '14px';
-      go.addEventListener('click', function(){ wrap.remove(); var p = el('div', 'me say', esc(picked.join(', '))); p.style.cursor = 'default'; turn.appendChild(p); res(picked); });
-      wrap.appendChild(chips); wrap.appendChild(go); turn.appendChild(wrap); scrollEnd(wrap);
-    });
-  }
 
-  function review(turn){
-    var mods = S.result.mods.slice();
-    var allMods = ['01','02','03','04','05','06','07','08','09'];
-    var timingLbl = {now:'This month', next:'Next month', explore:'Just exploring'};
+  // ---- inquiry: one short form, name and email carried over ----
+  async function inquiryForm(planId){
+    var my = token;
+    var P = PLANS[planId];
+    var t = el('section', 'turn after'); log.appendChild(t); markCurrent(t);
+    await hostSay(t, ['Great. Three quick things and it goes straight to me.']);
+    if (my !== token) return;
+    var timingOpts = [['now','This month'],['next','Next month'],['explore','Just exploring']];
     var f = el('form', 'rev say'); f.noValidate = true;
     f.innerHTML =
-      '<div class="two"><label>' + (isCo() ? 'Company' : 'Name') + '<input id="r-name" maxlength="80" value="' + esc(S.a.name) + '"></label>' +
-      '<label>Email<input id="r-email" type="email" maxlength="254" value="' + esc(S.a.email) + '"></label></div>' +
-      '<div class="two"><label>Website<input id="r-site" maxlength="200" value="' + esc(S.inq.website) + '"></label>' +
-      '<label>When<select id="r-timing">' + Object.keys(timingLbl).map(function(k){ return '<option value="' + k + '"' + (k === S.inq.timing ? ' selected' : '') + '>' + timingLbl[k] + '</option>'; }).join('') + '</select></label></div>' +
-      '<label>Number to move<input id="r-metric" maxlength="80" value="' + esc(metricLabel()) + '"></label>' +
-      '<label>90-day win<textarea id="r-win" rows="2" maxlength="400">' + esc(S.inq.win) + '</textarea></label>' +
-      '<div style="display:grid;gap:8px"><span class="lbl" style="font-size:13px">Modules (pick up to 3)</span><div class="chips" id="r-mods">' +
-        allMods.map(function(m){ return '<button type="button" class="chip" data-m="' + m + '" aria-pressed="' + (mods.indexOf(m) > -1) + '">' + m + ' ' + esc(MODULES[m]) + '</button>'; }).join('') +
+      '<p class="who">Sending as <b id="w-name">' + esc(S.a.name) + '</b>, <b id="w-email">' + esc(S.a.email) + '</b> <button type="button" class="ghost" id="w-edit">Change</button></p>' +
+      '<div class="two" id="w-fields" hidden><label>' + (isCo() ? 'Company' : 'Name') + '<input id="r-name" maxlength="80" value="' + esc(S.a.name) + '"></label>' +
+      '<label>Email<input id="r-email" type="email" maxlength="254" autocomplete="email" value="' + esc(S.a.email) + '"></label></div>' +
+      '<label>Website<input id="r-site" maxlength="200" inputmode="url" autocomplete="url" placeholder="yourcompany.com"></label>' +
+      '<div style="display:grid;gap:8px"><span class="flbl">When would you want to start?</span><div class="chips" id="r-timing" role="group" aria-label="When would you want to start">' +
+        timingOpts.map(function(o){ return '<button type="button" class="chip" data-v="' + o[0] + '" aria-pressed="false">' + o[1] + '</button>'; }).join('') +
       '</div></div>' +
-      '<label>Anything else I should know?<textarea id="r-notes" rows="3" maxlength="2000" placeholder="Optional"></textarea></label>' +
-      '<div class="actions"><button class="go hot" type="submit">Send to Ian →</button><span class="hint">Tools: ' + esc(S.inq.tools.join(', ')) + '</span></div>' +
+      '<label>Anything I should know?<textarea id="r-notes" rows="3" maxlength="2000" placeholder="' + (S.a.role === 'agency' ? 'Optional. If you\'re asking for a client, tell me here.' : 'Optional') + '"></textarea></label>' +
+      '<div class="hp" aria-hidden="true"><label>Leave this empty <input tabindex="-1" autocomplete="off" name="website_hp2"></label></div>' +
+      '<p class="planline">' + esc(P.name) + ', ' + P.price + '</p>' +
+      '<div class="actions"><button class="go hot" type="submit">Send to Ian →</button></div>' +
       '<p class="err" hidden></p>';
-    var modBox = f.querySelector('#r-mods'), err = f.querySelector('.err'), send = f.querySelector('.go');
-    modBox.addEventListener('click', function(e){
+    var err = f.querySelector('.err'), send = f.querySelector('.go'), timing = null;
+    f.querySelector('#w-edit').addEventListener('click', function(){ f.querySelector('#w-fields').hidden = false; f.querySelector('.who').hidden = true; f.querySelector('#r-name').focus(); });
+    f.querySelector('#r-timing').addEventListener('click', function(e){
       var b = e.target.closest('.chip'); if (!b) return;
-      var m = b.dataset.m, on = b.getAttribute('aria-pressed') === 'true';
-      if (!on && mods.length >= 3){ err.textContent = 'Three modules max. Unpick one first.'; err.hidden = false; return; }
-      err.hidden = true;
-      mods = on ? mods.filter(function(x){ return x !== m; }) : mods.concat([m]);
-      b.setAttribute('aria-pressed', on ? 'false' : 'true');
+      timing = b.dataset.v; err.hidden = true;
+      f.querySelectorAll('#r-timing .chip').forEach(function(c){ c.setAttribute('aria-pressed', c === b ? 'true' : 'false'); });
     });
     f.addEventListener('submit', async function(e){
       e.preventDefault();
       var g = function(id){ return f.querySelector('#' + id).value.trim(); };
-      var email = g('r-email');
-      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ err.textContent = 'That email doesn\'t look right. Check for a typo?'; err.hidden = false; return; }
+      var email = g('r-email'), site = g('r-site');
+      var fail = function(m){ err.textContent = m; err.hidden = false; };
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ f.querySelector('#w-fields').hidden = false; f.querySelector('.who').hidden = true; return fail('That email doesn\'t look right. Check for a typo?'); }
+      if (!site) return fail('Add your website so I can take a look before I reply.');
+      if (!timing) return fail('Pick when you\'d want to start.');
+      if (f.querySelector('[name=website_hp2]').value) S.hp = 'x';
       send.disabled = true; send.textContent = 'Sending…'; err.hidden = true;
+      var nm = g('r-name');
       var r = await save('ss_inquiries', {
-        id: uuid(), growth_check_id: S.id, name: isCo() ? null : g('r-name'), company: isCo() ? g('r-name') : null, email: email, website: g('r-site'),
-        business_type: T(), focus_metric: g('r-metric'), win_90: g('r-win'), timing: g('r-timing'),
-        modules: mods.concat(['10']), tools: S.inq.tools, notes: g('r-notes') || null,
-        overall: S.result.sc.overall, quiz_version: VERSION
+        id: uuid(), growth_check_id: S.id, name: isCo() ? null : nm, company: isCo() ? nm : null, email: email, website: site,
+        business_type: T(), focus_metric: metricLabel(), timing: timing,
+        modules: planId === 'focus' ? [] : planModules(planId, S.result.sc).concat(['10']), notes: g('r-notes') || null,
+        overall: S.result.sc.overall, quiz_version: VERSION, source: 'checkup', plan: planId, page: location.pathname.slice(0, 300)
       });
       if (!r.ok){
-        send.disabled = false; send.textContent = 'Try again →';
-        err.textContent = 'That didn\'t go through. Try again, or email hello@slopeandsignal.com with your website and I\'ll pick it up from there.';
+        send.disabled = false; send.textContent = 'Send to Ian →';
+        err.innerHTML = 'That didn\'t go through. Try once more, or use <a href="/?src=checkup#contact">the form on the home page</a>.';
         err.hidden = false; return;
       }
+      track('inquiry_submit', null, { plan: planId, timing: timing });
       f.querySelectorAll('input,select,textarea,button').forEach(function(x){ x.disabled = true; });
       send.textContent = 'Sent';
-      var t = el('section', 'turn after'); log.appendChild(t); markCurrent(t);
-      await hostSay(t, ['Sent. Thanks' + hi() + '.', 'I read every one of these myself and reply by email, usually within a day or two. I\'ll come with a first look at your ' + (T() === 'ecom' ? 'store' : 'product') + ', not a sales pitch.']);
+      var t2 = el('section', 'turn after'); log.appendChild(t2); markCurrent(t2);
+      var when = ALERTS_ON ? 'I\'ll reply within one business day' : 'I\'ll reply by email, usually within a day or two';
+      var what = T() === 'ecom' ? 'store' : 'product';
+      var lines = ['Sent. Thanks' + hi() + '.'];
+      if (timing === 'now') lines.push(when + '.' + (BOOKING_URL ? ' If you\'d rather skip the back-and-forth, grab a time here.' : ''));
+      else lines.push(when + ', with a first look at your ' + what + '.');
+      if (timing === 'explore') lines.push('No pressure. I\'ll answer whatever you ask.');
+      if (S.a.role === 'marketing' || S.a.role === 'product') lines.push('If someone else signs off on spend, I\'ll send you a one-page summary you can forward.');
+      await hostSay(t2, lines);
       count.textContent = 'Sent';
-      if (r.preview){ var pv = el('p', 'hint say', 'Preview only: nothing was actually sent or saved.'); t.appendChild(pv); scrollEnd(pv); }
+      if (timing === 'now' && BOOKING_URL){ var bk = el('p', 'say', '<a class="go hot" style="text-decoration:none;display:inline-block" href="' + esc(BOOKING_URL) + '">Grab a time →</a>'); t2.appendChild(bk); }
+      if (r.preview){ var pv = el('p', 'hint say', 'Preview only: nothing was actually sent or saved.'); t2.appendChild(pv); scrollEnd(pv); }
     });
-    turn.appendChild(f); scrollEnd(f);
+    t.appendChild(f); scrollEnd(f);
+    setTimeout(function(){ f.querySelector('#r-site').focus({preventScroll:true}); }, 60);
   }
 
   runFrom(0);
