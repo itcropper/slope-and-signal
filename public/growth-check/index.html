@@ -115,6 +115,12 @@ main{max-width:640px;margin:0 auto;padding-block:28px 50vh}
 .mod{display:inline-flex;gap:8px;align-items:baseline;border:1.5px solid var(--ink);border-radius:999px;padding:7px 14px;font-weight:650;font-size:15px}
 .mod .n{color:var(--hot);font-weight:800;font-variation-settings:"wdth" 62}
 .fine{font-size:13px;color:var(--mut);margin:0}
+.play{gap:28px}
+.play .grp{display:grid;gap:14px}
+.play .steps li{padding-left:0;grid-template-columns:34px 1fr;gap:10px}
+.play .steps li::before{display:none}
+.play .num{color:var(--hot);font-weight:800;font-size:18px;line-height:1.35;font-variation-settings:"wdth" 62}
+.play .steps li div{display:grid;gap:4px}
 
 /* review card */
 .rev{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:clamp(18px,3.5vw,28px);display:grid;gap:16px}
@@ -379,28 +385,131 @@ main{max-width:640px;margin:0 auto;padding-block:28px 50vh}
     ['01','03','02'].forEach(function(m){ if (out.length < 3 && out.indexOf(m) < 0) out.push(m); });
     return out.slice(0,3);
   }
-  function nextStep(k){
-    var a = S.a, ecom = T() === 'ecom', low = a.scale === 'lt100', m = metricLower();
-    if (k === 'meas') return ecom
-      ? ['Watch four numbers every Monday', 'Sessions, add-to-cart rate, checkout starts and orders. Shopify\'s analytics shows these out of the box, and GA4 does once ecommerce tracking is on. Once you see them weekly, you\'ll spot a broken step in days instead of months.']
-      : ['Track your signup path in four steps', 'Write the path from first visit to an active user as four steps, make sure each one fires a single event you trust, and check them every Monday.'];
-    if (k === 'test') return low
-      ? ['Swap tests for conversations', 'At your volume, most A/B tests won\'t reach a clear answer. Watch five session recordings a week (Microsoft Clarity is free) and talk to two recent ' + (ecom ? 'customers' : 'users') + ' about why they almost didn\'t ' + (ecom ? 'buy' : 'sign up') + '.']
-      : ['Write a one-line bet before every change', 'What you expect to move, by how much, and how you\'ll check. It takes a minute and turns every change into something you learn from, test or no test.'];
-    if (k === 'fun') {
-      if (ecom && a.funnel === 'unsure') return ['Find your leakiest step', 'Compare sessions, product views, add to cart, checkout and purchase. The biggest drop between two steps is your first project.'];
-      if (ecom) return ['Check your hunch about the ' + ({product:'product page',cart:'cart',checkout:'checkout'})[a.funnel], 'Compare how many people reach that step with how many get past it. If it\'s the worst drop, fix the single biggest objection there first.'];
-      return ['Name your aha moment as one action', 'Something like "invited a teammate" or "created a first project". Track it, then measure how many new signups reach it in their first week. That\'s your activation rate.'];
+  // ---- things to try: picked from their answers ----
+  var FOR_METRIC = {
+    conv: [
+      ['Show shipping cost and delivery date on the product page', 'Surprise costs at checkout are one of the most common reasons people leave. Put both above the Add to cart button so nobody finds out later.'],
+      ['Let people check out as a guest', 'If an account is required, make it optional or offer it after the order is placed. Then watch whether more checkouts finish.'],
+      ['Load your top product page on your phone', 'Use cell data, not wifi. If it feels slow, shrink the images on that page before you touch anything else.']
+    ],
+    aov: [
+      ['Set free shipping just above your typical order', 'If most orders land around $45, try free shipping at $55 and show shoppers how close their cart is.'],
+      ['Suggest one add-on in the cart', 'Pick the item most often bought with your best seller and offer only that. One good suggestion beats a row of ten.'],
+      ['Bundle your two best sellers', 'Price the pair a little below buying them separately and show the bundle on both product pages.']
+    ],
+    repeat: [
+      ['Time a reminder to when they\'d run out', 'Look at how long repeat customers usually wait between orders, then send a short reminder a few days before that.'],
+      ['Give first-time buyers a reason to come back', 'A small thank-you code that\'s good for 30 days, in the shipping email. Easy to set up and easy to measure.'],
+      ['Ask for a review a week after delivery', 'It brings people back to the site, and their words make your product pages better.']
+    ],
+    traffic: [
+      ['Fix the pages Google already shows', 'In Google Search Console, sort pages by impressions. Pages that show up a lot but get few clicks need better titles and descriptions.'],
+      ['Find where your best customers came from', 'Sort last quarter\'s orders by source. Put more into the channel with the best buyers, not the one with the most visitors.'],
+      ['Make sure today\'s visitors are buying', 'If the people you already get aren\'t converting, more visitors mostly means more spend. Fix that leak first and every new visitor is worth more.']
+    ],
+    signups: [
+      ['Cut the signup form to the bare minimum', 'Email and password, or one sign-in button. Ask everything else after they\'re in.'],
+      ['Put the signup button where people decide', 'On the pricing page, at the end of your homepage and on your most-read posts, not just in the header.'],
+      ['Show the product before asking for an account', 'A short demo video, a sample workspace or real screenshots on the homepage. People sign up for what they can picture using.']
+    ],
+    activation: [
+      ['Cut the steps between signup and the aha moment', 'List every screen a new user sees before they get value. Remove or delay anything that isn\'t required to get there.'],
+      ['Never show a new user an empty screen', 'A template, sample data or a guided first project gets people to value much faster than a blank page.'],
+      ['Email the people who stall', 'If someone signs up but doesn\'t reach the key action within 48 hours, send a plain email from a real person with one link that takes them straight there.']
+    ],
+    paid: [
+      ['Ask for the upgrade right after a win', 'Show the upgrade prompt when someone has just gotten value, not on a timer or on day one.'],
+      ['Let free users see what they\'re missing', 'Show the best paid feature inside the free plan, or let people try it once, so the upgrade has an obvious reason.'],
+      ['Write to your most active trial users', 'People who used the key feature several times during the trial are your best upgrade candidates. A short personal note from you goes a long way.']
+    ],
+    retention: [
+      ['Find what the people who stayed did in week one', 'Compare users still active after a month with the ones who left. Whatever the stayers did early is what to push every new user toward.'],
+      ['Give people a reason to come back each week', 'A weekly summary of their own data, a recurring report or a reminder tied to what they set up.'],
+      ['Talk to three people who left', 'Ask what they use now and why. It\'s uncomfortable, and it\'s the fastest way to find the real problem.']
+    ]
+  };
+  function forArea(k){
+    var a = S.a, ecom = T() === 'ecom', low = a.scale === 'lt100', m = metricLower(), out = [];
+    if (k === 'meas'){
+      if (a.know === 'no') out.push(['Write down your ' + m + ' today', 'Even a rough number from last month is a baseline. Without one, you can\'t tell whether anything you try is working.']);
+      out.push(ecom
+        ? ['Watch four numbers every Monday', 'Sessions, add-to-cart rate, checkout starts and orders. Shopify\'s reports show these, and so does GA4 once ecommerce tracking is on. Weekly, you\'ll spot a broken step in days instead of months.']
+        : ['Track your signup path as four steps', 'Write the path from first visit to active user as four steps. Make sure each one fires a single event you trust, and look at them every Monday.']);
+      out.push(['Get your numbers emailed to you', 'Most analytics tools can send a saved report every Monday morning. Set one up so checking doesn\'t depend on remembering to look.']);
     }
-    if (k === 'ret') {
-      if (a.ret === 'idk') return ecom
-        ? ['Pull your repeat rate', 'Customers with two or more orders in the last six months, divided by all customers in that window. That one number tells you whether to focus on new buyers or the ones you have.']
-        : ['Pull a simple cohort', 'Of last month\'s signups, how many came back in weeks two, three and four? Where the line flattens tells you who your real users are.'];
-      return ecom
+    if (k === 'test'){
+      if (low){
+        out.push(['Swap A/B tests for conversations', 'At your volume most tests won\'t reach a clear answer. Watch five session recordings a week (Microsoft Clarity is free) and talk to two recent ' + (ecom ? 'customers' : 'users') + ' about why they almost didn\'t ' + (ecom ? 'buy' : 'sign up') + '.']);
+        out.push(['Make bigger changes, less often', 'Small tweaks get lost at low volume. Change something big, like the headline and the offer together, and compare a full month before and after.']);
+      } else if (a.test === 'ab'){
+        out.push(['Check that your last test split evenly', 'If you set 50/50 and one side got noticeably more visitors, something in the setup is off and the result can\'t be trusted.']);
+        out.push(['Keep every test result in one place', 'Wins, losses and flat results. After ten tests you\'ll see patterns no single test shows you.']);
+      } else {
+        out.push(['Write a one-line bet before every change', 'What you expect to move, by how much, and how you\'ll check. It takes a minute and turns every change into something you learn from.']);
+        out.push(['Run one real A/B test this month', 'Pick your busiest page and test one clear change, like the headline. Decide up front how long it runs, and don\'t stop it early because one side looks ahead.']);
+      }
+    }
+    if (k === 'fun'){
+      if (ecom && a.funnel === 'unsure'){
+        out.push(['Find your leakiest step', 'Line up sessions, product views, add to cart, checkout and purchase. The biggest drop between two steps is your first project.']);
+        out.push(['Watch ten recordings of people who left', 'Microsoft Clarity is free. Filter for visits that added to cart but didn\'t buy, and watch where they hesitate.']);
+      } else if (ecom){
+        var stepName = ({product:'product page',cart:'cart',checkout:'checkout'})[a.funnel];
+        out.push(['Check your hunch about the ' + stepName, 'Compare how many people reach that step with how many get past it. If it really is the worst drop, fix the single biggest objection there first.']);
+        out.push(({
+          product: ['Answer the top three questions under the price', 'Usually sizing, shipping time and returns. If people have to hunt for them, many just leave.'],
+          cart: ['Show the full price before the cart', 'Give a shipping estimate on the product page so the cart total isn\'t a surprise.'],
+          checkout: ['Strip checkout down', 'Remove every field you don\'t need and offer the payment buttons people already use, like Shop Pay, Apple Pay or PayPal.']
+        })[a.funnel]);
+      } else if (a.funnel === 'yt'){
+        out.push(['Measure time to the aha moment', 'How long does it take a new user to get there? Shortening that usually lifts activation more than anything else.']);
+        out.push(['Look closely at who doesn\'t get there', 'Split new users by where they came from or what they signed up for. One group often stalls far more than the rest.']);
+      } else if (a.funnel === 'yn'){
+        out.push(['Start tracking your aha moment', 'Add one event for it and measure what share of new signups reach it in their first week. That\'s your activation rate.']);
+        out.push(['Make it the first thing new users do', 'Point the first screen after signup straight at that action instead of a tour or a settings page.']);
+      } else {
+        out.push(['Name your aha moment as one action', 'Something like "invited a teammate" or "created a first project". Pick the one your best users all do early.']);
+        out.push(['Ask five active users when it clicked', 'Ask when they first thought "this is useful". If three of them give the same answer, that\'s probably your aha moment.']);
+      }
+    }
+    if (k === 'ret'){
+      if (a.ret === 'idk') out.push(ecom
+        ? ['Work out your repeat rate', 'Customers with two or more orders in the last six months, divided by all customers in that window. It tells you whether to focus on new buyers or the ones you have.']
+        : ['Pull one simple cohort', 'Of last month\'s signups, how many came back in weeks two, three and four? Where the line flattens shows you who your real users are.']);
+      out.push(ecom
         ? ['Follow up with first-time buyers', 'Send one well-timed email around when they\'d need the next thing. Compare their repeat rate with buyers who didn\'t get it.']
-        : ['Talk to the people who stayed', 'Find five users who are still active after a month and ask what they did in week one. Then steer new users toward that.'];
+        : ['Talk to the people who stayed', 'Find five users still active after a month and ask what they did in week one. Then steer new users toward that.']);
+      out.push(ecom
+        ? ['Win back customers who drifted', 'Email people who haven\'t ordered in about twice their usual gap. A short note and a reason to come back is enough to test.']
+        : ['Catch people before they drift', 'Flag users whose activity drops off for a week and reach out with something useful. Help works better than a discount.']);
     }
-    return ['Pick one lever and ignore the rest', 'For the next 30 days, choose the one change most likely to move your ' + m + ' and see it all the way through. Slow teams win by doing fewer things.'];
+    if (k === 'spd'){
+      if (a.speed === 'nodev'){
+        out.push(['Start with changes that need no code', 'Copy, images, prices, emails and settings in the tools you already use. There\'s usually more you can change than you\'d think.']);
+        out.push(['Keep a ranked list for when you get help', 'Write down the fixes that need a developer, biggest first, so any hours you do buy go to the one that matters most.']);
+      } else {
+        out.push(['Pick one change and see it through', 'For the next 30 days, choose the change most likely to move your ' + m + ' and finish it. Teams that ship slowly win by doing fewer things.']);
+        out.push(['Separate words from code', 'If your platform lets non-developers edit text and images, small changes don\'t need to wait for a release.']);
+      }
+    }
+    return out.slice(0, 2);
+  }
+  var AREA_HEAD = {
+    meas: 'See your numbers clearly',
+    test: function(){ return S.a.scale === 'lt100' ? 'Learn faster at your size' : 'Know what actually worked'; },
+    fun: function(){ return T() === 'ecom' ? 'Fix the path to purchase' : 'Get new users to value'; },
+    ret: function(){ return T() === 'ecom' ? 'Bring customers back' : 'Keep the users you get'; },
+    spd: 'Ship small changes faster'
+  };
+  function playbook(sc){
+    var groups = [];
+    var mt = FOR_METRIC[S.a.metric];
+    if (mt) groups.push({head: 'To move your ' + metricLower(), items: mt});
+    var overlap = ({retention:'ret', repeat:'ret'})[S.a.metric];
+    sc.weak.filter(function(w){ return w.v < 80 && w.k !== overlap; }).slice(0, 2).forEach(function(w){
+      var h = AREA_HEAD[w.k]; groups.push({head: typeof h === 'function' ? h() : h, items: forArea(w.k)});
+    });
+    return groups;
   }
 
   // ---- rendering ----
@@ -544,24 +653,36 @@ main{max-width:640px;margin:0 auto;padding-block:28px 50vh}
       '<ul class="areas">' + sc.areas.map(function(x){
         return '<li class="' + (weakKeys.indexOf(x.k) > -1 ? 'weak' : '') + '"><span>' + esc(x.label) + '</span><span class="t"><i data-w="' + x.v + '"></i></span><span class="v">' + x.v + '</span></li>';
       }).join('') + '</ul>' +
-      '<h3 class="sugg">Based on your answers, here\'s what I\'d suggest right out of the gate.</h3>' +
-      '<ul class="steps">' + sc.weak.map(function(w){ var s = nextStep(w.k); return '<li><h3>' + esc(s[0]) + '</h3><p>' + esc(s[1]) + '</p></li>'; }).join('') + '</ul>' +
-      '<p class="deeper">I can do a much deeper dive and get you more detailed answers if we get in touch.</p>' +
-      '<p class="lbl">If you want help, these are the audit modules I\'d pick for you</p>' +
-      '<div class="mods">' + mods.map(function(m){ return '<span class="mod"><span class="n">' + m + '</span>' + esc(MODULES[m]) + '</span>'; }).join('') + '<span class="mod"><span class="n">10</span>Next steps</span></div>' +
       '<p class="fine">Scores compare your answers with what I look for in an audit. They\'re a starting point, not an industry benchmark.</p>';
     wrap.appendChild(card);
     requestAnimationFrame(function(){ requestAnimationFrame(function(){ card.querySelectorAll('.t i').forEach(function(i){ i.style.width = i.dataset.w + '%'; }); }); });
     scrollEnd(card);
     await wait(900);
+    await tryThese(sc);
+    await wait(700);
     offer();
+  }
+
+  async function tryThese(sc){
+    var t = el('section', 'turn after'); log.appendChild(t); markCurrent(t);
+    await hostSay(t, ['Here are some things to try for now, picked from your answers. You can do all of these without me.']);
+    var n = 0;
+    var card = el('article', 'res play say');
+    card.innerHTML = playbook(sc).map(function(g){
+      return '<div class="grp"><p class="lbl">' + esc(g.head) + '</p><ol class="steps">' + g.items.map(function(it){
+        n++; return '<li><span class="num">' + (n < 10 ? '0' : '') + n + '</span><div><h3>' + esc(it[0]) + '</h3><p>' + esc(it[1]) + '</p></div></li>';
+      }).join('') + '</ol></div>';
+    }).join('');
+    t.appendChild(card); scrollEnd(card);
+    await wait(900);
+    await hostSay(t, ['I can go a lot deeper on any of these with your actual data if you want to work together.', 'If you\'d rather give these a shot first and see whether you need me, that\'s a good plan too. This page stays here.']);
   }
 
   async function offer(){
     var t = el('section', 'turn after'); log.appendChild(t); markCurrent(t);
-    await hostSay(t, ['Want me to dig into these with you?', 'Plans start at $100 for a 25-minute focus session. A few more questions and I\'ll have what I need to reply properly.']);
+    await hostSay(t, ['So, want to talk?', 'Plans start at $100 for a 25-minute focus session. A few more questions and I\'ll have what I need to reply properly.']);
     var box = el('div', 'opts one');
-    [['yes','Yes, let\'s talk'],['no','Not right now']].forEach(function(o, n){
+    [['yes','Yes, let\'s talk'],['no','I\'ll try these first']].forEach(function(o, n){
       var b = el('button', 'opt say', '<span class="k">' + (n+1) + '</span><span>' + esc(o[1]) + '</span>'); b.type = 'button';
       b.addEventListener('click', function(){
         box.remove();
@@ -575,7 +696,7 @@ main{max-width:640px;margin:0 auto;padding-block:28px 50vh}
 
   async function bye(){
     var t = el('section', 'turn after'); log.appendChild(t); markCurrent(t);
-    await hostSay(t, ['No problem' + hi() + '. Your results stay on this page.', 'If you want to pick it up later, email hello@slopeandsignal.com and mention your score.']);
+    await hostSay(t, ['Sounds good' + hi() + '. Give them a few weeks and see what moves.', 'If you get stuck or want a second set of eyes, email hello@slopeandsignal.com and mention your score.']);
     var a = el('p', 'say', '<a class="go" href="/" style="text-decoration:none;display:inline-block">Back to Slope &amp; Signal</a>'); t.appendChild(a); scrollEnd(a);
   }
 
