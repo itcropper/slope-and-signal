@@ -33,7 +33,6 @@
   color-scheme:light;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--display);font-size:17px;line-height:1.5;font-variation-settings:"wdth" 100;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--hot);outline-offset:3px}
@@ -52,7 +51,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .preview b{color:var(--ink)}
 
 /* chat */
-main{max-width:640px;margin:0 auto;padding-block:28px 40vh}
+main{max-width:640px;margin:0 auto;padding-block:28px 50vh}
 .turn{display:flex;flex-direction:column;gap:14px;margin-bottom:26px}
 .host{font-size:20px;line-height:1.35;font-weight:650;font-variation-settings:"wdth" 94;max-width:34ch;margin:0;text-wrap:pretty}
 .host.soft{font-weight:500;color:var(--mut);font-size:18px}
@@ -105,8 +104,11 @@ main{max-width:640px;margin:0 auto;padding-block:28px 40vh}
 .areas li.weak .t i{background:var(--hot)}
 .areas .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--mut)}
 .lbl{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin:0;color:var(--mut)}
-.steps{display:grid;gap:14px;margin:0;padding:0;list-style:none;counter-reset:s}
-.steps li{border-top:1.5px solid var(--line);padding-top:14px;display:grid;gap:4px}
+.sugg{margin:0;font-size:20px;line-height:1.3;font-weight:750;font-variation-settings:"wdth" 92;max-width:40ch}
+.steps{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+.steps li{position:relative;padding-left:22px;display:grid;gap:4px}
+.steps li::before{content:"";position:absolute;left:2px;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--hot)}
+.deeper{margin:0;font-size:17px;font-weight:600;max-width:52ch}
 .steps h3{margin:0;font-size:18px;font-weight:750;font-variation-settings:"wdth" 90}
 .steps p{margin:0;color:var(--mut);font-size:16px;max-width:60ch}
 .mods{display:flex;flex-wrap:wrap;gap:8px}
@@ -126,7 +128,6 @@ main{max-width:640px;margin:0 auto;padding-block:28px 40vh}
 .actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 
 @media (prefers-reduced-motion: reduce){
-  html{scroll-behavior:auto}
   .say{animation:none;opacity:1;transform:none}
   .typing i{animation:none;opacity:.6}
   .bar i,.areas .t i{transition:none}
@@ -171,7 +172,28 @@ main{max-width:640px;margin:0 auto;padding-block:28px 40vh}
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function el(tag, cls, html){ var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
   function wait(ms){ return new Promise(function(r){ setTimeout(r, reduce ? Math.min(ms, 120) : ms); }); }
-  function scrollEnd(node){ (node || log.lastElementChild || log).scrollIntoView({block:'end', behavior: reduce ? 'auto' : 'smooth'}); }
+  // Scrolling: the conversation only ever moves up. After each new line we scroll just far enough to show it,
+  // never back up, and never so far that the current question's first line slides under the header.
+  var topBar = document.querySelector('.top');
+  var followRaf = 0;
+  function headerH(){ return (topBar ? topBar.getBoundingClientRect().bottom : 0) + 16; }
+  function follow(){
+    if (followRaf) return;
+    followRaf = requestAnimationFrame(function(){
+      followRaf = 0;
+      var last = log.lastElementChild; if (!last) return;
+      var vh = window.innerHeight, y = window.scrollY;
+      var lastBottom = last.getBoundingClientRect().bottom + y;
+      var want = lastBottom - vh + 32;
+      var cur = log.querySelector('.turn.cur') || last;
+      var cap = cur.getBoundingClientRect().top + y - headerH();
+      if (want > cap) want = cap;
+      if (want > y + 2) window.scrollTo({top: want, behavior: reduce ? 'auto' : 'smooth'});
+    });
+  }
+  function scrollEnd(){ follow(); }
+  function markCurrent(turn){ log.querySelectorAll('.turn.cur').forEach(function(t){ t.classList.remove('cur'); }); turn.classList.add('cur'); }
+  function showTurn(turn){ var top = turn.getBoundingClientRect().top + window.scrollY - headerH(); window.scrollTo({top: Math.max(0, top), behavior: reduce ? 'auto' : 'smooth'}); }
 
   // ---- state ----
   var S = { id: uuid(), a: {} };
@@ -180,6 +202,8 @@ main{max-width:640px;margin:0 auto;padding-block:28px 40vh}
   var ref = (document.referrer || '').slice(0, 300);
 
   function name(){ return S.a.name || 'friend'; }
+  function isCo(){ return S.a.who === 'co'; }
+  function hi(){ return isCo() ? '' : ', ' + name(); }   // ", Sam" for a person, nothing for a company
   function T(){ return S.a.track; } // 'ecom' | 'saas'
   function unit(){ return T() === 'ecom' ? 'orders' : 'signups'; }
 
@@ -196,15 +220,20 @@ main{max-width:640px;margin:0 auto;padding-block:28px 40vh}
   // ---- the conversation ----
   // kind: choice | text | email | multi. Steps with main:true count toward progress.
   var STEPS = [
-    { id:'name', main:true, kind:'text', placeholder:'First name', max:60,
-      ask: function(){ return ['Hey, I\'m Ian.', 'This growth check takes about two minutes. Ten quick questions, then you get a score and the three places I\'d look first.', 'What should I call you?']; },
-      ack: function(v){ return 'Nice to meet you, ' + v + '.'; } },
+    { id:'who', kind:'choice',
+      ask: function(){ return ['Hey, I\'m Ian.', 'This growth check takes about two minutes. A few quick questions, then you get a score and what I\'d do first.', 'Are you here for you, or for your company?']; },
+      options: function(){ return [['me','For me'],['co','For my company']]; } },
+
+    { id:'name', main:true, kind:'text', max:80,
+      placeholder: function(){ return isCo() ? 'Company name' : 'First name'; },
+      ask: function(){ return [isCo() ? 'What\'s the company called?' : 'What should I call you?']; },
+      ack: function(v){ return isCo() ? 'Got it. Let\'s see how ' + v + ' is doing.' : 'Nice to meet you, ' + v + '.'; } },
 
     { id:'type', main:true, kind:'choice',
       ask: function(){ return ['What are you growing?']; },
       options: function(){ return [['ecom','An online store'],['saas','A software product or app'],['other','Something else']]; },
       after: function(v){ if (v !== 'other') S.a.track = v; },
-      ack: function(v){ if (v === 'ecom') return 'A store. Then we\'ll follow the path from first visit to paid order.'; if (v === 'saas') return 'Software. Then we\'ll follow the path from signup to someone who sticks around.'; return null; } },
+      ack: function(){ return null; } },
 
     { id:'type2', kind:'choice', skip: function(){ return S.a.type !== 'other'; },
       ask: function(){ return ['Got it. Do your customers mostly pay per order, or on a subscription?']; },
@@ -294,14 +323,14 @@ main{max-width:640px;margin:0 auto;padding-block:28px 40vh}
       } },
 
     { id:'speed', main:true, kind:'choice',
-      ask: function(){ return ['Last one, ' + name() + '. How fast can a small change, like new button copy, go live?']; },
+      ask: function(){ return ['Last one' + hi() + '. How fast can a small change, like new button copy, go live?']; },
       options: function(){ return [['day','Same day'],['week','Within a week'],['weeks','A few weeks'],['nodev','We\'d need a developer we don\'t have']]; },
       ack: function(v){
         return ({ day:'That\'s a real advantage. Fixes can ship as fast as we find them.', week:'Workable. Weekly is a fine rhythm for testing.', weeks:'Then the order you fix things in matters a lot.', nodev:'Good to know. I\'ll favor next steps you can do without one.' })[v];
       } },
 
     { id:'email', kind:'email',
-      ask: function(){ return ['That\'s everything, ' + name() + '. Your score is ready.', 'What\'s the best email for you? Your results show up right here, and it\'s how I\'d reach you if you want help.']; } }
+      ask: function(){ return [isCo() ? 'That\'s everything. The score for ' + name() + ' is ready.' : 'That\'s everything, ' + name() + '. Your score is ready.', 'What\'s the best email for you? Your results show up right here, and it\'s how I\'d reach you if you want help.']; } }
   ];
   var MAIN_TOTAL = STEPS.filter(function(s){ return s.main; }).length;
 
@@ -401,6 +430,7 @@ main{max-width:640px;margin:0 auto;padding-block:28px 40vh}
     if (i >= STEPS.length) return;
     var st = STEPS[i];
     var turn = el('section', 'turn'); turn.dataset.i = i; log.appendChild(turn);
+    markCurrent(turn);
     setProgress();
     await hostSay(turn, st.ask());
     if (my !== token) return;
@@ -425,9 +455,10 @@ main{max-width:640px;margin:0 auto;padding-block:28px 40vh}
       box = el('form', 'say');
       box.noValidate = true;
       var isEmail = st.kind === 'email';
+      var ph = typeof st.placeholder === 'function' ? st.placeholder() : (st.placeholder || '');
       box.innerHTML = '<div class="field"><input id="in-' + st.id + '" name="' + st.id + '" ' +
-        (isEmail ? 'type="email" autocomplete="email" inputmode="email" placeholder="you@company.com"' : 'type="text" autocomplete="given-name" placeholder="' + esc(st.placeholder) + '"') +
-        ' maxlength="' + (isEmail ? 254 : (st.max || 120)) + '" aria-label="' + (isEmail ? 'Email' : esc(st.placeholder)) + '"><button class="go" type="submit" disabled>' + (isEmail ? 'Show my results' : 'OK') + ' →</button></div>' +
+        (isEmail ? 'type="email" autocomplete="email" inputmode="email" placeholder="you@company.com"' : 'type="text" autocomplete="' + (isCo() ? 'organization' : 'given-name') + '" placeholder="' + esc(ph) + '"') +
+        ' maxlength="' + (isEmail ? 254 : (st.max || 120)) + '" aria-label="' + (isEmail ? 'Email' : esc(ph)) + '"><button class="go" type="submit" disabled>' + (isEmail ? 'Show my results' : 'OK') + ' →</button></div>' +
         '<div class="hp" aria-hidden="true"><label>Leave this empty <input tabindex="-1" autocomplete="off" name="website_hp"></label></div>' +
         (isEmail ? '<p class="hint">Used only to follow up on this. No newsletter, no list.</p>' : '') +
         '<p class="err" hidden></p>';
@@ -439,7 +470,7 @@ main{max-width:640px;margin:0 auto;padding-block:28px 40vh}
         var v = input.value.trim();
         if (!valid(v)){ err.textContent = isEmail ? 'That email doesn\'t look right. Check for a typo?' : 'Type something first.'; err.hidden = false; return; }
         S.hp = box.querySelector('[name=website_hp]').value;
-        if (!isEmail) v = v.replace(/\s+/g, ' ').slice(0, 60);
+        if (!isEmail) v = v.replace(/\s+/g, ' ').slice(0, 80);
         answer(turn, st, i, v, v);
       });
       turn.appendChild(box); scrollEnd(box);
@@ -476,8 +507,10 @@ main{max-width:640px;margin:0 auto;padding-block:28px 40vh}
     var turn = log.querySelector('.turn[data-i="' + i + '"]');
     Array.prototype.slice.call(turn.querySelectorAll('.me, .host.soft, .typing')).forEach(function(n){ n.remove(); });
     S.inq = null;
+    markCurrent(turn);
     setProgress();
     renderControl(turn, STEPS[i], i);
+    showTurn(turn);
   }
 
   // ---- saving ----
@@ -496,13 +529,13 @@ main{max-width:640px;margin:0 auto;padding-block:28px 40vh}
     var sc = scores(), mods = modules(sc.weak), v = verdict(sc.overall);
     S.result = {sc:sc, mods:mods};
     save('growth_checks', {
-      id: S.id, first_name: S.a.name, email: S.a.email, business_type: T(),
+      id: S.id, first_name: isCo() ? null : S.a.name, company: isCo() ? S.a.name : null, here_for: S.a.who, email: S.a.email, business_type: T(),
       answers: S.a, scores: sc.areas.reduce(function(o,x){ o[x.k] = x.v; return o; }, {}),
       overall: sc.overall, weak_areas: sc.weak.map(function(w){ return w.k; }),
       recommended_modules: mods, referrer: ref || null, utm: utm, quiz_version: VERSION
     });
-    var wrap = el('section', 'turn after'); log.appendChild(wrap);
-    await hostSay(wrap, ['Here\'s your growth check, ' + name() + '.']);
+    var wrap = el('section', 'turn after'); log.appendChild(wrap); markCurrent(wrap);
+    await hostSay(wrap, [isCo() ? 'Here\'s the growth check for ' + name() + '.' : 'Here\'s your growth check, ' + name() + '.']);
     var weakKeys = sc.weak.map(function(w){ return w.k; });
     var card = el('article', 'res say');
     card.innerHTML =
@@ -511,8 +544,9 @@ main{max-width:640px;margin:0 auto;padding-block:28px 40vh}
       '<ul class="areas">' + sc.areas.map(function(x){
         return '<li class="' + (weakKeys.indexOf(x.k) > -1 ? 'weak' : '') + '"><span>' + esc(x.label) + '</span><span class="t"><i data-w="' + x.v + '"></i></span><span class="v">' + x.v + '</span></li>';
       }).join('') + '</ul>' +
-      '<p class="lbl">Where I\'d start</p>' +
-      '<ol class="steps">' + sc.weak.map(function(w){ var s = nextStep(w.k); return '<li><h3>' + esc(s[0]) + '</h3><p>' + esc(s[1]) + '</p></li>'; }).join('') + '</ol>' +
+      '<h3 class="sugg">Based on your answers, here\'s what I\'d suggest right out of the gate.</h3>' +
+      '<ul class="steps">' + sc.weak.map(function(w){ var s = nextStep(w.k); return '<li><h3>' + esc(s[0]) + '</h3><p>' + esc(s[1]) + '</p></li>'; }).join('') + '</ul>' +
+      '<p class="deeper">I can do a much deeper dive and get you more detailed answers if we get in touch.</p>' +
       '<p class="lbl">If you want help, these are the audit modules I\'d pick for you</p>' +
       '<div class="mods">' + mods.map(function(m){ return '<span class="mod"><span class="n">' + m + '</span>' + esc(MODULES[m]) + '</span>'; }).join('') + '<span class="mod"><span class="n">10</span>Next steps</span></div>' +
       '<p class="fine">Scores compare your answers with what I look for in an audit. They\'re a starting point, not an industry benchmark.</p>';
@@ -524,8 +558,8 @@ main{max-width:640px;margin:0 auto;padding-block:28px 40vh}
   }
 
   async function offer(){
-    var t = el('section', 'turn after'); log.appendChild(t);
-    await hostSay(t, ['Want me to dig into these with you?', 'The audit is one week, $1,000 flat, and I\'d start with the modules above. A few more questions and I\'ll have what I need to reply properly.']);
+    var t = el('section', 'turn after'); log.appendChild(t); markCurrent(t);
+    await hostSay(t, ['Want me to dig into these with you?', 'A few more questions and I\'ll have what I need to reply properly.']);
     var box = el('div', 'opts one');
     [['yes','Yes, let\'s talk'],['no','Not right now']].forEach(function(o, n){
       var b = el('button', 'opt say', '<span class="k">' + (n+1) + '</span><span>' + esc(o[1]) + '</span>'); b.type = 'button';
@@ -540,8 +574,8 @@ main{max-width:640px;margin:0 auto;padding-block:28px 40vh}
   }
 
   async function bye(){
-    var t = el('section', 'turn after'); log.appendChild(t);
-    await hostSay(t, ['No problem, ' + name() + '. Your results stay on this page.', 'If you want to pick it up later, email hello@slopeandsignal.com and mention your score.']);
+    var t = el('section', 'turn after'); log.appendChild(t); markCurrent(t);
+    await hostSay(t, ['No problem' + hi() + '. Your results stay on this page.', 'If you want to pick it up later, email hello@slopeandsignal.com and mention your score.']);
     var a = el('p', 'say', '<a class="go" href="/" style="text-decoration:none;display:inline-block">Back to Slope &amp; Signal</a>'); t.appendChild(a); scrollEnd(a);
   }
 
@@ -552,27 +586,27 @@ main{max-width:640px;margin:0 auto;padding-block:28px 40vh}
   };
   async function inquiry(){
     S.inq = { tools: [] };
-    var t1 = el('section', 'turn after'); log.appendChild(t1);
+    var t1 = el('section', 'turn after'); log.appendChild(t1); markCurrent(t1);
     await hostSay(t1, ['Great. What\'s the website?']);
     var site = await askText(t1, 'yourcompany.com', 'url', 200);
     S.inq.website = site;
     await hostSay(t1, [T() === 'ecom' ? 'Got it. I\'ll take a look at the store before we talk.' : 'Got it. I\'ll poke around the signup flow before we talk.'], 'soft');
 
-    var t2 = el('section', 'turn after'); log.appendChild(t2);
+    var t2 = el('section', 'turn after'); log.appendChild(t2); markCurrent(t2);
     await hostSay(t2, ['Which of these do you already use? Pick any that apply.']);
     S.inq.tools = await askMulti(t2, TOOLS[T()].concat(['None of these']));
     var tl = S.inq.tools.filter(function(x){ return x !== 'None of these'; });
     await hostSay(t2, [tl.length ? 'Good, that\'s enough to work with. We sort out access after we talk.' : 'That\'s fine. Part of the audit can be getting the basics set up.'], 'soft');
 
-    var t3 = el('section', 'turn after'); log.appendChild(t3);
+    var t3 = el('section', 'turn after'); log.appendChild(t3); markCurrent(t3);
     await hostSay(t3, ['You said ' + metricLower() + ' is the number to move. What would make the next 90 days a clear win?']);
     S.inq.win = await askText(t3, S.a.metric === 'conv' ? 'Conversion from 1.8% to 2.5%' : S.a.metric === 'activation' ? 'Half of new signups reach the aha moment' : 'A rough target is fine', 'text', 400);
 
-    var t4 = el('section', 'turn after'); log.appendChild(t4);
+    var t4 = el('section', 'turn after'); log.appendChild(t4); markCurrent(t4);
     await hostSay(t4, ['When would you want to start?']);
     S.inq.timing = await askChoice(t4, [['now','This month'],['next','Next month'],['explore','Just exploring']]);
 
-    var t5 = el('section', 'turn after'); log.appendChild(t5);
+    var t5 = el('section', 'turn after'); log.appendChild(t5); markCurrent(t5);
     await hostSay(t5, ['Here\'s what I\'ll get. Change anything, then send it over.']);
     review(t5);
   }
@@ -619,7 +653,7 @@ main{max-width:640px;margin:0 auto;padding-block:28px 40vh}
     var timingLbl = {now:'This month', next:'Next month', explore:'Just exploring'};
     var f = el('form', 'rev say'); f.noValidate = true;
     f.innerHTML =
-      '<div class="two"><label>Name<input id="r-name" maxlength="80" value="' + esc(S.a.name) + '"></label>' +
+      '<div class="two"><label>' + (isCo() ? 'Company' : 'Name') + '<input id="r-name" maxlength="80" value="' + esc(S.a.name) + '"></label>' +
       '<label>Email<input id="r-email" type="email" maxlength="254" value="' + esc(S.a.email) + '"></label></div>' +
       '<div class="two"><label>Website<input id="r-site" maxlength="200" value="' + esc(S.inq.website) + '"></label>' +
       '<label>When<select id="r-timing">' + Object.keys(timingLbl).map(function(k){ return '<option value="' + k + '"' + (k === S.inq.timing ? ' selected' : '') + '>' + timingLbl[k] + '</option>'; }).join('') + '</select></label></div>' +
@@ -647,7 +681,7 @@ main{max-width:640px;margin:0 auto;padding-block:28px 40vh}
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ err.textContent = 'That email doesn\'t look right. Check for a typo?'; err.hidden = false; return; }
       send.disabled = true; send.textContent = 'Sending…'; err.hidden = true;
       var r = await save('inquiries', {
-        id: uuid(), growth_check_id: S.id, name: g('r-name'), email: email, website: g('r-site'),
+        id: uuid(), growth_check_id: S.id, name: isCo() ? null : g('r-name'), company: isCo() ? g('r-name') : null, email: email, website: g('r-site'),
         business_type: T(), focus_metric: g('r-metric'), win_90: g('r-win'), timing: g('r-timing'),
         modules: mods.concat(['10']), tools: S.inq.tools, notes: g('r-notes') || null,
         overall: S.result.sc.overall, quiz_version: VERSION
@@ -659,8 +693,8 @@ main{max-width:640px;margin:0 auto;padding-block:28px 40vh}
       }
       f.querySelectorAll('input,select,textarea,button').forEach(function(x){ x.disabled = true; });
       send.textContent = 'Sent';
-      var t = el('section', 'turn after'); log.appendChild(t);
-      await hostSay(t, ['Sent. Thanks, ' + name() + '.', 'I read every one of these myself and reply by email, usually within a day or two. I\'ll come with a first look at your ' + (T() === 'ecom' ? 'store' : 'product') + ', not a sales pitch.']);
+      var t = el('section', 'turn after'); log.appendChild(t); markCurrent(t);
+      await hostSay(t, ['Sent. Thanks' + hi() + '.', 'I read every one of these myself and reply by email, usually within a day or two. I\'ll come with a first look at your ' + (T() === 'ecom' ? 'store' : 'product') + ', not a sales pitch.']);
       count.textContent = 'Sent';
       if (r.preview){ var pv = el('p', 'hint say', 'Preview only: nothing was actually sent or saved.'); t.appendChild(pv); scrollEnd(pv); }
     });
