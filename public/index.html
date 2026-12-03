@@ -38,7 +38,8 @@
         {"@type": "Offer", "name": "Focus session", "price": "100", "priceCurrency": "USD", "description": "One 25-minute call on a focus you pick. Both sides come prepared."},
         {"@type": "Offer", "name": "Snapshot", "price": "250", "priceCurrency": "USD", "description": "One audit module, written findings and a 30-minute call."},
         {"@type": "Offer", "name": "Focused audit", "price": "500", "priceCurrency": "USD", "description": "Two audit modules, ranked next steps and a 45-minute readout."},
-        {"@type": "Offer", "name": "Audit plus a month", "price": "2500", "priceCurrency": "USD", "description": "Three audit modules, ranked next steps, then four weekly check-ins."}
+        {"@type": "Offer", "name": "Full audit", "price": "1000", "priceCurrency": "USD", "description": "Three audit modules, one week, ranked next steps and a readout."},
+        {"@type": "Offer", "name": "Full audit plus a month", "price": "2500", "priceCurrency": "USD", "description": "Three audit modules, ranked next steps, then four weekly check-ins."}
       ]
     },
     {
@@ -148,8 +149,9 @@ a{color:inherit}
 
 /* price */
 .price{background:var(--ink);color:var(--bg);padding-block:130px}
-.tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-@media (max-width:1000px){.tiers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tiers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+@media (max-width:1240px){.tiers{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:820px){.tiers{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.tiers{grid-template-columns:minmax(0,1fr)}}
 .tier{border:1.5px solid #33363d;border-radius:18px;padding:24px 22px;display:flex;flex-direction:column;gap:14px}
 .tier.top{border-color:var(--hot)}
@@ -211,6 +213,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 .cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:40px;margin-top:44px;align-items:start}
 @media (max-width:860px){.cgrid{grid-template-columns:minmax(0,1fr)}}
 .end .cintro p{margin:0 0 16px;font-size:20px;max-width:38ch}
+.end .cintro .found2{font-weight:700;font-size:18px}
 .cform{display:grid;gap:16px;background:var(--white);border:2px solid var(--ink);border-radius:24px;padding:clamp(20px,3.5vw,32px)}
 .cform label{display:grid;gap:6px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
 .cform label span{font-weight:500;text-transform:none;letter-spacing:0}
@@ -253,8 +256,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
       </div>
       <div class="hero-foot">
         <div>
-          <h1>One-week growth audits that find where your funnel leaks.</h1>
-          <p>For startups and online stores. Start with a free 2-minute checkup or a $100 focus session.</p>
+          <h1>Find where your funnel leaks, and what to fix first.</h1>
+          <p>Growth audits for online stores and software startups. Start with a free 2-minute checkup or a $100 focus session.</p>
         </div>
         <div class="cta"><a class="btn" href="/growth-check/?src=hero" data-cta="hero">Start your free checkup →</a><a class="sub" href="#contact" data-cta="hero-contact">or tell me what you want to fix</a></div>
       </div>
@@ -304,11 +307,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     <p class="eyebrow" id="how-h">How it works</p>
     <div class="cw"><article class="card" style="--n:0"><span class="num">01</span><h3>Take the free checkup</h3><p>Two minutes. You get a score across five areas, the first three things I'd fix, and the plan I'd suggest.</p></article></div>
     <div class="cw"><article class="card" style="--n:1"><span class="num">02</span><h3>Talk it through</h3><p>$100 for 25 minutes. You pick the focus, we both come prepared, and you leave with the first thing to try.</p></article></div>
-    <div class="cw"><article class="card" style="--n:2"><span class="num">03</span><h3>Go deeper</h3><p>A one-week audit when you want the full plan. I dig into your analytics, flows and data, then hand you a ranked list of fixes, each with an owner, a metric and a first step.</p></article></div>
+    <div class="cw"><article class="card" style="--n:2"><span class="num">03</span><h3>Go deeper, from $500</h3><p>A one-week audit when you want the full plan. I dig into your analytics, flows and data, then hand you a ranked list of fixes, each with an owner, a metric and a first step.</p></article></div>
   </section>
 
   <section class="inline g" aria-label="Get started">
-    <div class="wrap"><p>Start with whichever step fits.</p><div class="btns"><a class="btn" href="/growth-check/?src=inline3" data-cta="inline3">Take the free checkup</a><a class="btn line" href="/?plan=focus#contact" data-plan="focus" data-cta="inline3-focus">Book a $100 session</a></div></div>
+    <div class="wrap"><p>Start with whichever step fits.</p><div class="btns"><a class="btn" href="/growth-check/?src=inline3" data-cta="inline3">Take the free checkup</a><a class="btn line" href="/?plan=focus#contact" data-plan="focus" data-cta="inline3-focus">Request a $100 session</a></div></div>
   </section>
 
   <section class="price g" id="price">
@@ -316,10 +319,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
       <p class="eyebrow">Price</p>
       <h2 class="up">Pick your depth</h2>
       <div class="tiers">
-        <article class="tier"><p class="tp">$100</p><h3>Focus session</h3><ul><li>One 25-minute call</li><li>You pick the focus, and we both come prepared</li><li>You leave with the first thing to try</li><li>If you don't leave with one thing worth trying, I'll refund it</li><li data-credit>Counts toward a bigger plan if you go further</li></ul><a class="btn tb" href="/?plan=focus#contact" data-plan="focus" data-cta="price-focus">Book a session</a></article>
+        <article class="tier"><p class="tp">$100</p><h3>Focus session</h3><ul><li>One 25-minute call</li><li>You pick the focus, and we both come prepared</li><li>You leave with the first thing to try</li><li>If you don't leave with one thing worth trying, I'll refund it</li><li data-credit>Counts toward a bigger plan if you go further</li></ul><a class="btn tb" href="/?plan=focus#contact" data-plan="focus" data-cta="price-focus">Request a session</a></article>
         <article class="tier"><p class="tp">$250</p><h3>Snapshot</h3><ul><li>One module of your choice</li><li>Written findings</li><li>A 30-minute call to walk through them</li></ul><a class="btn tb" href="/?plan=snapshot#contact" data-plan="snapshot" data-cta="price-snapshot">Start with this</a></article>
         <article class="tier"><p class="tp">$500</p><h3>Focused audit</h3><ul><li>Two modules of your choice</li><li>Ranked next steps</li><li>A 45-minute readout</li></ul><a class="btn tb" href="/?plan=focused#contact" data-plan="focused" data-cta="price-focused">Start with this</a></article>
-        <article class="tier top"><p class="tag">Recommended for stores and apps doing 1,000+ orders or signups a month</p><p class="tp">$2,500</p><h3>Audit plus a month</h3><ul><li>Three modules of your choice</li><li>Kickoff, readout and ranked next steps</li><li>Four weekly check-ins while you ship the first fixes</li></ul><a class="btn tb" href="/?plan=month#contact" data-plan="month" data-cta="price-month">Start with this</a></article>
+        <article class="tier top"><p class="tag">Recommended for 100 to 1,000 orders or signups a month</p><p class="tp">$1,000</p><h3>Full audit</h3><ul><li>Three modules of your choice</li><li>One week of digging</li><li>Kickoff, readout and ranked next steps</li></ul><a class="btn tb" href="/?plan=full#contact" data-plan="full" data-cta="price-full">Start with this</a></article>
+        <article class="tier top"><p class="tag">Recommended for 1,000+ orders or signups a month</p><p class="tp">$2,500</p><h3>Full audit plus a month</h3><ul><li>Three modules of your choice</li><li>Kickoff, readout and ranked next steps</li><li>Four weekly check-ins while you ship the first fixes</li></ul><a class="btn tb" href="/?plan=month#contact" data-plan="month" data-cta="price-month">Start with this</a></article>
       </div>
       <p class="found">My first five clients get 20% off in exchange for an honest testimonial.</p>
       <p class="pnote">Flat fees, no retainer required. Not sure which fits? <a href="/growth-check/?src=price" data-cta="price-checkup">Take the 2-minute checkup</a> or <a href="#contact" data-cta="price-contact">send me a note</a>.</p>
@@ -342,7 +346,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     <div class="wrap">
       <h2 class="up">Questions</h2>
       <details><summary>Who is the growth audit for?</summary><p>Startups and online stores that have traffic and data but no full-time growth lead to make sense of it.</p></details>
-      <details><summary>What do I need to provide?</summary><p>Read access to your analytics and store or product data, a 45-minute kickoff call, and a short check-in midweek.</p></details>
+      <details><summary>What do I need to provide?</summary><p>For the $100 session, just a few lines on what you want to fix. For the Snapshot and up, read access to your analytics and store or product data, plus one kickoff call.</p></details>
+      <details><summary>What happens on the $100 call?</summary><p>You tell me the one number you want to move. I look at your site before we talk. In 25 minutes we pick the first thing to try, and you leave with it written down. If it isn't worth it, I refund it.</p></details>
+      <details><summary>What if I don't have much traffic?</summary><p>Then A/B tests aren't the tool yet. I'll point you at the changes and customer conversations that work at your size. The free checkup tells you which camp you're in.</p></details>
+      <details><summary>Is my data safe?</summary><p>I only ask for read access, I never need admin or payment access, and I'll remove my access when we're done.</p></details>
+      <details><summary>How fast can we start?</summary><p>Usually within a week of saying yes. The $100 session can be the same week.</p></details>
       <details><summary>What do I get at the end?</summary><p>A short readout and a ranked list of next steps and experiments, each with an owner, a metric and a first move.</p></details>
       <details><summary>Can you help after the audit?</summary><p>Yes. If you want help running the experiments, we can set up ongoing support once the audit is done.</p></details>
     </div>
@@ -355,6 +363,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
         <div class="cintro">
           <p>Tell me a little about your business and what you want to fix. I read every one of these myself and reply by email, usually within a day or two.</p>
           <p>Not sure where to start? <a href="/growth-check/?src=contact" data-cta="contact-checkup">Take the two-minute free checkup</a> and get your three weakest spots first.</p>
+          <p class="found2">My first five clients get 20% off in exchange for an honest testimonial.</p>
         </div>
         <form class="cform" id="contact-form" novalidate>
           <div class="two">
@@ -367,7 +376,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
             <option value="focus">$100 Focus session</option>
             <option value="snapshot">$250 Snapshot</option>
             <option value="focused">$500 Focused audit</option>
-            <option value="month">$2,500 Audit plus a month</option>
+            <option value="full">$1,000 Full audit</option>
+            <option value="month">$2,500 Full audit plus a month</option>
           </select></label>
           <label>What do you want to fix? <span>(optional)</span><textarea name="notes" rows="4" maxlength="2000"></textarea></label>
           <div class="hp" aria-hidden="true"><label>Leave this empty <input name="company_hp" tabindex="-1" autocomplete="off"></label></div>
@@ -379,7 +389,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   </section>
 </main>
 
-<footer class="g"><div class="wrap"><span>© 2026 Slope &amp; Signal</span><span>One-week growth audits</span></div></footer>
+<footer class="g"><div class="wrap"><span>© 2026 Slope &amp; Signal</span><span>Growth audits for stores and startups</span></div></footer>
 
 
 <script>
@@ -486,6 +496,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   var sel = form.querySelector('[name=plan]');
   var source = 'contact';
   var q = new URLSearchParams(location.search), hq = location.hash.indexOf('?') > -1 ? new URLSearchParams(location.hash.split('?')[1]) : null;
+  var utm = {};
+  ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){ var v = q.get(k); if (v) utm[k] = v.slice(0, 120); });
+  var src = q.get('src') || (hq && hq.get('src')); if (src) utm.src = src.slice(0, 40);
+  var ref = (document.referrer || '').slice(0, 300);
+  track('page_view', { src: utm.src || null, utm: utm, referrer: ref || null, device: window.innerWidth < 700 ? 'phone' : 'desktop' });
   var startPlan = q.get('plan') || (hq && hq.get('plan'));
   if (startPlan && sel.querySelector('option[value="' + startPlan.replace(/[^a-z]/g, '') + '"]')){ sel.value = startPlan; source = 'tier'; }
 
@@ -507,13 +522,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     if (f('company_hp')){ done(); return; }
     btn.disabled = true; btn.textContent = 'Sending…';
     var r = await post('ss_inquiries', { id: uuid(), source: source, name: f('name').slice(0, 80), email: f('email'), website: f('website') || null,
-      notes: f('notes') || null, plan: sel.value, page: (location.pathname + location.search).slice(0, 300), quiz_version: 'home-contact-v1' });
+      notes: f('notes') || null, plan: sel.value, page: (location.pathname + location.search).slice(0, 300), quiz_version: 'home-contact-v2', utm: utm, referrer: ref || null });
     if (!r.ok){ btn.disabled = false; btn.textContent = 'Send to Ian →'; return fail('That didn\'t go through. Try once more in a minute.'); }
     track('contact_submit', { plan: sel.value, source: source });
     done(r.preview);
     function done(pv){
       var first = f('name').split(' ')[0];
-      form.innerHTML = '<p class="sent">Sent. Thanks, ' + first.replace(/[&<>"']/g, '') + '.</p><p>' + (ALERTS_ON ? 'I\'ll reply within one business day.' : 'I\'ll reply by email, usually within a day or two.') + (pv ? ' (Preview only: nothing was saved.)' : '') + '</p>';
+      form.innerHTML = '<p class="sent">Sent. Thanks, ' + first.replace(/[&<>"']/g, '') + '.</p><p>' + (sel.value === 'focus' ? (ALERTS_ON ? 'I\'ll reply within one business day with two times that work.' : 'I\'ll reply by email with two times that work, usually within a day or two.') : (ALERTS_ON ? 'I\'ll reply within one business day.' : 'I\'ll reply by email, usually within a day or two.')) + (pv ? ' (Preview only: nothing was saved.)' : '') + '</p>';
     }
   });
 })();

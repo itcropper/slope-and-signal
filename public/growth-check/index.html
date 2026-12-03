@@ -87,6 +87,7 @@ main{max-width:640px;margin:0 auto;padding-block:28px 50vh}
 .go:disabled{opacity:.35;cursor:default}
 .go.hot{background:var(--hot);color:var(--ink)}
 .ghost{background:none;border:0;font:inherit;font-size:15px;color:var(--mut);text-decoration:underline;cursor:pointer;padding:8px 4px}
+.opts .ghost{justify-self:start;text-align:left;padding:4px 2px}
 .hint{font-size:13px;color:var(--mut);margin:2px 0 0}
 .err{font-size:14px;color:#b3261e;margin:0}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
@@ -147,6 +148,10 @@ main{max-width:640px;margin:0 auto;padding-block:28px 50vh}
 .who .ghost{font-size:14px;padding:0 4px}
 .flbl{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
 .planline{margin:0;font-weight:750;font-size:17px}
+.opt-l{font-weight:400;text-transform:none;letter-spacing:0;color:var(--mut)}
+.share{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.share .ghost{font-size:15px}
+.share input{flex:1 1 260px;min-width:0;font:inherit;font-size:14px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
 .actions .ghost{text-decoration:underline}
 
 /* review card */
@@ -188,16 +193,17 @@ main{max-width:640px;margin:0 auto;padding-block:28px 50vh}
   // ---- config: fill in after the Supabase project exists ----
   var SB_URL = 'https://cdbaztbdvjnfwoqofwem.supabase.co';   // bygone-dev project, ss_ tables
   var SB_KEY = 'sb_publishable_gw7J93HIngfCrAhiREykXw_3fKfpURd';   // publishable key (sb_publishable_...), safe to ship: the tables only accept inserts
-  var VERSION = 'growth-check-v2';
+  var VERSION = 'growth-check-v3';
 
   // ---- hooks waiting on Ian: fill or flip these when he decides ----
   var BOOKING_URL = '';     // booking link for the $100 focus session (Cal.com or Calendly)
   var ALERTS_ON = false;    // true once new inquiries email Ian; the thank-you then promises one business day
-  var SOFT_CLOSE = true;    // keeps the "give these a shot first" lines Ian asked for; the audit suggests turning them off
+  var SOFT_CLOSE = true;    // Dec 3, Ian: "these are yours either way" tips intro and the "worth the most" close line
   var ROLE_Q = false;       // asks "What's your role?" after the first question (turns on rule R0 and the role lines)
   var CHECKIN_Q = false;    // "Want me to check in once in three weeks?" needs the email service
   var FOUNDING_LINE = 'My first five clients get 20% off in exchange for an honest testimonial.';   // founding-client offer on the plan card ('' hides it)
   var GUARANTEE_LINE = 'If you don\'t leave with one thing worth trying, I\'ll refund it.';         // refund promise on the $100 plan card ('' hides it)
+  var RESULTS_EMAIL_ON = false;   // true once audit@slopeandsignal.com both sends (Resend) and receives mail; the email ask then promises a copy
   var CREDIT_LINE = 'The $100 counts toward a bigger plan if you go further.';                    // waiting on Ian's confirmation ('' hides it)
 
   var preview = !SB_URL || !SB_KEY;
@@ -244,10 +250,15 @@ main{max-width:640px;margin:0 auto;padding-block:28px 50vh}
   ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){ var v = params.get(k); if (v) utm[k] = v.slice(0, 120); });
   if (params.get('src')) utm.src = params.get('src').slice(0, 40);
   var ref = (document.referrer || '').slice(0, 300);
+  // personal links: /growth-check/?for=Company&name=First (only the name Ian typed, nothing fetched)
+  function cleanName(v, n){ v = String(v || '').replace(/\s+/g, ' ').trim(); return (!v || v.length > n || /[^\p{L}\p{N} &.'\-]/u.test(v)) ? null : v; }
+  var forCo = cleanName(params.get('for'), 60), forFirst = forCo ? cleanName(params.get('name'), 40) : null;
+  if (forCo){ S.a.who = 'co'; S.a.name = forCo; if (forFirst) S.a.first = forFirst; utm.for = forCo; }
+  var device = window.innerWidth < 700 ? 'phone' : 'desktop';
 
   function name(){ return S.a.name || 'friend'; }
   function isCo(){ return S.a.who === 'co'; }
-  function hi(){ return isCo() ? '' : ', ' + name(); }   // ", Sam" for a person, nothing for a company
+  function hi(){ return isCo() ? (S.a.first ? ', ' + S.a.first : '') : ', ' + name(); }   // ", Sam" for a person, nothing for a company
   function T(){ return S.a.track; } // 'ecom' | 'saas'
   function unit(){ return T() === 'ecom' ? 'orders' : 'signups'; }
 
@@ -264,7 +275,7 @@ main{max-width:640px;margin:0 auto;padding-block:28px 50vh}
   // ---- the conversation ----
   // kind: choice | text | email | multi. Steps with main:true count toward progress.
   var STEPS = [
-    { id:'who', kind:'choice',
+    { id:'who', kind:'choice', skip: function(){ return !!forCo; },
       ask: function(){ return ['Hey, I\'m Ian.', 'Two minutes, then you get a score across five areas, the first three things I\'d fix, and the plan I\'d suggest.', 'Are you here for you, or for your company?']; },
       options: function(){ return [['me','For me'],['co','For my company']]; } },
 
@@ -273,7 +284,7 @@ main{max-width:640px;margin:0 auto;padding-block:28px 50vh}
       options: function(){ return [['founder','Founder or owner'],['marketing','Marketing or growth'],['product','Product or engineering'],['agency','Consultant or agency'],['learn','Just learning']]; },
       ack: function(){ return null; } },
 
-    { id:'name', main:true, kind:'text', max:80,
+    { id:'name', main:true, kind:'text', max:80, skip: function(){ return !!forCo; },
       placeholder: function(){ return isCo() ? 'Company name' : 'First name'; },
       ask: function(){ return [isCo() ? 'What\'s the company called?' : 'What should I call you?']; },
       ack: function(v){ return isCo() ? 'Got it. Let\'s see how ' + v + ' is doing.' : 'Nice to meet you, ' + v + '.'; } },
@@ -379,7 +390,7 @@ main{max-width:640px;margin:0 auto;padding-block:28px 50vh}
       } },
 
     { id:'email', kind:'email',
-      ask: function(){ return [isCo() ? 'That\'s everything. The score for ' + name() + ' is ready.' : 'That\'s everything, ' + name() + '. Your score is ready.', 'What\'s the best email for you? Your results show up right here, and it\'s how I\'d reach you if you want help.']; } }
+      ask: function(){ return [isCo() ? 'That\'s everything. The score for ' + name() + ' is ready.' : 'That\'s everything, ' + name() + '. Your score is ready.', RESULTS_EMAIL_ON ? 'What\'s the best email for you? Your results show up right here, and I\'ll send you a copy to keep.' : 'What\'s the best email for you? Your results show up right here, and it\'s how I\'d reach you if you want help.']; } }
   ];
 
   // ---- scoring ----
@@ -426,7 +437,8 @@ main{max-width:640px;margin:0 auto;padding-block:28px 50vh}
     focus:    {name:'Focus session',      price:'$100',   n:0},
     snapshot: {name:'Snapshot',           price:'$250',   n:1},
     focused:  {name:'Focused audit',      price:'$500',   n:2},
-    month:    {name:'Audit plus a month', price:'$2,500', n:3}
+    full:     {name:'Full audit',         price:'$1,000', n:3},
+    month:    {name:'Full audit plus a month', price:'$2,500', n:3}
   };
   var SCALE_LABEL = {lt100:'under 100', '100':'100 to 1,000', '1k':'1,000 to 10,000', '10k':'more than 10,000'};
   var METRIC_MODS = {conv:['01','06'], aov:['06','03'], repeat:['08','05'], traffic:['05','01'], signups:['02','01'], activation:['07','01'], paid:['07','05'], retention:['08','07']};
@@ -439,10 +451,10 @@ main{max-width:640px;margin:0 auto;padding-block:28px 50vh}
     if (a.role === 'learn') return {id:'none', rule:'R0', alt:'focus'};
     if (a.scale === 'lt100') return {id:'focus', rule:'R1', alt:'ask'};
     if (meas < 40 && (a.scale === '100' || a.scale === '1k')) return {id:'snapshot', rule:'R2', alt:'focus'};
-    if (a.scale === '10k' && a.speed !== 'nodev') return {id:'month', rule:'R3', alt:'focused'};
-    if (a.scale === '10k') return {id:'focused', rule:'R4', alt:'focus'};
-    if (a.scale === '1k' && (a.speed === 'day' || a.speed === 'week') && sc.overall < 75) return {id:'month', rule:'R5', alt:'focused'};
-    return {id:'focused', rule:'R6', alt:'focus'};
+    if (a.scale === '10k' && a.speed !== 'nodev') return {id:'month', rule:'R3', alt:'full'};
+    if (a.scale === '10k') return {id:'full', rule:'R4', alt:'focused'};
+    if (a.scale === '1k' && (a.speed === 'day' || a.speed === 'week') && sc.overall < 75) return {id:'month', rule:'R5', alt:'full'};
+    return {id:'full', rule:'R6', alt:'focused'};
   }
   function pickModules(sc, n){
     var r = ranked(sc), mm = METRIC_MODS[S.a.metric] || ['01','03'], out = [];
@@ -630,8 +642,9 @@ main{max-width:640px;margin:0 auto;padding-block:28px 50vh}
   function setProgress(){
     var list = STEPS.filter(function(s){ return !(s.skip && s.skip()); }), total = list.length;
     var done = list.filter(function(s){ return S.a[s.id] != null; }).length;
-    prog.style.width = (done ? Math.max(8, Math.round(done / total * 100)) : 3) + '%';
-    count.textContent = done >= total ? 'Your results' : 'Question ' + Math.min(done + 1, total) + ' of ' + total;
+    var left = total - done;
+    prog.style.width = (done ? Math.max(10, Math.round(done / total * 100)) : 3) + '%';
+    count.textContent = done >= total ? 'Your results' : left === 1 ? 'Last one' : left <= 3 ? left + ' left' : 'Free checkup';
   }
 
   async function hostSay(container, lines, cls){
@@ -656,8 +669,14 @@ main{max-width:640px;margin:0 auto;padding-block:28px 50vh}
     var turn = el('section', 'turn'); turn.dataset.i = i; log.appendChild(turn);
     markCurrent(turn);
     setProgress();
-    if (i === 0 && !S.started){ S.started = true; track('checkup_start', null, { src: utm.src || null, utm: utm }); }
-    await hostSay(turn, st.ask());
+    if (!S.started){ S.started = true; track('checkup_view', null, { src: utm.src || null, utm: utm, referrer: ref || null, for: forCo, device: device }); }
+    var lines = st.ask();
+    if (forCo && !S.greeted){
+      S.greeted = true;
+      lines = [forFirst ? 'Hey ' + forFirst + ', Ian here.' : 'Hey ' + forCo + ' team, Ian here.',
+        'Two minutes, then you get a score across five areas, the first three things I\'d fix for ' + forCo + ', and the plan I\'d suggest.'].concat(lines);
+    }
+    await hostSay(turn, lines);
     if (my !== token) return;
     renderControl(turn, st, i);
   }
@@ -706,6 +725,7 @@ main{max-width:640px;margin:0 auto;padding-block:28px 50vh}
   async function answer(turn, st, i, value, label){
     var my = ++token;
     S.a[st.id] = value;
+    if (!S.begun){ S.begun = true; track('checkup_start', st.id, { src: utm.src || null, for: forCo }); }
     track(st.id === 'email' ? 'email_submit' : 'step_answer', st.id, st.kind === 'choice' ? { v: value } : null);
     if (st.after) st.after(value);
     // the controls give way to the visitor's answer pill
@@ -768,37 +788,29 @@ main{max-width:640px;margin:0 auto;padding-block:28px 50vh}
     var sc = scores(), v = verdict(sc.overall), plan = planFor(sc);
     var mods = planModules(plan.id, sc);
     S.result = {sc:sc, plan:plan, mods:mods};
+    var first = firstThree(sc);
     save('ss_growth_checks', {
-      id: S.id, first_name: isCo() ? null : S.a.name, company: isCo() ? S.a.name : null, here_for: S.a.who, email: S.a.email, business_type: T(),
+      id: S.id, first_name: isCo() ? (S.a.first || null) : S.a.name, company: isCo() ? S.a.name : null, here_for: S.a.who, email: S.a.email, business_type: T(),
       answers: S.a, scores: sc.areas.reduce(function(o,x){ o[x.k] = x.v; return o; }, {}),
       overall: sc.overall, weak_areas: sc.weak.map(function(w){ return w.k; }),
       recommended_modules: pickModules(sc, 3), recommended_plan: plan.id, role: S.a.role || null,
-      referrer: ref || null, utm: utm, quiz_version: VERSION
+      referrer: ref || null, utm: utm, quiz_version: VERSION,
+      results: { leak: leak(sc), verdict: v[0], tips: first.map(function(t){ return t[0]; }), metric: metricLower() }
     });
     track('results_view', null, { overall: sc.overall, weak: sc.weak.map(function(w){ return w.k; }), plan: plan.id, rule: plan.rule });
 
     var wrap = el('section', 'turn after'); log.appendChild(wrap); markCurrent(wrap);
     await hostSay(wrap, [isCo() ? 'Here\'s the checkup for ' + name() + '.' : 'Here\'s your checkup, ' + name() + '.']);
     if (my !== token) return;
-    var weakKeys = sc.weak.map(function(w){ return w.k; });
-    var card = el('article', 'res say');
-    card.innerHTML =
-      '<div style="display:grid;gap:8px"><p class="lbl">Biggest leak</p><h2 class="leak">' + esc(leak(sc)) + '</h2></div>' +
-      '<div class="score"><b>' + sc.overall + '</b><span>out of 100</span><h2>' + esc(v[0]) + '</h2></div>' +
-      '<p style="margin:0;font-size:18px;max-width:52ch">' + esc(v[1]) + '</p>' +
-      '<ul class="areas">' + sc.areas.map(function(x){
-        return '<li class="' + (weakKeys.indexOf(x.k) > -1 ? 'weak' : '') + '"><span>' + esc(x.label) + '</span><span class="t"><i data-w="' + x.v + '"></i></span><span class="v">' + x.v + '</span></li>';
-      }).join('') + '</ul>' +
-      '<p class="fine">Scores compare your answers with what I look for in an audit. They\'re a starting point, not an industry benchmark.</p>';
+    var card = scoreCard(sc, v);
     wrap.appendChild(card);
     requestAnimationFrame(function(){ requestAnimationFrame(function(){ card.querySelectorAll('.t i').forEach(function(i){ i.style.width = i.dataset.w + '%'; }); }); });
     scrollEnd(card);
     await wait(900); if (my !== token) return;
 
     // 1. Do this first: three tips
-    var first = firstThree(sc);
     var t1 = el('section', 'turn after'); log.appendChild(t1); markCurrent(t1);
-    await hostSay(t1, [SOFT_CLOSE ? 'Here are some things to try for now, picked from your answers. You can do all of these without me.' : 'Do these three first. They\'re picked from your answers.']);
+    await hostSay(t1, [SOFT_CLOSE ? 'These are yours either way. I picked them from your answers.' : 'Do these three first. They\'re picked from your answers.']);
     if (my !== token) return;
     t1.appendChild(tipCard('Do this first', first, 1)); scrollEnd(t1.lastChild);
     await wait(900); if (my !== token) return;
@@ -819,6 +831,8 @@ main{max-width:640px;margin:0 auto;padding-block:28px 50vh}
       await wait(700); if (my !== token) return;
     }
 
+    t3.appendChild(shareRow()); 
+
     // 4. The rest of the tips, folded away
     var rest = moreTips(sc, first);
     if (rest.length){
@@ -831,15 +845,15 @@ main{max-width:640px;margin:0 auto;padding-block:28px 50vh}
 
     // 5. Close
     var t4 = el('section', 'turn after'); log.appendChild(t4); markCurrent(t4);
-    var lines = SOFT_CLOSE ? ['I can go a lot deeper on any of these with your actual data if you want to work together.', 'If you\'d rather give these a shot first and see whether you need me, that\'s a good plan too. This page stays here.'] : [];
+    var lines = SOFT_CLOSE && plan.id !== 'none' ? ['If you want, I can find which of these is worth the most for ' + (isCo() ? name() : 'you') + ', using your real numbers.'] : [];
     if (plan.id === 'none') lines.push('If you ever want to talk it through, a focus session is $100.');
     else lines.push('Want me to do this for ' + (isCo() ? name() : 'you') + '?');
     await hostSay(t4, lines);
     if (my !== token) return;
     var box = el('div', 'opts one');
-    var main = plan.id === 'none' ? ['focus', 'Book a $100 session'] : [plan.id, primaryLabel(plan.id)];
+    var main = plan.id === 'none' ? ['focus', 'Request a $100 session'] : [plan.id, primaryLabel(plan.id)];
     [[main[0], main[1]], ['try', 'I\'ll try these first']].forEach(function(o, n){
-      var b = el('button', 'opt say', '<span class="k">' + (n+1) + '</span><span>' + esc(o[1]) + '</span>'); b.type = 'button';
+      var b = n ? el('button', 'ghost say', esc(o[1])) : el('button', 'opt say', '<span>' + esc(o[1]) + ' →</span>'); b.type = 'button';
       b.addEventListener('click', function(){
         if (o[0] === 'try'){ endCtas(t4, o[1]); bye(); return; }
         choosePlan(o[0], o[1], 'close', t4);
@@ -848,6 +862,20 @@ main{max-width:640px;margin:0 auto;padding-block:28px 50vh}
     });
     S.ctas.push(box);
     t4.appendChild(box); scrollEnd(box);
+  }
+
+  function scoreCard(sc, v){
+    var weakKeys = sc.weak.map(function(w){ return w.k; });
+    var card = el('article', 'res say');
+    card.innerHTML =
+      '<div style="display:grid;gap:8px"><p class="lbl">Biggest leak</p><h2 class="leak">' + esc(leak(sc)) + '</h2></div>' +
+      '<div class="score"><b>' + sc.overall + '</b><span>out of 100</span><h2>' + esc(v[0]) + '</h2></div>' +
+      '<p style="margin:0;font-size:18px;max-width:52ch">' + esc(v[1]) + '</p>' +
+      '<ul class="areas">' + sc.areas.map(function(x){
+        return '<li class="' + (weakKeys.indexOf(x.k) > -1 ? 'weak' : '') + '"><span>' + esc(x.label) + '</span><span class="t"><i data-w="' + x.v + '"></i></span><span class="v">' + x.v + '</span></li>';
+      }).join('') + '</ul>' +
+      '<p class="fine">Scores compare your answers with what I look for in an audit. They\'re a starting point, not an industry benchmark.</p>';
+    return card;
   }
 
   function tipList(items, start){
@@ -861,9 +889,9 @@ main{max-width:640px;margin:0 auto;padding-block:28px 50vh}
     return c;
   }
 
-  function primaryLabel(id){ return id === 'focus' ? 'Book my session' : 'Start my ' + PLANS[id].name; }
+  function primaryLabel(id){ return id === 'focus' ? 'Request my session' : 'Start my ' + PLANS[id].name; }
 
-  function planCard(plan, mods, sc){
+  function planCard(plan, mods, sc, shared){
     var P = PLANS[plan.id], ecom = T() === 'ecom', r = ranked(sc);
     var why;
     if (plan.rule === 'R1') why = 'At your volume, the fastest win is picking the right thing to fix. That\'s a conversation, not a full audit.';
@@ -875,11 +903,12 @@ main{max-width:640px;margin:0 auto;padding-block:28px 50vh}
       focus: 'You pick the focus. We both prep. You leave with the first thing to try.',
       snapshot: 'You give me read access. I do the digging. You get written findings and a 30-minute call to walk through them.',
       focused: 'You give me read access and one kickoff call. I do the digging. You get a ranked list with owners and first moves, and a 45-minute readout.',
+      full: 'You give me read access and one kickoff call. I spend a week on it. You get a ranked list with owners and first moves, and a 45-minute readout.',
       month: 'You give me read access and one kickoff call. I do the digging. You get a ranked list with owners and first moves, then four weekly check-ins while you ship.'
     })[plan.id];
     var c = el('article', 'res plan say');
     c.innerHTML =
-      '<p class="lbl">What I\'d suggest for ' + esc(isCo() ? name() : 'you') + '</p>' +
+      '<p class="lbl">' + (shared ? 'What I\'d suggest' : 'What I\'d suggest for ' + esc(isCo() ? name() : 'you')) + '</p>' +
       '<div class="pp"><b>' + P.price + '</b><h3>' + esc(P.name) + '</h3></div>' +
       (mods.length
         ? '<div class="mods">' + mods.concat(['10']).map(function(m){ return '<span class="mod"><span class="n">' + m + '</span>' + esc(MODULES[m]) + '</span>'; }).join('') + '</div>'
@@ -891,15 +920,16 @@ main{max-width:640px;margin:0 auto;padding-block:28px 50vh}
       (plan.id === 'focus' && (GUARANTEE_LINE || CREDIT_LINE) ? '<p>' + esc([GUARANTEE_LINE, CREDIT_LINE].filter(Boolean).join(' ')) + '</p>' : '') +
       '<div class="ctas"></div>';
     var ctas = c.querySelector('.ctas');
+    if (shared){ ctas.innerHTML = sharedCtas(plan.id); return c; }
     var b1 = el('button', 'go hot', esc(primaryLabel(plan.id)) + ' →'); b1.type = 'button';
     b1.addEventListener('click', function(){ choosePlan(plan.id, primaryLabel(plan.id), 'card', c.parentNode); });
     ctas.appendChild(b1);
     var b2;
     if (plan.alt === 'ask'){
-      b2 = el('a', 'go line', 'Ask me a question'); b2.href = '/?plan=focus&src=checkup#contact';
+      b2 = el('a', 'go line', 'Ask me a question'); b2.href = '/?plan=unsure&src=checkup#contact';
       b2.addEventListener('click', function(){ track('secondary_cta_click', null, { plan: plan.id, alt: 'ask' }); });
     } else {
-      var lbl = plan.alt === 'focused' ? 'Focused audit, $500' : 'Start with a $100 focus session';
+      var lbl = PLANS[plan.alt] && plan.alt !== 'focus' ? PLANS[plan.alt].name + ', ' + PLANS[plan.alt].price : 'Start with a $100 focus session';
       b2 = el('button', 'go line', esc(lbl)); b2.type = 'button';
       b2.addEventListener('click', function(){ track('secondary_cta_click', null, { plan: plan.id, alt: plan.alt }); choosePlan(plan.alt, lbl, 'secondary', c.parentNode); });
     }
@@ -951,7 +981,7 @@ main{max-width:640px;margin:0 auto;padding-block:28px 50vh}
     var my = token;
     var P = PLANS[planId];
     var t = el('section', 'turn after'); log.appendChild(t); markCurrent(t);
-    await hostSay(t, ['Great. Three quick things and it goes straight to me.']);
+    await hostSay(t, ['Great. A couple of optional details and it goes straight to me.']);
     if (my !== token) return;
     var timingOpts = [['now','This month'],['next','Next month'],['explore','Just exploring']];
     var f = el('form', 'rev say'); f.noValidate = true;
@@ -959,8 +989,8 @@ main{max-width:640px;margin:0 auto;padding-block:28px 50vh}
       '<p class="who">Sending as <b id="w-name">' + esc(S.a.name) + '</b>, <b id="w-email">' + esc(S.a.email) + '</b> <button type="button" class="ghost" id="w-edit">Change</button></p>' +
       '<div class="two" id="w-fields" hidden><label>' + (isCo() ? 'Company' : 'Name') + '<input id="r-name" maxlength="80" value="' + esc(S.a.name) + '"></label>' +
       '<label>Email<input id="r-email" type="email" maxlength="254" autocomplete="email" value="' + esc(S.a.email) + '"></label></div>' +
-      '<label>Website<input id="r-site" maxlength="200" inputmode="url" autocomplete="url" placeholder="yourcompany.com"></label>' +
-      '<div style="display:grid;gap:8px"><span class="flbl">When would you want to start?</span><div class="chips" id="r-timing" role="group" aria-label="When would you want to start">' +
+      '<label>Website <span class="opt-l">(optional)</span><input id="r-site" maxlength="200" inputmode="url" autocomplete="url" placeholder="yourcompany.com"></label>' +
+      '<div style="display:grid;gap:8px"><span class="flbl">When would you want to start? <span class="opt-l">(optional)</span></span><div class="chips" id="r-timing" role="group" aria-label="When would you want to start">' +
         timingOpts.map(function(o){ return '<button type="button" class="chip" data-v="' + o[0] + '" aria-pressed="false">' + o[1] + '</button>'; }).join('') +
       '</div></div>' +
       '<label>Anything I should know?<textarea id="r-notes" rows="3" maxlength="2000" placeholder="' + (S.a.role === 'agency' ? 'Optional. If you\'re asking for a client, tell me here.' : 'Optional') + '"></textarea></label>' +
@@ -981,16 +1011,14 @@ main{max-width:640px;margin:0 auto;padding-block:28px 50vh}
       var email = g('r-email'), site = g('r-site');
       var fail = function(m){ err.textContent = m; err.hidden = false; };
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ f.querySelector('#w-fields').hidden = false; f.querySelector('.who').hidden = true; return fail('That email doesn\'t look right. Check for a typo?'); }
-      if (!site) return fail('Add your website so I can take a look before I reply.');
-      if (!timing) return fail('Pick when you\'d want to start.');
       if (f.querySelector('[name=website_hp2]').value) S.hp = 'x';
       send.disabled = true; send.textContent = 'Sending…'; err.hidden = true;
       var nm = g('r-name');
       var r = await save('ss_inquiries', {
-        id: uuid(), growth_check_id: S.id, name: isCo() ? null : nm, company: isCo() ? nm : null, email: email, website: site,
+        id: uuid(), growth_check_id: S.id, name: isCo() ? (S.a.first || null) : nm, company: isCo() ? nm : null, email: email, website: site || null,
         business_type: T(), focus_metric: metricLabel(), timing: timing,
         modules: planId === 'focus' ? [] : planModules(planId, S.result.sc).concat(['10']), notes: g('r-notes') || null,
-        overall: S.result.sc.overall, quiz_version: VERSION, source: 'checkup', plan: planId, page: location.pathname.slice(0, 300)
+        overall: S.result.sc.overall, quiz_version: VERSION, source: 'checkup', plan: planId, page: location.pathname.slice(0, 300), utm: utm, referrer: ref || null
       });
       if (!r.ok){
         send.disabled = false; send.textContent = 'Send to Ian →';
@@ -1004,8 +1032,10 @@ main{max-width:640px;margin:0 auto;padding-block:28px 50vh}
       var when = ALERTS_ON ? 'I\'ll reply within one business day' : 'I\'ll reply by email, usually within a day or two';
       var what = T() === 'ecom' ? 'store' : 'product';
       var lines = ['Sent. Thanks' + hi() + '.'];
-      if (timing === 'now') lines.push(when + '.' + (BOOKING_URL ? ' If you\'d rather skip the back-and-forth, grab a time here.' : ''));
-      else lines.push(when + ', with a first look at your ' + what + '.');
+      if (planId === 'focus') lines.push(ALERTS_ON ? 'I\'ll reply within one business day with two times that work.' : 'I\'ll reply by email with two times that work, usually within a day or two.');
+      else if (timing === 'now') lines.push(when + '.' + (BOOKING_URL ? ' If you\'d rather skip the back-and-forth, grab a time here.' : ''));
+      else if (site) lines.push(when + ', with a first look at your ' + what + '.');
+      else lines.push(when + '.');
       if (timing === 'explore') lines.push('No pressure. I\'ll answer whatever you ask.');
       if (S.a.role === 'marketing' || S.a.role === 'product') lines.push('If someone else signs off on spend, I\'ll send you a one-page summary you can forward.');
       await hostSay(t2, lines);
@@ -1017,7 +1047,66 @@ main{max-width:640px;margin:0 auto;padding-block:28px 50vh}
     setTimeout(function(){ f.querySelector('#r-site').focus({preventScroll:true}); }, 60);
   }
 
-  runFrom(0);
+  // ---- share: a read-only link to these results (answers only, never the name or email) ----
+  var SHARE_KEYS = ['role','type','type2','scale','metric','know','drop','test','funnel','ret','speed'];
+  function shareLink(){
+    var o = {}; SHARE_KEYS.forEach(function(k){ if (S.a[k] != null) o[k] = S.a[k]; });
+    var b = btoa(JSON.stringify(o)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    return location.origin + location.pathname + '#r=' + b;
+  }
+  function shareRow(){
+    var row = el('div', 'share say');
+    var b = el('button', 'go line', 'Send this to your team'); b.type = 'button';
+    b.addEventListener('click', function(){
+      var url = shareLink();
+      track('results_share');
+      var shown = function(){ if (!row.querySelector('input')){ var i = el('input'); i.readOnly = true; i.value = url; i.setAttribute('aria-label', 'Link to these results'); row.appendChild(i); i.select(); } };
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(function(){ b.textContent = 'Link copied'; }, shown);
+      } else shown();
+    });
+    row.appendChild(b);
+    row.appendChild(el('span', 'fine', 'Copies a link with the score and plan. No name or email in it.'));
+    return row;
+  }
+  function sharedCtas(planId){
+    return '<a class="go hot" style="text-decoration:none;display:inline-block" href="/?plan=' + (planId === 'none' ? 'unsure' : planId) + '&src=shared#contact">Ask Ian about this →</a>' +
+      '<a class="go line" href="/growth-check/?src=shared">Take your own checkup</a>';
+  }
+  function sharedView(){
+    var m = /^#r=([A-Za-z0-9_-]{4,800})$/.exec(location.hash || '');
+    if (!m) return false;
+    var o;
+    try { var b = m[1].replace(/-/g, '+').replace(/_/g, '/'); while (b.length % 4) b += '='; o = JSON.parse(atob(b)); } catch(e){ return false; }
+    if (!o || typeof o !== 'object') return false;
+    S.a = {};
+    var ok = true;
+    STEPS.forEach(function(st){
+      if (SHARE_KEYS.indexOf(st.id) < 0 || o[st.id] == null) return;
+      if (st.skip && st.skip() && st.id !== 'role') return;
+      var vals = st.options().map(function(x){ return x[0]; });
+      if (vals.indexOf(o[st.id]) < 0){ ok = false; return; }
+      S.a[st.id] = o[st.id]; if (st.after) st.after(o[st.id]);
+    });
+    if (!ok || !S.a.track || ['scale','metric','know','drop','test','funnel','ret','speed'].some(function(k){ return S.a[k] == null; })){ S.a = {}; return false; }
+    S.shared = true;
+    renderShared();
+    return true;
+  }
+  async function renderShared(){
+    track('shared_view', null, { referrer: ref || null, device: device });
+    var sc = scores(), v = verdict(sc.overall), plan = planFor(sc), mods = planModules(plan.id, sc);
+    prog.style.width = '100%'; count.textContent = 'Shared results';
+    var wrap = el('section', 'turn after'); log.appendChild(wrap);
+    await hostSay(wrap, ['Hey, I\'m Ian. Someone shared their growth checkup with you.', 'Here\'s what it found, from their answers.']);
+    var card = scoreCard(sc, v); wrap.appendChild(card);
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ card.querySelectorAll('.t i').forEach(function(i){ i.style.width = i.dataset.w + '%'; }); }); });
+    wrap.appendChild(tipCard('Do this first', firstThree(sc), 1));
+    if (plan.id !== 'none') wrap.appendChild(planCard(plan, mods, sc, true));
+    else { var a = el('div', 'ctas say', sharedCtas('none')); wrap.appendChild(a); }
+  }
+
+  if (!sharedView()) runFrom(0);
 })();
 </script>
 <!--BODY-END-->
