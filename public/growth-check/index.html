@@ -559,7 +559,7 @@ main{max-width:640px;margin:0 auto;padding-block:28px 50vh}
 
   async function offer(){
     var t = el('section', 'turn after'); log.appendChild(t); markCurrent(t);
-    await hostSay(t, ['Want me to dig into these with you?', 'A few more questions and I\'ll have what I need to reply properly.']);
+    await hostSay(t, ['Want me to dig into these with you?', 'Plans start at $100 for a 25-minute focus session. A few more questions and I\'ll have what I need to reply properly.']);
     var box = el('div', 'opts one');
     [['yes','Yes, let\'s talk'],['no','Not right now']].forEach(function(o, n){
       var b = el('button', 'opt say', '<span class="k">' + (n+1) + '</span><span>' + esc(o[1]) + '</span>'); b.type = 'button';

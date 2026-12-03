@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Slope &amp; Signal | One-week growth audits for startups and online stores</title>
-<meta name="description" content="Slope &amp; Signal runs one-week growth audits for startups and online stores. Pick three focus areas, like funnels, activation or experiments, and get a ranked list of next steps. $1,000 flat.">
+<meta name="description" content="Slope &amp; Signal runs one-week growth audits for startups and online stores. Pick the focus areas, like funnels, activation or experiments, and get a ranked list of next steps. Plans from $100.">
 <link rel="canonical" href="https://slopeandsignal.com/">
 <meta name="theme-color" content="#0f1013">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Slope &amp; Signal">
 <meta property="og:title" content="Slope &amp; Signal | One-week growth audits">
-<meta property="og:description" content="Find where your funnel leaks. Pick three focus areas, get a ranked list of next steps in one week. $1,000 flat.">
+<meta property="og:description" content="Find where your funnel leaks. Pick your focus areas, get a ranked list of next steps in one week. Plans from $100.">
 <meta property="og:url" content="https://slopeandsignal.com/">
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,13 +29,12 @@
       "description": "One-week growth audits for startups and online stores: funnel analysis, activation, retention, experimentation and ranked next steps.",
       "areaServed": "Worldwide",
       "address": {"@type": "PostalAddress", "addressRegion": "OR", "addressCountry": "US"},
-      "makesOffer": {
-        "@type": "Offer",
-        "name": "One-week growth audit",
-        "price": "1000",
-        "priceCurrency": "USD",
-        "description": "Pick three of ten audit modules. Ranked next steps are always included."
-      }
+      "makesOffer": [
+        {"@type": "Offer", "name": "Focus session", "price": "100", "priceCurrency": "USD", "description": "One 25-minute call on a focus you pick. Both sides come prepared."},
+        {"@type": "Offer", "name": "Snapshot", "price": "250", "priceCurrency": "USD", "description": "One audit module, written findings and a 30-minute call."},
+        {"@type": "Offer", "name": "Focused audit", "price": "500", "priceCurrency": "USD", "description": "Two audit modules, ranked next steps and a 45-minute readout."},
+        {"@type": "Offer", "name": "Audit plus a month", "price": "2500", "priceCurrency": "USD", "description": "Three audit modules, ranked next steps, then four weekly check-ins."}
+      ]
     },
     {
       "@type": "FAQPage",
@@ -144,8 +143,16 @@ a{color:inherit}
 
 /* price */
 .price{background:var(--ink);color:var(--bg);padding-block:130px}
-.price .grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:end}
-@media (max-width:800px){.price .grid{grid-template-columns:1fr}}
+.tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media (max-width:1000px){.tiers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.tiers{grid-template-columns:minmax(0,1fr)}}
+.tier{border:1.5px solid #33363d;border-radius:18px;padding:24px 22px;display:flex;flex-direction:column;gap:14px}
+.tier.top{border-color:var(--hot)}
+.tier .tp{margin:0;font-size:clamp(48px,6vw,72px);line-height:.85;font-weight:900;letter-spacing:-.03em;color:var(--hot);font-variation-settings:"wdth" 70}
+.tier h3{margin:0;font-size:22px;font-weight:750;font-variation-settings:"wdth" 90}
+.price .tier ul{font-size:16px;gap:8px}
+.price .tier li{padding-top:8px;color:#c9ccd3}
+.pnote{margin:32px 0 0;font-size:18px;color:#c9ccd3}
 .dollar{font-size:clamp(110px,22vw,320px);line-height:.8;font-weight:900;letter-spacing:-.04em;margin:0;color:var(--hot);font-variation-settings:"wdth" 70}
 .price ul{list-style:none;padding:0;margin:0;display:grid;gap:12px;font-size:20px}
 .price li{border-top:1px solid #33363d;padding-top:12px}
@@ -219,7 +226,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
       <div class="hero-foot">
         <div>
           <h1>One-week growth audits that find where your funnel leaks.</h1>
-          <p>For startups and online stores. Pick three focus areas and leave with a ranked list of what to do next.</p>
+          <p>For startups and online stores. Pick your focus areas and leave with a ranked list of what to do next.</p>
         </div>
         <div class="cta"><a class="btn hov" href="/growth-check/">Take the 2-minute growth check →</a><a class="sub hov" href="#contact">or start an audit</a></div>
       </div>
@@ -244,7 +251,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   <section class="mods g" id="modules">
     <div class="wrap">
       <p class="eyebrow">The menu</p>
-      <h2 class="up">Pick three modules</h2>
+      <h2 class="up">The modules</h2>
       <ol class="list">
         <li class="item"><span class="n">01</span><h3>Funnel report</h3><p>Every step from first visit to purchase or signup, with the drop-off at each one.</p></li>
         <li class="item"><span class="n">02</span><h3>User flow review</h3><p>A walk through your key flows to find friction, confusion and dead ends.</p></li>
@@ -262,26 +269,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 
   <section class="stack g" id="how" aria-labelledby="how-h">
     <p class="eyebrow" id="how-h">How it works</p>
-    <div class="cw"><article class="card" style="--n:0"><span class="num">01</span><h3>Tell me what you want out of it</h3><p>A 45-minute kickoff. We go over your goals and pick the three modules that matter most right now.</p></article></div>
+    <div class="cw"><article class="card" style="--n:0"><span class="num">01</span><h3>Tell me what you want out of it</h3><p>A 45-minute kickoff. We go over your goals and pick the modules that matter most right now.</p></article></div>
     <div class="cw"><article class="card" style="--n:1"><span class="num">02</span><h3>One week of digging</h3><p>I work in your analytics, your flows and your data. One short check-in midweek, no long workshops.</p></article></div>
     <div class="cw"><article class="card" style="--n:2"><span class="num">03</span><h3>Leave with next steps</h3><p>A readout call and a ranked list of experiments and fixes, each with an owner, a metric and a first step.</p></article></div>
   </section>
 
   <section class="price g" id="price">
-    <div class="wrap grid">
-      <div>
-        <p class="eyebrow">Price</p>
-        <p class="dollar up">$1,000</p>
+    <div class="wrap">
+      <p class="eyebrow">Price</p>
+      <h2 class="up">Pick your depth</h2>
+      <div class="tiers">
+        <article class="tier"><p class="tp">$100</p><h3>Focus session</h3><ul><li>One 25-minute call</li><li>You pick the focus, and we both come prepared</li><li>You leave with the first thing to try</li><li>One time, no commitment</li></ul></article>
+        <article class="tier"><p class="tp">$250</p><h3>Snapshot</h3><ul><li>One module of your choice</li><li>Written findings</li><li>A 30-minute call to walk through them</li></ul></article>
+        <article class="tier"><p class="tp">$500</p><h3>Focused audit</h3><ul><li>Two modules of your choice</li><li>Ranked next steps</li><li>A 45-minute readout</li></ul></article>
+        <article class="tier top"><p class="tp">$2,500</p><h3>Audit plus a month</h3><ul><li>Three modules of your choice</li><li>Kickoff, readout and ranked next steps</li><li>Four weekly check-ins while you ship the first fixes</li></ul></article>
       </div>
-      <div>
-        <ul>
-          <li>One week, kickoff to readout</li>
-          <li>Three modules of your choice</li>
-          <li>Ranked next steps, always included</li>
-          <li>Flat fee, no retainer required</li>
-        </ul>
-        <a class="btn hov" href="#contact">Book a call</a>
-      </div>
+      <p class="pnote">Flat fees, no retainer required. Not sure which fits? <a class="hov" href="/growth-check/">Take the growth check</a> or <a class="hov" href="#contact">email me</a>.</p>
     </div>
   </section>
 
@@ -316,7 +319,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 
 <footer class="g"><div class="wrap"><span>© 2026 Slope &amp; Signal</span><span>One-week growth audits</span></div></footer>
 
-<div class="pill" id="pill"><span class="pb">Slope &amp; Signal</span><span class="pt">One-week growth audit, $1,000<small>Pick 3 of 10 modules. Next steps always included.</small></span><a class="hov" href="/growth-check/">Growth check</a></div>
+<div class="pill" id="pill"><span class="pb">Slope &amp; Signal</span><span class="pt">Growth audits from $100<small>From a 25-minute focus session to a full audit.</small></span><a class="hov" href="/growth-check/">Growth check</a></div>
 <div class="dot" id="dot" aria-hidden="true"></div>
 
 <script>
