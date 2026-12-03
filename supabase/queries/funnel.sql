@@ -37,3 +37,12 @@ select step, count(*) sessions from (
 -- Inquiries by source, plan and where they came from.
 select source, plan, coalesce(utm->>'for', utm->>'src', utm->>'utm_source', 'direct') as came_from, count(*)
 from public.ss_inquiries where created_at > now() - interval '30 days' group by 1, 2, 3 order by 4 desc;
+
+-- Visits and leads sent by AI answer engines (ChatGPT, Perplexity, Claude, Gemini, Copilot).
+select 'visits' kind, coalesce(props->'utm'->>'ai', 'none') ai_source, count(distinct session_id) n
+from public.ss_events where event in ('page_view', 'checkup_view') and created_at > now() - interval '30 days' group by 2
+union all
+select 'inquiries', coalesce(utm->>'ai', 'none'), count(*) from public.ss_inquiries where created_at > now() - interval '30 days' group by 2
+union all
+select 'checkups', coalesce(utm->>'ai', 'none'), count(*) from public.ss_growth_checks where created_at > now() - interval '30 days' group by 2
+order by 1, 3 desc;

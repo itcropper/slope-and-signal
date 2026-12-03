@@ -1,4 +1,14 @@
+# Search and AI answer crawlers are welcome. Being found and cited is the point.
 User-agent: *
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Claude-SearchBot
 Allow: /
 
 Sitemap: https://slopeandsignal.com/sitemap.xml

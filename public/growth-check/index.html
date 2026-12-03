@@ -15,9 +15,20 @@
 <meta property="og:title" content="The free two-minute growth checkup">
 <meta property="og:description" content="Ten questions, a score, and the three places your funnel probably leaks.">
 <meta property="og:url" content="https://slopeandsignal.com/growth-check/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<meta property="og:image" content="https://slopeandsignal.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Slope &amp; Signal: find where your funnel leaks.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://slopeandsignal.com/og.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","@id":"https://slopeandsignal.com/growth-check/#app","name":"Free growth checkup","url":"https://slopeandsignal.com/growth-check/","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A free two-minute growth checkup for online stores and software companies. Answer ten questions, get a score and the three places to look first.","provider":{"@type":"ProfessionalService","@id":"https://slopeandsignal.com/#business","name":"Slope & Signal","url":"https://slopeandsignal.com/"}}
+</script>
+<link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Archivo';font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(/fonts/archivo-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Archivo';font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(/fonts/archivo-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+</style>
 <style>
 /* Layout: one narrow chat column. Host speaks in plain bold text on the left, the visitor's answers sit as grey pills on the right, the current question owns the bottom of the column. Light only, matching the home page. */
 :root{
@@ -254,6 +265,8 @@ main{max-width:640px;margin:0 auto;padding-block:28px 50vh}
   function cleanName(v, n){ v = String(v || '').replace(/\s+/g, ' ').trim(); return (!v || v.length > n || /[^\p{L}\p{N} &.'\-]/u.test(v)) ? null : v; }
   var forCo = cleanName(params.get('for'), 60), forFirst = forCo ? cleanName(params.get('name'), 40) : null;
   if (forCo){ S.a.who = 'co'; S.a.name = forCo; if (forFirst) S.a.first = forFirst; utm.for = forCo; }
+  var aiSrc = (function(){ var r = (document.referrer || '') + ' ' + (new URLSearchParams(location.search).get('utm_source') || ''); return /chatgpt\.com|openai\.com/.test(r) ? 'chatgpt' : /perplexity\.ai/.test(r) ? 'perplexity' : /claude\.ai/.test(r) ? 'claude' : /gemini\.google|bard\.google/.test(r) ? 'gemini' : /copilot\.microsoft|bing\.com\/chat/.test(r) ? 'copilot' : null; })();
+  if (aiSrc) utm.ai = aiSrc;
   var device = window.innerWidth < 700 ? 'phone' : 'desktop';
 
   function name(){ return S.a.name || 'friend'; }

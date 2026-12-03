@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Page not found | Slope &amp; Signal</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f1013">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Archivo';font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(/fonts/archivo-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Archivo';font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(/fonts/archivo-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+</style>
+<style>
+:root{--bg:#eceef1;--ink:#0f1013;--mut:#5b616e;--hot:#ff4d2e}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.55}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.g{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1280px;margin:0 auto;width:100%}
+.top{padding-top:18px;padding-bottom:18px;border-bottom:2px solid var(--ink)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:15px}
+.top a{text-decoration:none}
+.amp{color:var(--hot)}
+main{flex:1;display:flex;align-items:center}
+h1{font-size:clamp(40px,8vw,96px);line-height:.95;margin:0 0 18px;font-weight:900;font-variation-settings:"wdth" 75;text-transform:uppercase;letter-spacing:-.01em}
+p{margin:0 0 28px;font-size:19px;color:var(--mut);max-width:40ch}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:14px 22px;border-radius:999px;text-decoration:none;font-weight:700;border:2px solid var(--ink);transition:background-color .2s,color .2s}
+.btn.hot{background:var(--hot);border-color:var(--hot);color:#fff}
+.btn:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+footer{border-top:2px solid var(--ink);padding-top:18px;padding-bottom:18px;font-size:14px;color:var(--mut)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header class="top g"><div class="wrap"><a href="/">Slope <span class="amp">&amp;</span> Signal</a><a href="/growth-check/?src=404">Free checkup</a></div></header>
+<main class="g"><div class="wrap">
+  <h1>That page doesn't exist.</h1>
+  <p>The link may be old, or there's a typo in it. Here's where most people are headed.</p>
+  <div class="btns"><a class="btn hot" href="/growth-check/?src=404">Take the free checkup</a><a class="btn" href="/">Go to the home page</a></div>
+</div></main>
+<footer class="g"><div class="wrap"><span>© 2026 Slope &amp; Signal</span><span>Growth audits for stores and startups</span></div></footer>
+<script>
+(function(){
+  try {
+    var id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : null; if (!id) return;
+    fetch('https://cdbaztbdvjnfwoqofwem.supabase.co/rest/v1/ss_events', { method:'POST', keepalive:true,
+      headers:{ 'apikey':'sb_publishable_gw7J93HIngfCrAhiREykXw_3fKfpURd', 'Content-Type':'application/json', 'Prefer':'return=minimal' },
+      body: JSON.stringify({ session_id:id, event:'not_found', props:{ referrer:(document.referrer||'').slice(0,300) || null }, page:(location.pathname + location.search).slice(0,300) }) }).catch(function(){});
+  } catch(e){}
+})();
+</script>
+</body>
+</html>

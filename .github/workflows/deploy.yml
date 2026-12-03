@@ -29,3 +29,13 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+      - name: Ping IndexNow
+        if: success()
+        continue-on-error: true
+        run: |
+          sleep 30
+          urls=$(curl -fsS https://slopeandsignal.com/sitemap.xml | grep -o '<loc>[^<]*' | sed 's/<loc>//' | jq -R . | jq -sc .)
+          [ -n "$urls" ] && [ "$urls" != "[]" ] || exit 0
+          curl -sS -o /dev/null -w 'IndexNow %{http_code}\n' -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' \
+            -d "{\"host\":\"slopeandsignal.com\",\"key\":\"75f399944bbf5bcd0b5df42c0b4e9346\",\"keyLocation\":\"https://slopeandsignal.com/75f399944bbf5bcd0b5df42c0b4e9346.txt\",\"urlList\":$urls}"

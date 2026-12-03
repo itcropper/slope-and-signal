@@ -1,0 +1,12 @@
+# Slope & Signal
+
+> Slope & Signal runs growth audits for online stores and software startups. It finds where a funnel leaks and what to fix first, starting with a free two-minute checkup or a $100 focus session.
+
+Plans are flat fees with no retainer: a $100 focus session (one 25-minute call), a $250 Snapshot (one module, written findings), a $500 Focused audit (two modules), a $1,000 Full audit (three modules, one week) and $2,500 for a Full audit plus a month of weekly check-ins. Based in Southern Oregon, working with teams anywhere.
+
+## Pages
+
+- [Home](https://slopeandsignal.com/): what a growth audit covers, the audit modules, pricing, FAQ and a contact form.
+- [Free growth checkup](https://slopeandsignal.com/growth-check/): about ten questions, then a score across five areas, the first three things to fix and a suggested plan.
+- [Pricing](https://slopeandsignal.com/#price): the five plans and what each includes.
+- [FAQ](https://slopeandsignal.com/#faq): who it's for, what you provide, what you get, data safety and how fast work can start.

@@ -19,39 +19,191 @@
 <meta property="og:image:alt" content="Slope &amp; Signal: find where your funnel leaks.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://slopeandsignal.com/og.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Archivo';font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(/fonts/archivo-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Archivo';font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(/fonts/archivo-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+</style>
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@graph": [
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "ProfessionalService",
+   "@id": "https://slopeandsignal.com/#business",
+   "name": "Slope & Signal",
+   "url": "https://slopeandsignal.com/",
+   "description": "Growth audits for online stores and software startups: funnel analysis, activation, retention, experimentation and a ranked list of next steps.",
+   "areaServed": "Worldwide",
+   "address": {
+    "@type": "PostalAddress",
+    "addressRegion": "OR",
+    "addressCountry": "US"
+   },
+   "makesOffer": [
     {
-      "@type": "ProfessionalService",
-      "@id": "https://slopeandsignal.com/#business",
-      "name": "Slope & Signal",
-      "url": "https://slopeandsignal.com/",
-      "description": "One-week growth audits for startups and online stores: funnel analysis, activation, retention, experimentation and ranked next steps.",
-      "areaServed": "Worldwide",
-      "address": {"@type": "PostalAddress", "addressRegion": "OR", "addressCountry": "US"},
-      "makesOffer": [
-        {"@type": "Offer", "name": "Focus session", "price": "100", "priceCurrency": "USD", "description": "One 25-minute call on a focus you pick. Both sides come prepared."},
-        {"@type": "Offer", "name": "Snapshot", "price": "250", "priceCurrency": "USD", "description": "One audit module, written findings and a 30-minute call."},
-        {"@type": "Offer", "name": "Focused audit", "price": "500", "priceCurrency": "USD", "description": "Two audit modules, ranked next steps and a 45-minute readout."},
-        {"@type": "Offer", "name": "Full audit", "price": "1000", "priceCurrency": "USD", "description": "Three audit modules, one week, ranked next steps and a readout."},
-        {"@type": "Offer", "name": "Full audit plus a month", "price": "2500", "priceCurrency": "USD", "description": "Three audit modules, ranked next steps, then four weekly check-ins."}
-      ]
+     "@type": "Offer",
+     "name": "Focus session",
+     "price": "100",
+     "priceCurrency": "USD",
+     "description": "One 25-minute call. You pick the focus, and we both come prepared. You leave with the first thing to try. If you don't leave with one thing worth trying, I'll refund it. Counts toward a bigger plan if you go further."
     },
     {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {"@type": "Question", "name": "Who is the growth audit for?", "acceptedAnswer": {"@type": "Answer", "text": "Startups and online stores that have traffic and data but no full-time growth lead to make sense of it."}},
-        {"@type": "Question", "name": "What do I need to provide?", "acceptedAnswer": {"@type": "Answer", "text": "Read access to your analytics and store or product data, a 45-minute kickoff call, and a short check-in midweek."}},
-        {"@type": "Question", "name": "What do I get at the end?", "acceptedAnswer": {"@type": "Answer", "text": "A short readout and a ranked list of next steps and experiments, each with an owner, a metric and a first move."}},
-        {"@type": "Question", "name": "Can you help after the audit?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. If you want help running the experiments, we can set up ongoing support once the audit is done."}}
-      ]
+     "@type": "Offer",
+     "name": "Snapshot",
+     "price": "250",
+     "priceCurrency": "USD",
+     "description": "One module of your choice. Written findings. A 30-minute call to walk through them."
+    },
+    {
+     "@type": "Offer",
+     "name": "Focused audit",
+     "price": "500",
+     "priceCurrency": "USD",
+     "description": "Two modules of your choice. Ranked next steps. A 45-minute readout."
+    },
+    {
+     "@type": "Offer",
+     "name": "Full audit",
+     "price": "1000",
+     "priceCurrency": "USD",
+     "description": "Three modules of your choice. One week of digging. Kickoff, readout and ranked next steps."
+    },
+    {
+     "@type": "Offer",
+     "name": "Full audit plus a month",
+     "price": "2500",
+     "priceCurrency": "USD",
+     "description": "Three modules of your choice. Kickoff, readout and ranked next steps. Four weekly check-ins while you ship the first fixes."
     }
-  ]
+   ],
+   "alternateName": "Slope and Signal",
+   "slogan": "Find where your funnel leaks, and what to fix first.",
+   "logo": "https://slopeandsignal.com/favicon.svg",
+   "image": "https://slopeandsignal.com/og.png",
+   "founder": {
+    "@id": "https://slopeandsignal.com/#ian"
+   },
+   "foundingDate": "2026",
+   "knowsAbout": [
+    "growth audits",
+    "conversion rate optimization",
+    "funnel analysis",
+    "A/B testing",
+    "experimentation programs",
+    "product-led growth",
+    "activation",
+    "retention",
+    "analytics tracking"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://slopeandsignal.com/#ian",
+   "name": "Ian",
+   "jobTitle": "Founder, Slope & Signal",
+   "worksFor": {
+    "@id": "https://slopeandsignal.com/#business"
+   },
+   "knowsAbout": [
+    "A/B testing",
+    "experimentation",
+    "product-led growth",
+    "growth engineering"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://slopeandsignal.com/#site",
+   "url": "https://slopeandsignal.com/",
+   "name": "Slope & Signal",
+   "publisher": {
+    "@id": "https://slopeandsignal.com/#business"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://slopeandsignal.com/#home",
+   "url": "https://slopeandsignal.com/",
+   "isPartOf": {
+    "@id": "https://slopeandsignal.com/#site"
+   },
+   "about": {
+    "@id": "https://slopeandsignal.com/#business"
+   },
+   "dateModified": "2026-12-03"
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://slopeandsignal.com/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Who is the growth audit for?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Startups and online stores that have traffic and data but no full-time growth lead to make sense of it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What do I need to provide?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "For the $100 session, just a few lines on what you want to fix. For the Snapshot and up, read access to your analytics and store or product data, plus one kickoff call."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What happens on the $100 call?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "You tell me the one number you want to move. I look at your site before we talk. In 25 minutes we pick the first thing to try, and you leave with it written down. If it isn't worth it, I refund it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What if I don't have much traffic?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Then A/B tests aren't the tool yet. I'll point you at the changes and customer conversations that work at your size. The free checkup tells you which camp you're in."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is my data safe?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "I only ask for read access, I never need admin or payment access, and I'll remove my access when we're done."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How fast can we start?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Usually within a week of saying yes. The $100 session can be the same week."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What do I get at the end?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A short readout and a ranked list of next steps and experiments, each with an owner, a metric and a first move."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can you help after the audit?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. If you want help running the experiments, we can set up ongoing support once the audit is done."
+     }
+    }
+   ]
+  }
+ ]
 }
 </script>
 <style>
@@ -499,6 +651,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   var utm = {};
   ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){ var v = q.get(k); if (v) utm[k] = v.slice(0, 120); });
   var src = q.get('src') || (hq && hq.get('src')); if (src) utm.src = src.slice(0, 40);
+  var aiSrc = (function(){ var r = (document.referrer || '') + ' ' + (new URLSearchParams(location.search).get('utm_source') || ''); return /chatgpt\.com|openai\.com/.test(r) ? 'chatgpt' : /perplexity\.ai/.test(r) ? 'perplexity' : /claude\.ai/.test(r) ? 'claude' : /gemini\.google|bard\.google/.test(r) ? 'gemini' : /copilot\.microsoft|bing\.com\/chat/.test(r) ? 'copilot' : null; })();
+  if (aiSrc) utm.ai = aiSrc;
   var ref = (document.referrer || '').slice(0, 300);
   track('page_view', { src: utm.src || null, utm: utm, referrer: ref || null, device: window.innerWidth < 700 ? 'phone' : 'desktop' });
   var startPlan = q.get('plan') || (hq && hq.get('plan'));
