@@ -153,8 +153,8 @@ main{max-width:640px;margin:0 auto;padding-block:28px 50vh}
 <script>
 (function(){
   // ---- config: fill in after the Supabase project exists ----
-  var SB_URL = '';   // e.g. https://xxxx.supabase.co
-  var SB_KEY = '';   // publishable key (sb_publishable_...), safe to ship: the tables only accept inserts
+  var SB_URL = 'https://cdbaztbdvjnfwoqofwem.supabase.co';   // bygone-dev project, ss_ tables
+  var SB_KEY = 'sb_publishable_gw7J93HIngfCrAhiREykXw_3fKfpURd';   // publishable key (sb_publishable_...), safe to ship: the tables only accept inserts
   var VERSION = 'growth-check-v1';
 
   var preview = !SB_URL || !SB_KEY;
@@ -528,7 +528,7 @@ main{max-width:640px;margin:0 auto;padding-block:28px 50vh}
   async function finish(turn){
     var sc = scores(), mods = modules(sc.weak), v = verdict(sc.overall);
     S.result = {sc:sc, mods:mods};
-    save('growth_checks', {
+    save('ss_growth_checks', {
       id: S.id, first_name: isCo() ? null : S.a.name, company: isCo() ? S.a.name : null, here_for: S.a.who, email: S.a.email, business_type: T(),
       answers: S.a, scores: sc.areas.reduce(function(o,x){ o[x.k] = x.v; return o; }, {}),
       overall: sc.overall, weak_areas: sc.weak.map(function(w){ return w.k; }),
@@ -680,7 +680,7 @@ main{max-width:640px;margin:0 auto;padding-block:28px 50vh}
       var email = g('r-email');
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ err.textContent = 'That email doesn\'t look right. Check for a typo?'; err.hidden = false; return; }
       send.disabled = true; send.textContent = 'Sending…'; err.hidden = true;
-      var r = await save('inquiries', {
+      var r = await save('ss_inquiries', {
         id: uuid(), growth_check_id: S.id, name: isCo() ? null : g('r-name'), company: isCo() ? g('r-name') : null, email: email, website: g('r-site'),
         business_type: T(), focus_metric: g('r-metric'), win_90: g('r-win'), timing: g('r-timing'),
         modules: mods.concat(['10']), tools: S.inq.tools, notes: g('r-notes') || null,
