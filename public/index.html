@@ -89,6 +89,9 @@ a{color:inherit}
 .hero-foot p{margin:10px 0 0;color:var(--mut);max-width:40ch}
 .btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;padding:16px 26px;border-radius:999px;font-variation-settings:"wdth" 110;transition:transform .25s}
 .btn:hover{transform:scale(1.02)}
+.cta{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.cta .sub{color:var(--mut);font-weight:600;font-size:15px;padding-left:26px}
+.cta .sub:hover{color:var(--ink)}
 
 /* bands */
 .band{overflow:hidden;padding-block:14px;background:var(--ink);color:var(--bg)}
@@ -218,7 +221,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
           <h1>One-week growth audits that find where your funnel leaks.</h1>
           <p>For startups and online stores. Pick three focus areas and leave with a ranked list of what to do next.</p>
         </div>
-        <a class="btn hov" href="#contact">Start an audit →</a>
+        <div class="cta"><a class="btn hov" href="/growth-check/">Take the 2-minute growth check →</a><a class="sub hov" href="#contact">or start an audit</a></div>
       </div>
     </div>
   </section>
@@ -306,13 +309,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     <div class="wrap">
       <h2><a class="hov" href="mailto:hello@slopeandsignal.com?subject=Growth%20audit">Let's find yours.</a></h2>
       <p>Email <a class="hov" href="mailto:hello@slopeandsignal.com?subject=Growth%20audit">hello@slopeandsignal.com</a> with a line about your business and what you want to fix.</p>
+      <p>Not sure where to start? <a class="hov" href="/growth-check/">Take the two-minute growth check</a> and get your three weakest spots first.</p>
     </div>
   </section>
 </main>
 
 <footer class="g"><div class="wrap"><span>© 2026 Slope &amp; Signal</span><span>One-week growth audits</span></div></footer>
 
-<div class="pill" id="pill"><span class="pb">Slope &amp; Signal</span><span class="pt">One-week growth audit, $1,000<small>Pick 3 of 10 modules. Next steps always included.</small></span><a class="hov" href="#contact">Book a call</a></div>
+<div class="pill" id="pill"><span class="pb">Slope &amp; Signal</span><span class="pt">One-week growth audit, $1,000<small>Pick 3 of 10 modules. Next steps always included.</small></span><a class="hov" href="/growth-check/">Growth check</a></div>
 <div class="dot" id="dot" aria-hidden="true"></div>
 
 <script>
