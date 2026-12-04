@@ -283,6 +283,7 @@ a{color:inherit}
 .item .n{font-weight:800;color:var(--hot);font-variation-settings:"wdth" 62;font-size:22px}
 .item h3{margin:0;font-size:clamp(24px,3.4vw,46px);line-height:1;font-weight:700;text-transform:uppercase;font-variation-settings:"wght" 700,"wdth" 80}
 .item p{margin:0;color:var(--mut)}
+.item h3 a{color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.12em}
 .item.always{background:var(--ink);color:var(--bg);padding-left:16px;padding-right:16px;border-radius:0 0 22px 22px}
 .item.always p{color:#c8ccd4}
 @media (max-width:720px){.item{grid-template-columns:3em minmax(0,1fr)}.item p{grid-column:2}}
@@ -329,6 +330,12 @@ a{color:inherit}
 .glance dd{margin:0}
 @media (max-width:480px){.glance{grid-template-columns:1fr;gap:0}.glance dd{margin-bottom:8px}}
 
+/* guides */
+.guides{padding-block:60px 0}
+.guides ul{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));column-gap:32px}
+.guides li{border-bottom:1px solid var(--ink);padding:16px 0}
+.guides li a{font-weight:700;font-size:20px;color:var(--ink);text-underline-offset:3px}
+.guides li span{display:block;color:var(--mut);font-size:16px;margin-top:4px}
 /* faq */
 .faq{padding-block:90px 60px}
 .faq details{border-top:2px solid var(--ink);padding:20px 0}
@@ -448,15 +455,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
       <p class="eyebrow">The menu</p>
       <h2 class="up">Growth audit modules</h2>
       <ol class="list">
-        <li class="item"><span class="n">01</span><h3>Funnel report</h3><p>Every step from first visit to purchase or signup, with the drop-off at each one.</p></li>
+        <li class="item"><span class="n">01</span><h3><a href="/audits/funnel-report/">Funnel report</a></h3><p>Every step from first visit to purchase or signup, with the drop-off at each one.</p></li>
         <li class="item"><span class="n">02</span><h3>User flow review</h3><p>A walk through your key flows to find friction, confusion and dead ends.</p></li>
         <li class="item"><span class="n">03</span><h3>Suggested experiments</h3><p>A backlog of A/B tests, ranked by expected impact and effort.</p></li>
-        <li class="item"><span class="n">04</span><h3>Experimentation setup</h3><p>How to run tests you can trust: tooling, sample sizes and guardrail metrics.</p></li>
+        <li class="item"><span class="n">04</span><h3><a href="/audits/experimentation-setup/">Experimentation setup</a></h3><p>How to run tests you can trust: tooling, sample sizes and guardrail metrics.</p></li>
         <li class="item"><span class="n">05</span><h3>Growth levers map</h3><p>The inputs that actually move your main number, and which ones to pull first.</p></li>
-        <li class="item"><span class="n">06</span><h3>Ecommerce conversion</h3><p>Product pages, cart and checkout, looked at the way a shopper sees them.</p></li>
+        <li class="item"><span class="n">06</span><h3><a href="/audits/ecommerce-conversion/">Ecommerce conversion</a></h3><p>Product pages, cart and checkout, looked at the way a shopper sees them.</p></li>
         <li class="item"><span class="n">07</span><h3>Activation</h3><p>What new users need to do to see value, and how to get more of them there.</p></li>
         <li class="item"><span class="n">08</span><h3>Retention</h3><p>Who comes back, who doesn't, and what separates the two groups.</p></li>
-        <li class="item"><span class="n">09</span><h3>Tracking audit</h3><p>Checks that your events and numbers are right before you make decisions on them.</p></li>
+        <li class="item"><span class="n">09</span><h3><a href="/audits/tracking/">Tracking audit</a></h3><p>Checks that your events and numbers are right before you make decisions on them.</p></li>
         <li class="item always"><span class="n">10</span><h3>Next steps</h3><p>Always included. A ranked list of actions with owners, metrics and a first move.</p></li>
       </ol>
       <p class="after">Not sure which modules? <a href="/growth-check/?src=inline2" data-cta="inline2">The checkup picks them for you →</a></p>
@@ -511,13 +518,27 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     </div>
   </section>
 
+  <section class="guides g" id="guides" aria-labelledby="guides-h">
+    <div class="wrap">
+      <p class="eyebrow" id="guides-h">Guides and tools</p>
+      <ul>
+        <li><a href="/guides/what-is-a-growth-audit/">What is a growth audit?</a><span>What gets checked and what you have at the end.</span></li>
+        <li><a href="/guides/growth-audit-cost/">How much does a growth audit cost?</a><span>What drives the price, and what mine cost.</span></li>
+        <li><a href="/guides/growth-audit-vs-cro-agency-vs-fractional/">Audit, CRO agency or fractional lead?</a><span>Which one fits where you are.</span></li>
+        <li><a href="/guides/enough-traffic-to-ab-test/">Do I have enough traffic to A/B test?</a><span>The numbers, and what to do if you don't.</span></li>
+        <li><a href="/tools/ab-test-calculator/">A/B test calculator</a><span>How long a test would take on your traffic.</span></li>
+        <li><a href="/guides/glossary/">Growth glossary</a><span>Plain definitions of the terms in a report.</span></li>
+      </ul>
+    </div>
+  </section>
+
   <section class="faq g" id="faq">
     <div class="wrap">
       <h2 class="up">Growth audit FAQ</h2>
       <details><summary>Who is the growth audit for?</summary><p>Startups and online stores that have traffic and data but no full-time growth lead to make sense of it.</p></details>
       <details><summary>What do I need to provide?</summary><p>For the $100 session, just a few lines on what you want to fix. For the Snapshot and up, read access to your analytics and store or product data, plus one kickoff call.</p></details>
       <details><summary>What happens on the $100 call?</summary><p>You tell me the one number you want to move. I look at your site before we talk. In 25 minutes we pick the first thing to try, and you leave with it written down. If it isn't worth it, I refund it.</p></details>
-      <details><summary>What if I don't have much traffic?</summary><p>Then A/B tests aren't the tool yet. I'll point you at the changes and customer conversations that work at your size. The free checkup tells you which camp you're in.</p></details>
+      <details><summary>What if I don't have much traffic?</summary><p>Then A/B tests aren't the tool yet. I'll point you at the changes and customer conversations that work at your size. The free checkup tells you which camp you're in, and the <a href="/tools/ab-test-calculator/">A/B test calculator</a> shows how long a test would take.</p></details>
       <details><summary>Is my data safe?</summary><p>I only ask for read access, I never need admin or payment access, and I'll remove my access when we're done.</p></details>
       <details><summary>How fast can we start?</summary><p>Usually within a week of saying yes. The $100 session can be the same week.</p></details>
       <details><summary>What do I get at the end?</summary><p>A short readout and a ranked list of next steps and experiments, each with an owner, a metric and a first move.</p></details>

@@ -5,6 +5,16 @@ const STATIC = [
   { path: '/', lastmod: '2026-12-04' },
   { path: '/growth-check/', lastmod: '2026-12-04' },
   { path: '/sample/', lastmod: '2026-12-04' },
+  { path: '/tools/ab-test-calculator/', lastmod: '2026-12-04' },
+  { path: '/audits/funnel-report/', lastmod: '2026-12-04' },
+  { path: '/audits/ecommerce-conversion/', lastmod: '2026-12-04' },
+  { path: '/audits/experimentation-setup/', lastmod: '2026-12-04' },
+  { path: '/audits/tracking/', lastmod: '2026-12-04' },
+  { path: '/guides/what-is-a-growth-audit/', lastmod: '2026-12-04' },
+  { path: '/guides/growth-audit-cost/', lastmod: '2026-12-04' },
+  { path: '/guides/growth-audit-vs-cro-agency-vs-fractional/', lastmod: '2026-12-04' },
+  { path: '/guides/enough-traffic-to-ab-test/', lastmod: '2026-12-04' },
+  { path: '/guides/glossary/', lastmod: '2026-12-04' },
 ];
 export async function GET({ site }) {
   const posts = await getCollection('blog', ({ data }) => !data.draft);

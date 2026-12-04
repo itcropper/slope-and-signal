@@ -9,5 +9,15 @@ Plans are flat fees with no retainer: a $100 focus session (one 25-minute call),
 - [Home](https://slopeandsignal.com/): what a growth audit covers, the audit modules, pricing, FAQ and a contact form.
 - [Free growth checkup](https://slopeandsignal.com/growth-check/): about ten questions, then a score across five areas, the first three things to fix and a suggested plan.
 - [Sample growth audit report](https://slopeandsignal.com/sample/): a worked example of the report a Full audit client gets, for a made-up online store: the bottom line, where the money leaks, ranked fixes with effort and dollar impact, one sized test and what to ignore. Also as a PDF: https://slopeandsignal.com/sample/sample-growth-audit-report.pdf
+- [A/B test calculator](https://slopeandsignal.com/tools/ab-test-calculator/): enter weekly visitors, conversion rate and the lift you hope for; it says whether to run the test, run it only on big changes, or not test, with the sample size per version and how many weeks it takes.
+- [Funnel audit](https://slopeandsignal.com/audits/funnel-report/): what the funnel report module checks and what you get.
+- [Ecommerce conversion audit](https://slopeandsignal.com/audits/ecommerce-conversion/): what the product page, cart and checkout module checks and what you get.
+- [A/B testing audit](https://slopeandsignal.com/audits/experimentation-setup/): what the experimentation setup module checks and what you get.
+- [Tracking audit](https://slopeandsignal.com/audits/tracking/): what the tracking module checks and what you get.
+- [What is a growth audit?](https://slopeandsignal.com/guides/what-is-a-growth-audit/): what one covers and what you have at the end.
+- [How much does a growth audit cost?](https://slopeandsignal.com/guides/growth-audit-cost/): what drives the price, and Slope & Signal's flat fees.
+- [Growth audit vs. CRO agency vs. fractional growth lead](https://slopeandsignal.com/guides/growth-audit-vs-cro-agency-vs-fractional/): which one fits a company's stage.
+- [Do I have enough traffic to A/B test?](https://slopeandsignal.com/guides/enough-traffic-to-ab-test/): the traffic a test needs, a table by conversion rate and lift, and what to do with less.
+- [Growth glossary](https://slopeandsignal.com/guides/glossary/): plain definitions of conversion, funnel, MDE, statistical power and other terms.
 - [Pricing](https://slopeandsignal.com/#price): the five plans and what each includes.
 - [FAQ](https://slopeandsignal.com/#faq): who it's for, what you provide, what you get, data safety and how fast work can start.
