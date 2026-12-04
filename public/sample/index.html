@@ -27,7 +27,7 @@
 </style>
 <!-- FONTS-END -->
 <style>
-:root{--bg:#eceef1;--card:#f7f8fa;--ink:#0f1013;--mut:#5b616e;--hot:#ff4d2e;--line:#c9cdd4}
+:root{--bg:#eceef1;--card:#f7f8fa;--ink:#0f1013;--mut:#5b616e;--hot:#ff4d2e;--hot-text:#c2331a;--line:#c9cdd4}
 *{box-sizing:border-box}
 html{scroll-padding-top:20px}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.55}
@@ -41,7 +41,7 @@ a{color:inherit}
 .top a{text-decoration:none}
 .top nav{display:flex;gap:20px}
 .amp{color:var(--hot)}
-.label{display:inline-block;margin:48px 0 18px;padding:6px 12px;border:2px solid var(--hot);border-radius:999px;color:var(--hot);font-weight:700;font-size:14px;letter-spacing:.02em}
+.label{display:inline-block;margin:48px 0 18px;padding:6px 12px;border:2px solid var(--hot);border-radius:999px;color:var(--hot-text);font-weight:700;font-size:14px;letter-spacing:.02em}
 h1{font-size:clamp(40px,7vw,84px);line-height:.95;margin:0 0 20px;font-weight:900;font-variation-settings:"wdth" 75;text-transform:uppercase;letter-spacing:-.01em}
 h1 small{display:block;font-size:.42em;line-height:1.1;margin-top:10px;color:var(--mut);letter-spacing:0}
 .lede{font-size:20px;margin:0 0 28px;max-width:52ch}
@@ -77,7 +77,7 @@ caption{caption-side:bottom;text-align:left;font-size:14px;color:var(--mut);padd
 th,td{padding:10px 14px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
 th:first-child,td:first-child{text-align:left;white-space:normal}
 thead th{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);border-bottom:2px solid var(--ink)}
-tr.leak td{color:var(--hot);font-weight:700}
+tr.leak td{color:var(--hot-text);font-weight:700}
 .note{font-size:15px;color:var(--mut)}
 ol.leaks,ul.plain{padding-left:22px;margin:10px 0 0}
 ol.leaks li,ul.plain li{margin:0 0 10px}
@@ -85,7 +85,7 @@ ol.leaks li,ul.plain li{margin:0 0 10px}
 .items{list-style:none;padding:0;margin:0;counter-reset:n}
 .items li{border:2px solid var(--ink);background:var(--card);padding:16px 18px 14px;margin:0 0 12px;max-width:none}
 .items .t{font-weight:700;font-size:18px;margin:0 0 8px}
-.items .t b{color:var(--hot);margin-right:6px}
+.items .t b{color:var(--hot-text);margin-right:6px}
 .items dl{display:grid;grid-template-columns:110px 1fr;gap:4px 12px;margin:0;font-size:16px}
 .items dt{color:var(--mut);font-weight:600}
 .items dd{margin:0}
@@ -100,7 +100,7 @@ ol.leaks li,ul.plain li{margin:0 0 10px}
 .cta h2{margin-bottom:12px}
 .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
 .btn{display:inline-block;padding:14px 22px;border-radius:999px;text-decoration:none;font-weight:700;border:2px solid var(--ink);transition:background-color .2s,color .2s}
-.btn.hot{background:var(--hot);border-color:var(--hot);color:#fff}
+.btn.hot{background:var(--hot);border-color:var(--hot);color:var(--ink)}
 .btn:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 footer{border-top:2px solid var(--ink);padding-top:18px;padding-bottom:18px;font-size:14px;color:var(--mut)}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -190,16 +190,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <p>Desktop shoppers who view a product add it to their cart 19% of the time. Phone shoppers do it 9% of the time. Same products, same prices, same store.</p>
     <p>I went through the store on a phone the way a new customer would. The photos fill the whole first screen. To find the price you scroll. To pick a size you scroll more, then tap a size chart that opens a new page and loses your place. Nothing anywhere says what shipping costs. Your photos are very good. They're also the reason people leave.</p>
     <div class="shots">
-  <figure class="shot"><img src="pdp-today.png" width="600" height="1202" alt="Screenshot of the made-up store's product page on a phone today. One large photo fills the screen and the price is below it."><figcaption><b>Today: the first screen on a phone</b><span class="hl-tag">1</span>The first of six photos fills the screen. The price, the sizes and Add to cart are all below it, and nothing says what shipping costs.</figcaption></figure>
-  <figure class="shot"><img src="pdp-after.png" width="600" height="1202" alt="Screenshot of the same product page after the fix. Price, a shipping line, sizes and Add to cart all fit on the first screen."><figcaption><b>What I'd change it to</b>A shorter photo, then rating, price, sizes and Add to cart. <span class="hl-tag">2</span>The shipping cost is on the page before anyone reaches checkout.</figcaption></figure>
+  <figure class="shot"><img src="pdp-today.webp" loading="lazy" decoding="async" width="600" height="1202" alt="Screenshot of the made-up store's product page on a phone today. One large photo fills the screen and the price is below it."><figcaption><b>Today: the first screen on a phone</b><span class="hl-tag">1</span>The first of six photos fills the screen. The price, the sizes and Add to cart are all below it, and nothing says what shipping costs.</figcaption></figure>
+  <figure class="shot"><img src="pdp-after.webp" loading="lazy" decoding="async" width="600" height="1202" alt="Screenshot of the same product page after the fix. Price, a shipping line, sizes and Add to cart all fit on the first screen."><figcaption><b>What I'd change it to</b>A shorter photo, then rating, price, sizes and Add to cart. <span class="hl-tag">2</span>The shipping cost is on the page before anyone reaches checkout.</figcaption></figure>
     </div>
     <p class="note">Screenshots of a made-up store built for this example.</p>
     <p><strong>What it's worth:</strong> if a quarter of the gap between phone and desktop closes, that's about 100 more orders a month, roughly $7,000, from visitors you're already paying to get. Closing a quarter of a gap is a modest goal. I'd expect more once the size chart is fixed too.</p>
     <h3>The second one: surprise shipping</h3>
     <p>Half the people who start checkout don't finish, and most leave on the step where a $7.95 shipping fee shows up for the first time. Free shipping starts at $100 and your average order is $68, so most shoppers meet that fee. Nobody likes a surprise fee, and they really don't like one on page two of a checkout.</p>
     <div class="shots">
-  <figure class="shot"><img src="checkout-1.png" width="600" height="1202" alt="Screenshot of checkout step 1 on a phone. A sign-in form fills the screen and guest checkout is a small grey link at the bottom."><figcaption><b>Checkout, step 1</b>A password box comes first. <span class="hl-tag">3</span>Guest checkout is a small grey link at the bottom of the screen.</figcaption></figure>
-  <figure class="shot"><img src="checkout-2.png" width="600" height="1202" alt="Screenshot of checkout step 2 on a phone. A $7.95 shipping fee appears for the first time, taking a $62 order to $69.95."><figcaption><b>Checkout, step 2</b><span class="hl-tag">4</span>The first time anyone sees a shipping cost. This is the step where most people leave.</figcaption></figure>
+  <figure class="shot"><img src="checkout-1.webp" loading="lazy" decoding="async" width="600" height="1202" alt="Screenshot of checkout step 1 on a phone. A sign-in form fills the screen and guest checkout is a small grey link at the bottom."><figcaption><b>Checkout, step 1</b>A password box comes first. <span class="hl-tag">3</span>Guest checkout is a small grey link at the bottom of the screen.</figcaption></figure>
+  <figure class="shot"><img src="checkout-2.webp" loading="lazy" decoding="async" width="600" height="1202" alt="Screenshot of checkout step 2 on a phone. A $7.95 shipping fee appears for the first time, taking a $62 order to $69.95."><figcaption><b>Checkout, step 2</b><span class="hl-tag">4</span>The first time anyone sees a shipping cost. This is the step where most people leave.</figcaption></figure>
     </div>
     <p><strong>What it's worth:</strong> about 700 checkouts a month end without an order. If one in ten of them finishes once the cost is shown up front, that's about 70 more orders, roughly $4,800 a month.</p>
     <p class="note">One problem before any of this: the purchase event fires again whenever someone reloads the order confirmation page, so analytics reports about 6% more orders than you actually got. Every number above uses the store's own order count. Every test you run later will use analytics, so it gets fixed first.</p>
