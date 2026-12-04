@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sample growth audit report (example online store) | Slope &amp; Signal</title>
-<meta name="description" content="Example. Not a real client. A shortened sample of a Slope &amp; Signal growth audit for a made-up online store: funnel report, ecommerce conversion review, ranked next steps and an experiment card with a sample size.">
+<meta name="description" content="Example. Not a real client. A shortened Slope &amp; Signal growth audit for a made-up online store: the bottom line, where the money leaks, ranked fixes with effort and dollar impact, one sized test and what to ignore.">
 <link rel="canonical" href="https://slopeandsignal.com/sample/">
 <meta name="theme-color" content="#0f1013">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Slope &amp; Signal">
 <meta property="og:title" content="Sample growth audit report (example online store)">
-<meta property="og:description" content="Example. Not a real client. What a one-week growth audit hands over: the funnel, the leaks, a ranked fix list and an experiment card.">
+<meta property="og:description" content="Example. Not a real client. What a one-week growth audit hands over: where the money leaks, what to fix in order, and what to ignore.">
 <meta property="og:url" content="https://slopeandsignal.com/sample/">
 <meta property="og:image" content="https://slopeandsignal.com/og.png">
 <meta property="og:image:width" content="1200">
@@ -57,6 +57,19 @@ p{margin:0 0 14px}
 .facts div:nth-last-child(-n+2){border-bottom:0}
 .facts dt{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
 .facts dd{margin:2px 0 0;font-weight:600}
+.frame{background:var(--ink);color:var(--bg);border-radius:14px;padding:20px 22px 8px;margin:0 0 40px;font-size:17px}
+.frame p{margin:0 0 12px}
+.frame strong{color:#fff}
+.memo-k{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:0 0 8px}
+.shots{display:flex;flex-wrap:wrap;gap:24px 28px;margin:26px 0 22px;align-items:flex-start}
+.shot{margin:0;width:280px;max-width:100%}
+.shot img{display:block;width:100%;height:auto}
+.shot figcaption{font-size:15px;line-height:1.45;color:var(--mut);margin-top:6px}
+.shot figcaption b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
+.hl-tag{display:inline-block;background:var(--hot);color:#fff;font-weight:800;font-size:11px;border-radius:999px;width:20px;height:20px;line-height:20px;text-align:center;margin-right:5px;vertical-align:1px}
+.pdf{display:inline-block;margin:-20px 0 36px;font-weight:600;text-underline-offset:3px}
+.pdf:hover{color:var(--hot)}
+@media (max-width:640px){.shots{justify-content:center}}
 .big{font-size:22px;font-weight:700;line-height:1.35;margin:0 0 14px;max-width:46ch}
 .tbl{overflow-x:auto;margin:18px 0 8px;border:2px solid var(--ink);background:var(--card)}
 table{border-collapse:collapse;width:100%;min-width:520px;font-size:16px}
@@ -100,10 +113,28 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .card dl div{grid-template-columns:1fr;gap:2px}
   .top nav a:first-child{display:none}
 }
+
+@media print{
+  @page{size:letter;margin:.6in .65in}
+  html,body{background:#fff}
+  body{font-size:11pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .g{padding-left:0;padding-right:0}
+  .top nav,.frame,.pdf,.cta,footer,#how-the-week-went{display:none}
+  .top{padding-top:0}
+  .label{margin-top:22px}
+  h1{font-size:40pt}
+  section{padding:24px 0}
+  h2,h3,.kicker{break-after:avoid}
+  .facts,.tbl,.card,.items li,.shot,.shots,figure,ol.leaks li,ul.plain li{break-inside:avoid}
+  .shots{gap:18px 36px}
+  .shot{width:2.6in}
+  p,li{orphans:3;widows:3}
+  a{text-decoration:none}
+}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"Article","@id":"https://slopeandsignal.com/sample/#article","headline":"Sample growth audit report (example online store)","description":"An example, not a real client. A shortened sample of a one-week growth audit for a made-up online store, with made-up numbers: funnel report, ecommerce conversion review, ranked next steps and an experiment card.","author":{"@type":"Person","@id":"https://slopeandsignal.com/#ian","name":"Ian","url":"https://slopeandsignal.com/#about"},"publisher":{"@id":"https://slopeandsignal.com/#business"},"isPartOf":{"@id":"https://slopeandsignal.com/#site"},"mainEntityOfPage":"https://slopeandsignal.com/sample/","datePublished":"2026-12-03","inLanguage":"en","image":"https://slopeandsignal.com/og.png","about":["Growth audit","Conversion rate optimization","A/B testing","Ecommerce funnel analysis"]},
+{"@type":"Article","@id":"https://slopeandsignal.com/sample/#article","headline":"Sample growth audit report (example online store)","description":"An example, not a real client. A shortened one-week growth audit for a made-up online store, with made-up numbers: the bottom line, where the money leaks, ranked fixes with dollar impact, one sized test and what to ignore.","author":{"@type":"Person","@id":"https://slopeandsignal.com/#ian","name":"Ian","url":"https://slopeandsignal.com/#about"},"publisher":{"@id":"https://slopeandsignal.com/#business"},"isPartOf":{"@id":"https://slopeandsignal.com/#site"},"mainEntityOfPage":"https://slopeandsignal.com/sample/","datePublished":"2026-12-03","inLanguage":"en","image":"https://slopeandsignal.com/og.png","about":["Growth audit","Conversion rate optimization","A/B testing","Ecommerce funnel analysis"]},
 {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://slopeandsignal.com/"},{"@type":"ListItem","position":2,"name":"Sample growth audit report","item":"https://slopeandsignal.com/sample/"}]}
 ]}
 </script>
@@ -113,38 +144,38 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <main class="g"><div class="col">
   <p class="label">Example. Not a real client.</p>
-  <h1>Sample growth audit report<small>Example online store</small></h1>
-  <p class="lede">This is what a Full audit hands over, cut down to the highlights. The store and every number on this page are made up. The format, the reasoning and the math are the real thing.</p>
+  <h1>Sample growth audit report<small>What you get at the end of a Full audit</small></h1>
+  <div class="frame">
+    <p><strong>What you're looking at:</strong> the report I send at the end of a Full audit ($1,000, one week). I write it to the business owner after a week in their numbers, and they keep it.</p>
+    <p><strong>This one is made up.</strong> The store is a fictional trail running shop and every number is invented. The math, the structure and the kind of advice are real, cut down to fit one page.</p>
+    <p><strong>Everything below is written to that store's owner.</strong> When it says "you", that's them. The fixes are my recommendations to their business.</p>
+  </div>
+  <a class="pdf" href="sample-growth-audit-report.pdf" data-cta="sample-pdf">Download this report as a PDF</a>
 
+  <p class="memo-k">The report</p>
   <dl class="facts">
-    <div><dt>The store</dt><dd>Trail running gear, sold online</dd></div>
-    <div><dt>Size</dt><dd>About 40,000 visits and 700 orders a month</dd></div>
-    <div><dt>Average order</dt><dd>$68</dd></div>
+    <div><dt>To</dt><dd>The owner, an online trail running store</dd></div>
+    <div><dt>From</dt><dd>Ian, Slope &amp; Signal</dd></div>
     <div><dt>Plan</dt><dd>Full audit, $1,000, one week</dd></div>
-    <div><dt>Modules picked</dt><dd>Funnel report, Ecommerce conversion, Suggested experiments</dd></div>
-    <div><dt>Always included</dt><dd>Ranked next steps and a 45-minute readout</dd></div>
+    <div><dt>You asked for</dt><dd>More orders in 90 days without spending more on ads</dd></div>
+    <div><dt>Your store today</dt><dd>About 40,000 visits and 700 orders a month, $68 average order</dd></div>
+    <div><dt>Modules you picked</dt><dd>Funnel report, Ecommerce conversion, Suggested experiments</dd></div>
   </dl>
 
   <section id="summary" aria-labelledby="summary-h">
-    <p class="kicker">Start here</p>
-    <h2 id="summary-h">The short version</h2>
-    <p class="big">Mobile shoppers look at products and leave without adding anything to their cart. That's the biggest opportunity.</p>
-    <p>Mobile is 70% of visits, but mobile shoppers add to cart at less than half the desktop rate. The mobile product page hides the price, sizing and shipping cost below a full screen of photos. If a quarter of that gap closes, that's roughly 100 more orders a month, about $7,000, from traffic the store already pays for.</p>
-    <h3>What they wanted out of this</h3>
-    <ul class="plain">
-      <li><strong>A clear win in 90 days:</strong> more orders without spending more on ads.</li>
-      <li><strong>The one number to move:</strong> orders per visit, 1.79% today.</li>
-    </ul>
-    <p class="note">Every item below ties back to one of those two answers. That's the rule for every audit.</p>
+    <p class="kicker">Read this if you read nothing else</p>
+    <h2 id="summary-h">The bottom line</h2>
+    <p class="big">You're leaving about $7,000 a month on your mobile product page, and most of the fix is moving things you already have higher up the screen.</p>
+    <p>Seven in ten of your visitors are on a phone. They add to cart at half the rate of desktop shoppers, because the price, the size picker and the shipping cost all sit below a full screen of photos. Fix that first. In the same two weeks, show the shipping cost before checkout and stop counting orders twice. None of this needs new software, a new agency or a bigger ad budget. It needs about a week of your developer's time and one afternoon of your store manager's.</p>
   </section>
 
   <section id="funnel-report" aria-labelledby="funnel-h">
-    <p class="kicker">Module 1</p>
-    <h2 id="funnel-h">Funnel report</h2>
-    <p>Every step from first visit to order, for the last 90 days. The biggest leak is measured in people lost, not in percentages.</p>
+    <p class="kicker">Module 1: Funnel report</p>
+    <h2 id="funnel-h">Where the money leaks</h2>
+    <p>Here's every step from first visit to order over the last 90 days. Look at the red row. That's where most of your shoppers go missing, and it isn't close.</p>
     <div class="tbl">
       <table>
-        <caption>Last 90 days. Orders come from the store admin, not analytics (see the tracking note below).</caption>
+        <caption>Last 90 days. Orders come from the store admin, not analytics, for reasons explained below.</caption>
         <thead><tr><th scope="col">Step</th><th scope="col">People</th><th scope="col">Made it to this step</th><th scope="col">Lost before this step</th></tr></thead>
         <tbody>
           <tr><td>Visited the store</td><td>120,000</td><td></td><td></td></tr>
@@ -155,97 +186,92 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         </tbody>
       </table>
     </div>
-    <h3>The top three leaks</h3>
-    <ol class="leaks">
-      <li><strong>Product page to cart, on mobile.</strong> 58,100 people viewed a product and left. Mobile shoppers add to cart 9% of the time, desktop shoppers 19%.</li>
-      <li><strong>Checkout to order.</strong> Half the people who start checkout don't finish. Most of them leave on the step where the $7.95 shipping fee first appears.</li>
-      <li><strong>Paid social traffic.</strong> It brings 30% of visits and 10% of orders. That isn't a site problem, but it matters before anyone raises the ad budget.</li>
-    </ol>
-    <p class="note">Tracking note: the purchase event fires again when someone reloads the order confirmation page, so analytics shows about 6% more orders than the store really got. I used the store's own order count for this report, and fixing the event is item 1 below.</p>
-  </section>
-
-  <section id="ecommerce-conversion" aria-labelledby="ecom-h">
-    <p class="kicker">Module 2</p>
-    <h2 id="ecom-h">Ecommerce conversion</h2>
-    <p>I went through the store the way a new shopper would, on a phone and on a laptop, from a product page to a finished order.</p>
-    <ul class="plain">
-      <li><strong>Product page (mobile):</strong> photos fill the whole first screen. Price, size and Add to cart sit below them. The size chart opens a new page and loses your place. Reviews are at the very bottom. Nothing says what shipping costs.</li>
-      <li><strong>Cart:</strong> the only shipping line is "calculated at checkout".</li>
-      <li><strong>Checkout:</strong> a sign-in form comes first, and guest checkout is a small link under it. Free shipping starts at $100 while the average order is $68, so most shoppers meet a $7.95 fee on the second step.</li>
-      <li><strong>Email:</strong> one abandoned cart email, sent 24 hours later. No email after an order asks for a review.</li>
-    </ul>
-  </section>
-
-  <section id="suggested-experiments" aria-labelledby="exp-h">
-    <p class="kicker">Module 3</p>
-    <h2 id="exp-h">Suggested experiments</h2>
-    <p>A real audit has 5 to 10 of these. Every card gets a sample size before it's called a test, and any test that would take more than 6 weeks either looks for a bigger change or ships as a straight fix.</p>
-    <div class="card">
-      <h3>Test: free shipping over $75</h3>
-      <dl>
-        <div><dt>Hypothesis</dt><dd>If free shipping starts at $75 instead of $100, orders per visit will go up, because most carts land between $50 and $100 and the fee is a surprise at checkout.</dd></div>
-        <div><dt>Evidence</dt><dd>61% of carts are between $50 and $100. Half of checkouts are abandoned, most on the step where shipping first shows up.</dd></div>
-        <div><dt>Who sees it</dt><dd>All visitors, split 50/50. The threshold shows on product pages, the cart and checkout.</dd></div>
-        <div><dt>Variants</dt><dd>Control: free shipping over $100. Treatment: free shipping over $75.</dd></div>
-        <div><dt>Primary metric</dt><dd>Orders per visit</dd></div>
-        <div><dt>Guardrails</dt><dd>Revenue per visit, margin per order, return rate</dd></div>
-        <div><dt>Baseline and lift</dt><dd>1.79% today. Looking for a 20% relative lift, to about 2.15%.</dd></div>
-        <div><dt>Sample size</dt><dd>About 23,600 visitors per variant, about 5 weeks at current traffic. A 10% lift would need about 90,000 per variant, close to 20 weeks, which is too long. So this test only looks for a big effect.</dd></div>
-        <div><dt>Decision rule</dt><dd>Set before launch, checked once at 5 weeks. Ship if orders per visit is up at 95% confidence and revenue per visit isn't down. Otherwise keep $100 and move to the next card.</dd></div>
-        <div><dt>Effort</dt><dd>Small: one store setting and a line of copy on three pages</dd></div>
-      </dl>
+    <h3>The big one: phones on the product page</h3>
+    <p>Desktop shoppers who view a product add it to their cart 19% of the time. Phone shoppers do it 9% of the time. Same products, same prices, same store.</p>
+    <p>I went through the store on a phone the way a new customer would. The photos fill the whole first screen. To find the price you scroll. To pick a size you scroll more, then tap a size chart that opens a new page and loses your place. Nothing anywhere says what shipping costs. Your photos are very good. They're also the reason people leave.</p>
+    <div class="shots">
+  <figure class="shot"><img src="pdp-today.png" width="600" height="1202" alt="Screenshot of the made-up store's product page on a phone today. One large photo fills the screen and the price is below it."><figcaption><b>Today: the first screen on a phone</b><span class="hl-tag">1</span>The first of six photos fills the screen. The price, the sizes and Add to cart are all below it, and nothing says what shipping costs.</figcaption></figure>
+  <figure class="shot"><img src="pdp-after.png" width="600" height="1202" alt="Screenshot of the same product page after the fix. Price, a shipping line, sizes and Add to cart all fit on the first screen."><figcaption><b>What I'd change it to</b>A shorter photo, then rating, price, sizes and Add to cart. <span class="hl-tag">2</span>The shipping cost is on the page before anyone reaches checkout.</figcaption></figure>
     </div>
-    <p class="note">Sample size uses a standard two-sided test at 95% confidence and 80% power.</p>
+    <p class="note">Screenshots of a made-up store built for this example.</p>
+    <p><strong>What it's worth:</strong> if a quarter of the gap between phone and desktop closes, that's about 100 more orders a month, roughly $7,000, from visitors you're already paying to get. Closing a quarter of a gap is a modest goal. I'd expect more once the size chart is fixed too.</p>
+    <h3>The second one: surprise shipping</h3>
+    <p>Half the people who start checkout don't finish, and most leave on the step where a $7.95 shipping fee shows up for the first time. Free shipping starts at $100 and your average order is $68, so most shoppers meet that fee. Nobody likes a surprise fee, and they really don't like one on page two of a checkout.</p>
+    <div class="shots">
+  <figure class="shot"><img src="checkout-1.png" width="600" height="1202" alt="Screenshot of checkout step 1 on a phone. A sign-in form fills the screen and guest checkout is a small grey link at the bottom."><figcaption><b>Checkout, step 1</b>A password box comes first. <span class="hl-tag">3</span>Guest checkout is a small grey link at the bottom of the screen.</figcaption></figure>
+  <figure class="shot"><img src="checkout-2.png" width="600" height="1202" alt="Screenshot of checkout step 2 on a phone. A $7.95 shipping fee appears for the first time, taking a $62 order to $69.95."><figcaption><b>Checkout, step 2</b><span class="hl-tag">4</span>The first time anyone sees a shipping cost. This is the step where most people leave.</figcaption></figure>
+    </div>
+    <p><strong>What it's worth:</strong> about 700 checkouts a month end without an order. If one in ten of them finishes once the cost is shown up front, that's about 70 more orders, roughly $4,800 a month.</p>
+    <p class="note">One problem before any of this: the purchase event fires again whenever someone reloads the order confirmation page, so analytics reports about 6% more orders than you actually got. Every number above uses the store's own order count. Every test you run later will use analytics, so it gets fixed first.</p>
   </section>
 
   <section id="next-steps" aria-labelledby="next-h">
-    <p class="kicker">Always included</p>
-    <h2 id="next-h">Ranked next steps</h2>
-    <p>Each item is scored on impact, confidence and effort. Broken tracking goes first no matter the score, because every other item gets measured with it.</p>
-
-    <p class="bucket">Do this week</p>
+    <p class="kicker">Module 2: Ecommerce conversion, plus the ranked list every audit includes</p>
+    <h2 id="next-h">What I'd do next, in order</h2>
+    <p>These are my recommendations for your store. Do them in this order. The first one makes no money by itself, but it's the one that lets you see whether the others did.</p>
     <ol class="items">
       <li><p class="t"><b>1</b>Stop counting orders twice</p>
-        <dl><dt>Owner</dt><dd>Developer</dd><dt>Metric</dt><dd>Analytics orders match store orders within 1%</dd><dt>First move</dt><dd>Send the purchase event once per order number</dd><dt>Effort</dt><dd>Small</dd></dl></li>
-      <li><p class="t"><b>2</b>Show the shipping cost on product pages and in the cart</p>
-        <dl><dt>Owner</dt><dd>Store manager</dd><dt>Metric</dt><dd>Checkout completion, 50% today</dd><dt>First move</dt><dd>One line under the price: free shipping over $100, otherwise $7.95</dd><dt>Effort</dt><dd>Small</dd></dl></li>
-      <li><p class="t"><b>3</b>Put guest checkout first</p>
-        <dl><dt>Owner</dt><dd>Store manager</dd><dt>Metric</dt><dd>Checkout completion</dd><dt>First move</dt><dd>Make accounts optional and move sign-in below the guest option</dd><dt>Effort</dt><dd>Small</dd></dl></li>
-      <li><p class="t"><b>4</b>Keep the size chart on the mobile product page</p>
-        <dl><dt>Owner</dt><dd>Designer and developer</dd><dt>Metric</dt><dd>Mobile add to cart, 9% today, and returns marked wrong size</dd><dt>First move</dt><dd>Open the chart in place instead of on a new page</dd><dt>Effort</dt><dd>Medium</dd></dl></li>
-      <li><p class="t"><b>5</b>Send the first abandoned cart email after an hour</p>
-        <dl><dt>Owner</dt><dd>Marketing</dd><dt>Metric</dt><dd>Recovered orders per week</dd><dt>First move</dt><dd>Change the first delay from 24 hours to 1 hour</dd><dt>Effort</dt><dd>Small</dd></dl></li>
+        <dl><dt>Effort</dt><dd>An hour of developer time</dd><dt>Result</dt><dd>Analytics matches your real order count. Every later number becomes trustworthy.</dd><dt>Who</dt><dd>Developer</dd><dt>First move</dt><dd>Send the purchase event once per order number</dd></dl></li>
+      <li><p class="t"><b>2</b>Put price, size and Add to cart above the photos on phones</p>
+        <dl><dt>Effort</dt><dd>Three to five days</dd><dt>Result</dt><dd>About 100 more orders a month, roughly $7,000, if a quarter of the phone gap closes</dd><dt>Who</dt><dd>Designer and developer</dd><dt>First move</dt><dd>Shrink the photo area to half a screen and put the star rating under the product name</dd></dl></li>
+      <li><p class="t"><b>3</b>Show the shipping cost on product pages and in the cart</p>
+        <dl><dt>Effort</dt><dd>An afternoon</dd><dt>Result</dt><dd>About 70 more orders a month, roughly $4,800, if one in ten abandoned checkouts finishes</dd><dt>Who</dt><dd>Store manager</dd><dt>First move</dt><dd>One line under every price: "Free shipping over $100, otherwise $7.95"</dd></dl></li>
+      <li><p class="t"><b>4</b>Put guest checkout first</p>
+        <dl><dt>Effort</dt><dd>One store setting</dd><dt>Result</dt><dd>The first thing a buyer sees at checkout stops being a password box. Checkout completion should rise, and you'll see it within two weeks.</dd><dt>Who</dt><dd>Store manager</dd><dt>First move</dt><dd>Make accounts optional and move sign-in below the guest option</dd></dl></li>
+      <li><p class="t"><b>5</b>Open the size chart on the same page</p>
+        <dl><dt>Effort</dt><dd>One to two days</dd><dt>Result</dt><dd>More phone carts, and fewer returns marked "wrong size"</dd><dt>Who</dt><dd>Developer</dd><dt>First move</dt><dd>Show the chart in a panel that closes back to where you were</dd></dl></li>
+      <li><p class="t"><b>6</b>Send the first abandoned cart email after one hour, not 24</p>
+        <dl><dt>Effort</dt><dd>Change one number</dd><dt>Result</dt><dd>Small but free. A day later, most people have already bought shoes somewhere else.</dd><dt>Who</dt><dd>Marketing</dd><dt>First move</dt><dd>Set the first delay to 1 hour and leave the rest of the series alone</dd></dl></li>
     </ol>
+  </section>
 
-    <p class="bucket">Do this month</p>
-    <ol class="items" start="6">
-      <li><p class="t"><b>6</b>Move price, size and reviews above the photos on mobile</p>
-        <dl><dt>Owner</dt><dd>Designer</dd><dt>Metric</dt><dd>Mobile add to cart</dd><dt>First move</dt><dd>Shorten the photo area to half a screen and put a star rating under the product name</dd><dt>Effort</dt><dd>Medium</dd></dl></li>
-    </ol>
+  <section id="suggested-experiments" aria-labelledby="exp-h">
+    <p class="kicker">Module 3: Suggested experiments</p>
+    <h2 id="exp-h">The one test worth running</h2>
+    <p>Most of the list above shouldn't be tested. It should just be shipped. You don't need an experiment to learn that people want to see the price. This one is different, because it costs you margin on every order, so it earns a real test.</p>
+    <div class="card">
+      <h3>Test: free shipping over $75</h3>
+      <dl>
+        <div><dt>The bet</dt><dd>Lowering free shipping from $100 to $75 gets more orders per visit, because 61% of carts land between $50 and $100 and the fee is what stops them.</dd></div>
+        <div><dt>Who sees it</dt><dd>All visitors, split 50/50. The threshold shows on product pages, the cart and checkout.</dd></div>
+        <div><dt>What counts</dt><dd>Orders per visit, 1.79% today. Looking for a lift to about 2.15%.</dd></div>
+        <div><dt>What can't get worse</dt><dd>Revenue per visit, margin per order, return rate</dd></div>
+        <div><dt>How long</dt><dd>About 23,600 visitors per side, or about 5 weeks at your traffic. Trying to detect a smaller lift would take close to 20 weeks, which is too long to be worth it.</dd></div>
+        <div><dt>When to call it</dt><dd>Decided before launch, checked once at 5 weeks. Keep $75 if orders per visit is up at 95% confidence and revenue per visit isn't down. Otherwise go back to $100 and stop thinking about it.</dd></div>
+        <div><dt>When to start</dt><dd>After fixes 1 and 3 are live, so the test starts from a clean baseline</dd></div>
+      </dl>
+    </div>
+    <p class="note">Sample size uses a standard two-sided test at 95% confidence and 80% power. A real audit includes 5 to 10 of these, and drops any that would take longer than six weeks.</p>
+  </section>
 
-    <p class="bucket">Test next</p>
-    <ol class="items" start="7">
-      <li><p class="t"><b>7</b>Free shipping over $75 instead of $100</p>
-        <dl><dt>Owner</dt><dd>Store manager</dd><dt>Metric</dt><dd>Orders per visit</dd><dt>First move</dt><dd>Run the test card above once items 1 and 2 have shipped, so the baseline is clean</dd><dt>Effort</dt><dd>Small</dd></dl></li>
-    </ol>
+  <section id="ignore" aria-labelledby="ignore-h">
+    <p class="kicker">Just as useful</p>
+    <h2 id="ignore-h">What to ignore for now</h2>
+    <ul class="plain">
+      <li><strong>Raising the ad budget.</strong> Paid social brings 30% of your visits and 10% of your orders. More budget right now means paying to send more people into the leak. Fix the product page, then look again.</li>
+      <li><strong>A homepage redesign.</strong> Your shoppers aren't getting lost on the homepage. They're getting lost on product pages, 58,100 of them in 90 days.</li>
+      <li><strong>New tools.</strong> No heatmap subscription, no personalization engine, no chat widget. You already have the data. The problem is the layout, not missing information.</li>
+      <li><strong>Small tests.</strong> At your traffic, a test that looks for a small lift runs for months. Test big changes, and ship the obvious ones without testing.</li>
+    </ul>
   </section>
 
   <section id="how-the-week-went" aria-labelledby="week-h">
     <p class="kicker">Behind it</p>
     <h2 id="week-h">How the week runs</h2>
     <ul class="plain">
-      <li><strong>Day 0:</strong> 30-minute kickoff. What a win looks like, which three modules, and read access.</li>
-      <li><strong>Days 1 to 4:</strong> tracking check, data pulls, the walkthroughs and the write-up. Nothing needed from you.</li>
-      <li><strong>Day 5:</strong> 45-minute readout. We walk the Do this week list, then the experiments, and you keep the document.</li>
+      <li><strong>Day 0:</strong> 30-minute kickoff. You tell me what a win looks like, pick three modules and give me read access.</li>
+      <li><strong>Days 1 to 4:</strong> I check the tracking, pull the data, shop the store on every device and write it up. Nothing needed from you.</li>
+      <li><strong>Day 5:</strong> 45-minute readout. We go through the list top to bottom, and you keep the document.</li>
     </ul>
   </section>
 </div></main>
 
 <div class="g"><div class="col cta">
-  <h2>Want this for your store or product?</h2>
-  <p>The free checkup takes two minutes and tells you which areas to look at first. If you want the full version, the Full audit is $1,000 for three modules and the ranked list.</p>
+  <h2>Does your store have a leak like this?</h2>
+  <p>Most do, and it's usually findable in a week. The free checkup takes two minutes and points at the areas worth looking at first. If you want the whole thing, the Full audit is $1,000 for three modules and the ranked list.</p>
   <div class="btns"><a class="btn hot" href="/growth-check/?src=sample">Take the free checkup</a><a class="btn" href="/#price">See all plans</a></div>
 </div></div>
+
 
 <footer class="g"><div class="wrap"><span>© 2026 Slope &amp; Signal</span><span>Growth audits for stores and startups</span></div></footer>
 <script>
