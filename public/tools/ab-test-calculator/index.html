@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A/B test calculator: how long to run it, and should you? | Slope &amp; Signal</title>
+<meta name="description" content="Free A/B test calculator from Slope &amp; Signal, growth audits for online stores and startups. Enter weekly visitors, conversion rate and the lift you care about. Get the test length and a plain answer on whether to run it.">
+<link rel="canonical" href="https://slopeandsignal.com/tools/ab-test-calculator/">
+<meta name="theme-color" content="#0f1013">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Slope &amp; Signal">
+<meta property="og:title" content="A/B test calculator: how long to run it, and should you?">
+<meta property="og:description" content="Test length from your traffic and conversion rate, plus a straight answer: run it, run it only on big changes, or don't test yet.">
+<meta property="og:url" content="https://slopeandsignal.com/tools/ab-test-calculator/">
+<meta property="og:image" content="https://slopeandsignal.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Slope &amp; Signal wordmark">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://slopeandsignal.com/og.png">
+<link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<!-- FONTS-START -->
+<style>
+@font-face{font-family:'Archivo';font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(/fonts/archivo-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Archivo';font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(/fonts/archivo-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+</style>
+<!-- FONTS-END -->
+<style>
+:root{--bg:#eceef1;--card:#f7f8fa;--ink:#0f1013;--mut:#5b616e;--hot:#ff4d2e;--hot-text:#c2331a;--line:#c9cdd4}
+*{box-sizing:border-box}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.55}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.g{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1280px;margin:0 auto;width:100%}
+.col{max-width:860px;margin:0 auto;width:100%}
+.top{padding-top:18px;padding-bottom:18px;border-bottom:2px solid var(--ink)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:15px;gap:16px}
+.top a{text-decoration:none}
+.top nav{display:flex;gap:20px}
+.amp{color:var(--hot)}
+.label{display:inline-block;margin:48px 0 18px;padding:6px 12px;border:2px solid var(--hot);border-radius:999px;color:var(--hot-text);font-weight:700;font-size:14px;letter-spacing:.02em}
+h1{font-size:clamp(40px,7vw,84px);line-height:.95;margin:0 0 20px;font-weight:900;font-variation-settings:"wdth" 75;text-transform:uppercase;letter-spacing:-.01em}
+h1 small{display:block;font-size:.42em;line-height:1.1;margin-top:10px;color:var(--mut);letter-spacing:0}
+.lede{font-size:20px;margin:0 0 28px;max-width:52ch}
+h2{font-size:clamp(26px,3.6vw,36px);line-height:1.05;margin:0 0 6px;font-weight:900;font-variation-settings:"wdth" 80;text-transform:uppercase}
+h3{font-size:18px;margin:26px 0 8px}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:0 0 6px}
+section{padding:44px 0;border-top:2px solid var(--ink)}
+section > p, section li{max-width:68ch}
+p{margin:0 0 14px}
+.frame{background:var(--ink);color:var(--bg);border-radius:14px;padding:20px 22px 8px;margin:0 0 40px;font-size:17px}
+.frame p{margin:0 0 12px}
+.frame strong{color:#fff}
+.memo-k{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:0 0 8px}
+.big{font-size:22px;font-weight:700;line-height:1.35;margin:0 0 14px;max-width:46ch}
+.tbl{overflow-x:auto;margin:18px 0 8px;border:2px solid var(--ink);background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:16px}
+caption{caption-side:bottom;text-align:left;font-size:14px;color:var(--mut);padding:10px 14px}
+th,td{padding:10px 14px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+thead th{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);border-bottom:2px solid var(--ink)}
+.note{font-size:15px;color:var(--mut)}
+ol.leaks,ul.plain{padding-left:22px;margin:10px 0 0}
+ol.leaks li,ul.plain li{margin:0 0 10px}
+.cta{padding:56px 0 64px;border-top:2px solid var(--ink)}
+.cta h2{margin-bottom:12px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.btn{display:inline-block;padding:14px 22px;border-radius:999px;text-decoration:none;font-weight:700;border:2px solid var(--ink);transition:background-color .2s,color .2s}
+.btn.hot{background:var(--hot);border-color:var(--hot);color:var(--ink)}
+.btn:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+footer{border-top:2px solid var(--ink);padding-top:18px;padding-bottom:18px;font-size:14px;color:var(--mut)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:640px){
+  .top nav a:first-child{display:none}
+}
+
+.calc{border:2px solid var(--ink);background:var(--card);padding:20px 20px 8px;margin:0 0 20px}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 20px;margin:0 0 14px}
+.f{display:flex;flex-direction:column;gap:6px}
+.fl{font-weight:700;font-size:15px;line-height:1.25}
+.fh{font-size:14px;line-height:1.4;color:var(--mut)}
+.f input,.f select{font:inherit;font-size:20px;font-weight:700;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:8px;padding:10px 12px;width:100%;min-width:0}
+.f select{font-size:17px;padding:11px 10px}
+.f input[aria-invalid=true]{border-color:var(--hot-text)}
+.unit{display:flex;align-items:center;gap:8px}
+.unit span{font-weight:700;font-size:20px}
+.adv{border-top:1px solid var(--line);padding:10px 0 6px}
+.adv summary,.how summary{cursor:pointer;font-weight:700;font-size:15px;padding:4px 0}
+.adv[open] summary{margin-bottom:12px}
+.result{background:var(--ink);color:var(--bg);border-radius:14px;padding:22px 22px 10px;margin:0 0 44px}
+.result .memo-k{color:#a7adb8}
+.verdict{font-size:clamp(26px,3.6vw,34px);line-height:1.05;font-weight:900;font-variation-settings:"wdth" 80;text-transform:uppercase;margin:0 0 16px;color:#fff}
+.result[data-b=dont] .verdict{color:var(--hot)}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:0 0 16px;border-top:1px solid #3a3e47;border-bottom:1px solid #3a3e47}
+.nums div{padding:12px 14px 12px 0}
+.nums dt{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#a7adb8}
+.nums dd{margin:4px 0 0;font-size:24px;font-weight:800}
+.result p{max-width:64ch}
+.result .err{color:var(--hot)}
+.formula{font-size:18px;background:var(--card);border:2px solid var(--ink);padding:14px 16px;overflow-x:auto;max-width:none}
+code{font-size:.92em;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+@media (max-width:760px){.fields,.nums{grid-template-columns:1fr}.nums div{border-bottom:1px solid #3a3e47}.nums div:last-child{border-bottom:0}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","@id":"https://slopeandsignal.com/tools/ab-test-calculator/#app","name":"A/B test calculator","url":"https://slopeandsignal.com/tools/ab-test-calculator/","description":"Works out how many weeks an A/B test needs from weekly traffic, conversion rate and the smallest lift worth finding, then says whether to run it, run it only on big changes, or not test yet.","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","@id":"https://slopeandsignal.com/#ian","name":"Ian","url":"https://slopeandsignal.com/#about"},"publisher":{"@id":"https://slopeandsignal.com/#business"}},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://slopeandsignal.com/"},{"@type":"ListItem","position":2,"name":"A/B test calculator","item":"https://slopeandsignal.com/tools/ab-test-calculator/"}]}
+]}
+</script>
+</head>
+<body>
+<header class="top g"><div class="wrap"><a href="/">Slope <span class="amp">&amp;</span> Signal</a><nav><a href="/#price">Price</a><a href="/growth-check/?src=calc">Free checkup</a></nav></div></header>
+
+<main class="g"><div class="col">
+  <p class="label">Free tool</p>
+  <h1>A/B test calculator<small>How long your test will take, and whether to run it at all</small></h1>
+  <p class="lede">Put in your traffic and conversion rate. You get the number of weeks the test needs and a straight answer on whether it's worth running.</p>
+
+  <form class="calc" id="calc" novalidate>
+    <div class="fields">
+      <label class="f"><span class="fl">Weekly visitors to the page</span>
+        <input id="weekly" name="weekly" type="text" inputmode="numeric" autocomplete="off" value="5,000">
+        <span class="fh">Both versions together. Use a normal week, not a sale week.</span></label>
+      <label class="f"><span class="fl">Current conversion rate</span>
+        <span class="unit"><input id="rate" name="rate" type="text" inputmode="decimal" autocomplete="off" value="2.5"><span>%</span></span>
+        <span class="fh">Share of those visitors who buy, sign up or do the thing you're testing.</span></label>
+      <label class="f"><span class="fl">Smallest lift worth finding</span>
+        <span class="unit"><input id="lift" name="lift" type="text" inputmode="decimal" autocomplete="off" value="10"><span>%</span></span>
+        <span class="fh" id="lift-h">Relative. 10% means 2.5% becomes 2.75%.</span></label>
+    </div>
+    <details class="adv">
+      <summary>Advanced</summary>
+      <div class="fields">
+        <label class="f"><span class="fl">Confidence</span>
+          <select id="alpha"><option value="0.1">90%</option><option value="0.05" selected>95%</option><option value="0.01">99%</option></select></label>
+        <label class="f"><span class="fl">Power</span>
+          <select id="power"><option value="0.8" selected>80%</option><option value="0.9">90%</option></select></label>
+        <label class="f"><span class="fl">Test type</span>
+          <select id="sides"><option value="2" selected>Two-sided</option><option value="1">One-sided</option></select></label>
+      </div>
+      <p class="fh">Leave these alone unless you have a reason. 95% and 80% is the usual setup, and two-sided means a version that makes things worse also counts as a result.</p>
+    </details>
+  </form>
+
+  <div class="result" id="result" aria-live="polite">
+    <p class="memo-k">Verdict</p>
+    <p class="verdict" id="v-title">Run it, but only on big changes.</p>
+    <dl class="nums">
+      <div><dt>Test length</dt><dd id="v-weeks">22 weeks</dd></div>
+      <div><dt>Visitors per version</dt><dd id="v-n">53,211</dd></div>
+      <div><dt>Smallest lift you can find in 6 weeks</dt><dd id="v-mde">21%</dd></div>
+    </dl>
+    <p id="v-body">Finding a 10% lift takes about 22 weeks at your traffic. In six weeks you can only find a lift of about 21% or more. Test bold changes and ship the small tweaks without a test.</p>
+  </div>
+  <noscript><p class="note">The calculator needs JavaScript. The formula is below if you'd rather work it out by hand.</p></noscript>
+
+  <section id="verdicts" aria-labelledby="verdicts-h">
+    <p class="kicker">How to read it</p>
+    <h2 id="verdicts-h">What the three answers mean</h2>
+    <ul class="plain">
+      <li><strong>Run it.</strong> The test finishes in six weeks or less. Decide how long it runs before you start, run at least two full weeks, and look at the result once, at the end.</li>
+      <li><strong>Run it, but only on big changes.</strong> The lift you asked about would take too long to find, but a bigger one wouldn't. Test changes that could move the number a lot, like a different offer, price or page layout. Ship small tweaks like button colors without testing them.</li>
+      <li><strong>Don't A/B test this yet.</strong> Even a large lift would take more than six weeks to find. A test here mostly measures noise. Use the steps below instead, and come back when traffic grows.</li>
+    </ul>
+    <p>Why six weeks: the longer a test runs, the more a holiday, a promo or a change somewhere else in the business gets mixed into the result. And two months is a long time to wait for one answer.</p>
+  </section>
+
+  <section id="instead" aria-labelledby="instead-h">
+    <p class="kicker">Low traffic</p>
+    <h2 id="instead-h">What to do instead of an A/B test</h2>
+    <ol class="leaks">
+      <li><strong>Fix the obvious things and ship them.</strong> A broken button, a hidden shipping cost or a form that fails on phones doesn't need a test. It needs fixing.</li>
+      <li><strong>Watch real people use it.</strong> A handful of session recordings, or a 20-minute call with someone who bought last week, will tell you where people get stuck. That's faster than a test that never finishes.</li>
+      <li><strong>Test higher up the funnel.</strong> More people add to cart than buy, and more people start a signup than finish it. Tests on those steps finish sooner. Just remember it's a stand-in for revenue, not revenue.</li>
+      <li><strong>Compare before and after, carefully.</strong> Write down the day you shipped, then compare against the same weeks last year or against a page you didn't touch. It's weaker evidence than a test, but much better than a guess.</li>
+    </ol>
+    <p>[[IAN: one or two sentences from your own experience about telling a team not to test, or what they did instead. This is what makes the page yours.]]</p>
+  </section>
+
+  <section id="math" aria-labelledby="math-h">
+    <p class="kicker">Check my work</p>
+    <h2 id="math-h">How this is calculated</h2>
+    <details class="how">
+      <summary>Show the formula</summary>
+      <p>It's the standard sample size formula for comparing two conversion rates, using the normal approximation. For a baseline rate <i>p</i><sub>1</sub> and a target rate <i>p</i><sub>2</sub> = <i>p</i><sub>1</sub> &times; (1 + lift), the visitors needed in each version are:</p>
+      <p class="formula"><i>n</i> = [ <i>z</i><sub>&alpha;</sub>&radic;(2<i>p&#772;</i>(1 &minus; <i>p&#772;</i>)) + <i>z</i><sub>&beta;</sub>&radic;(<i>p</i><sub>1</sub>(1 &minus; <i>p</i><sub>1</sub>) + <i>p</i><sub>2</sub>(1 &minus; <i>p</i><sub>2</sub>)) ]&sup2; &divide; (<i>p</i><sub>2</sub> &minus; <i>p</i><sub>1</sub>)&sup2;</p>
+      <ul class="plain">
+        <li><i>p&#772;</i> is the average of the two rates.</li>
+        <li><i>z</i><sub>&alpha;</sub> is 1.96 for 95% confidence two-sided (1.645 one-sided), and <i>z</i><sub>&beta;</sub> is 0.84 for 80% power.</li>
+        <li>Test length is 2<i>n</i> divided by weekly visitors. That assumes a 50/50 split and that everyone who visits the page enters the test.</li>
+        <li>It's a fixed-length test: you pick the length up front and check once. Checking every day and stopping when it looks good needs a different method and a longer test.</li>
+      </ul>
+      <p>This gives the same numbers as <code>power.prop.test</code> in R, a standard statistics package, and I test it against R's published examples. Other calculators can differ by a few percent because they use slightly different formulas.</p>
+    </details>
+  </section>
+</div></main>
+
+<div class="g"><div class="col cta">
+  <h2>Want me to look at what to test first?</h2>
+  <p>Knowing a test is worth running is half of it. The other half is picking a change big enough to show up. The free checkup takes two minutes and points at the parts of your funnel worth testing. Or just tell me what you're working on.</p>
+  <div class="btns"><a class="btn hot" href="/growth-check/?src=calc">Take the free checkup</a><a class="btn" href="/#contact">Get in touch</a></div>
+</div></div>
+
+
+<footer class="g"><div class="wrap"><span>© 2026 Slope &amp; Signal</span><span>Growth audits for stores and startups</span></div></footer>
+<script src="calc.js"></script>
+<script>
+(function(){
+  var C = window.SSCalc; if (!C) return;
+  var $ = function(id){ return document.getElementById(id); };
+  var res = $('result'), sent = {}, timer = null, sid = null;
+  function num(el){ var v = parseFloat(String(el.value).replace(/[,\s%]/g,'')); return isFinite(v) ? v : NaN; }
+  function fmt(n){ return Math.round(n).toLocaleString('en-US'); }
+  function pct(x){ var v = x * 100; return (v < 10 ? Math.round(v * 10) / 10 : Math.round(v)) + '%'; }
+  function rateStr(x){ return (Math.round(x * 10000) / 100) + '%'; }
+  function weeksStr(w){
+    if (w > 104) return 'over two years';
+    if (w > 52) return 'over a year';
+    if (w < 1) return 'under a week';
+    var c = Math.ceil(w); return c + (c === 1 ? ' week' : ' weeks');
+  }
+  function bad(el, on){ el.setAttribute('aria-invalid', on ? 'true' : 'false'); return on; }
+  function update(){
+    var weekly = num($('weekly')), rate = num($('rate')), lift = num($('lift'));
+    var e1 = bad($('weekly'), !(weekly >= 10)), e2 = bad($('rate'), !(rate > 0 && rate < 100)), e3 = bad($('lift'), !(lift >= 1 && lift <= 500));
+    if (!e2 && !e3) $('lift-h').textContent = 'Relative. ' + lift + '% means ' + rateStr(rate/100) + ' becomes ' + rateStr(rate/100*(1+lift/100)) + '.';
+    var msg = e1 ? 'Enter weekly visitors (at least 10).' : e2 ? 'Enter a conversion rate between 0 and 100%.' : e3 ? 'Enter a lift between 1% and 500%.' : null;
+    var p1 = rate/100, l = lift/100;
+    if (!msg && p1 * (1 + l) >= 1) msg = 'That lift would push conversion past 100%. Try a smaller one.';
+    if (msg){ res.dataset.b = 'err'; $('v-title').textContent = 'Check the numbers'; $('v-body').textContent = msg; $('v-body').className = 'err'; ['v-weeks','v-n','v-mde'].forEach(function(id){ $(id).textContent = '–'; }); return; }
+    var r = C.verdict(weekly, p1, l, { alpha: +$('alpha').value, power: +$('power').value, sides: +$('sides').value });
+    var W = C.MAX_WEEKS, mde = isFinite(r.mdeAtMax) ? 'about ' + pct(r.mdeAtMax) : 'no realistic lift';
+    res.dataset.b = r.bucket; $('v-body').className = '';
+    $('v-weeks').textContent = weeksStr(r.weeks);
+    $('v-n').textContent = fmt(r.perVariant);
+    $('v-mde').textContent = isFinite(r.mdeAtMax) ? pct(r.mdeAtMax) : 'none';
+    var len = 'Finding a ' + lift + '% lift takes ' + (r.weeks < 1 ? 'under a week' : (r.weeks > 52 ? weeksStr(r.weeks) : 'about ' + weeksStr(r.weeks))) + ' at your traffic. ';
+    if (r.bucket === 'run'){
+      $('v-title').textContent = 'Run it.';
+      $('v-body').textContent = len + (r.weeks < C.MIN_WEEKS ? 'Run it for two full weeks anyway. People buy differently on a Tuesday than on a Saturday. ' : '') + 'Pick the end date before you start, and look at the result once, at the end.';
+    } else if (r.bucket === 'big_only'){
+      $('v-title').textContent = 'Run it, but only on big changes.';
+      $('v-body').textContent = len + 'In ' + W + ' weeks you can only find a lift of ' + mde + ' or more. Test bold changes, like a new offer, price or layout, and ship the small tweaks without a test.';
+    } else {
+      $('v-title').textContent = "Don't A/B test this yet.";
+      $('v-body').textContent = len + 'Even in ' + W + ' weeks you could only find a lift of ' + mde + ' or more, and few changes move a number that much. See what to do instead, below.';
+    }
+    clearTimeout(timer); timer = setTimeout(function(){ log(r.bucket); }, 1500);
+  }
+  function log(bucket){
+    if (sent[bucket] || location.hostname !== 'slopeandsignal.com') return;
+    sent[bucket] = 1;
+    try {
+      sid = sid || ((window.crypto && crypto.randomUUID) ? crypto.randomUUID() : null); if (!sid) return;
+      fetch('https://cdbaztbdvjnfwoqofwem.supabase.co/rest/v1/ss_events', { method:'POST', keepalive:true,
+        headers:{ 'apikey':'sb_publishable_gw7J93HIngfCrAhiREykXw_3fKfpURd', 'Content-Type':'application/json', 'Prefer':'return=minimal' },
+        body: JSON.stringify({ session_id:sid, event:'tool_use', props:{ tool:'ab_calc', verdict:bucket, referrer:(document.referrer||'').slice(0,300) || null }, page:(location.pathname + location.search).slice(0,300) }) }).catch(function(){});
+    } catch(e){}
+  }
+  ['weekly','rate','lift','alpha','power','sides'].forEach(function(id){ $(id).addEventListener('input', update); });
+  $('calc').addEventListener('submit', function(e){ e.preventDefault(); update(); });
+  update(); clearTimeout(timer);
+})();
+</script>
+</body>
+</html>

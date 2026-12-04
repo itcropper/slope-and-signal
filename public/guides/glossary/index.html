@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Growth glossary: A/B testing and growth terms, plainly | Slope &amp; Signal</title>
+<meta name="description" content="Plain definitions of growth and A/B testing terms, from activation rate to sample ratio mismatch, each with what it means for a small team.">
+<link rel="canonical" href="https://slopeandsignal.com/guides/glossary/">
+<meta name="theme-color" content="#0f1013">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Slope &amp; Signal">
+<meta property="og:title" content="Growth glossary">
+<meta property="og:description" content="Plain definitions of growth and A/B testing terms, from activation rate to sample ratio mismatch, each with what it means for a small team.">
+<meta property="og:url" content="https://slopeandsignal.com/guides/glossary/">
+<meta property="og:image" content="https://slopeandsignal.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Slope &amp; Signal wordmark">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://slopeandsignal.com/og.png">
+<link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<!-- FONTS-START -->
+<style>
+@font-face{font-family:'Archivo';font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(/fonts/archivo-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Archivo';font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(/fonts/archivo-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+</style>
+<!-- FONTS-END -->
+<style>
+:root{--bg:#eceef1;--card:#f7f8fa;--ink:#0f1013;--mut:#5b616e;--hot:#ff4d2e;--hot-text:#c2331a;--line:#c9cdd4}
+*{box-sizing:border-box}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.55}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.g{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1280px;margin:0 auto;width:100%}
+.col{max-width:860px;margin:0 auto;width:100%}
+.top{padding-top:18px;padding-bottom:18px;border-bottom:2px solid var(--ink)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:15px;gap:16px}
+.top a{text-decoration:none}
+.top nav{display:flex;gap:20px}
+.amp{color:var(--hot)}
+.label{display:inline-block;margin:48px 0 18px;padding:6px 12px;border:2px solid var(--hot);border-radius:999px;color:var(--hot-text);font-weight:700;font-size:14px;letter-spacing:.02em}
+h1{font-size:clamp(40px,7vw,84px);line-height:.95;margin:0 0 20px;font-weight:900;font-variation-settings:"wdth" 75;text-transform:uppercase;letter-spacing:-.01em}
+h1 small{display:block;font-size:.42em;line-height:1.1;margin-top:10px;color:var(--mut);letter-spacing:0}
+.lede{font-size:20px;margin:0 0 28px;max-width:52ch}
+h2{font-size:clamp(26px,3.6vw,36px);line-height:1.05;margin:0 0 6px;font-weight:900;font-variation-settings:"wdth" 80;text-transform:uppercase}
+h3{font-size:18px;margin:26px 0 8px}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:0 0 6px}
+section{padding:44px 0;border-top:2px solid var(--ink)}
+section > p, section li{max-width:68ch}
+p{margin:0 0 14px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:0 0 40px;border:2px solid var(--ink);background:var(--card)}
+.facts div{padding:14px 16px;border-bottom:1px solid var(--line)}
+.facts div:nth-child(odd){border-right:1px solid var(--line)}
+.facts div:nth-last-child(-n+2){border-bottom:0}
+.facts dt{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.facts dd{margin:2px 0 0;font-weight:600}
+.frame{background:var(--ink);color:var(--bg);border-radius:14px;padding:20px 22px 8px;margin:0 0 40px;font-size:17px}
+.frame p{margin:0 0 12px}
+.frame strong{color:#fff}
+.memo-k{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:0 0 8px}
+.big{font-size:22px;font-weight:700;line-height:1.35;margin:0 0 14px;max-width:46ch}
+.tbl{overflow-x:auto;margin:18px 0 8px;border:2px solid var(--ink);background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:16px}
+caption{caption-side:bottom;text-align:left;font-size:14px;color:var(--mut);padding:10px 14px}
+th,td{padding:10px 14px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+thead th{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);border-bottom:2px solid var(--ink)}
+.note{font-size:15px;color:var(--mut)}
+ol.leaks,ul.plain{padding-left:22px;margin:10px 0 0}
+ol.leaks li,ul.plain li{margin:0 0 10px}
+.cta{padding:56px 0 64px;border-top:2px solid var(--ink)}
+.cta h2{margin-bottom:12px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.btn{display:inline-block;padding:14px 22px;border-radius:999px;text-decoration:none;font-weight:700;border:2px solid var(--ink);transition:background-color .2s,color .2s}
+.btn.hot{background:var(--hot);border-color:var(--hot);color:var(--ink)}
+.btn:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+footer{border-top:2px solid var(--ink);padding-top:18px;padding-bottom:18px;font-size:14px;color:var(--mut)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:640px){
+  .facts{grid-template-columns:1fr}
+  .facts div:nth-child(odd){border-right:0}
+  .facts div:nth-last-child(2){border-bottom:1px solid var(--line)}
+  .top nav a:first-child{display:none}
+}
+
+.related{display:flex;flex-wrap:wrap;gap:8px 18px;margin:8px 0 0;padding:0;list-style:none}
+.related a{font-weight:600;text-underline-offset:3px}
+.related a:hover{color:var(--hot-text)}
+.byline{font-size:15px;color:var(--mut);margin:-8px 0 26px}
+.byline a{text-underline-offset:3px}
+.toc{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 10px;padding:0;list-style:none;font-size:15px}
+.toc a{text-underline-offset:3px}
+dl.gl{margin:0}
+dl.gl > div{padding:22px 0;border-top:1px solid var(--line)}
+dl.gl > div:first-child{border-top:0;padding-top:6px}
+dl.gl dt{font-size:22px;font-weight:800;margin:0 0 6px}
+dl.gl dd{margin:0;max-width:68ch}
+dl.gl dd p{margin:0 0 8px}
+dl.gl .small{color:var(--mut);font-size:16px}
+dl.gl a{text-underline-offset:3px}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"DefinedTermSet","@id":"https://slopeandsignal.com/guides/glossary/#terms","name":"Growth glossary","url":"https://slopeandsignal.com/guides/glossary/","author":{"@type":"Person","@id":"https://slopeandsignal.com/#ian","name":"Ian","url":"https://slopeandsignal.com/#about"},"publisher":{"@id":"https://slopeandsignal.com/#business"},"dateModified":"2026-12-04","hasDefinedTerm":[{"@type":"DefinedTerm","@id":"https://slopeandsignal.com/guides/glossary/#ab-test","name":"A/B test","description":"Showing two versions of a page or flow to randomly split groups of people and comparing how each group behaves. Random assignment is what lets you say the change caused the difference.","inDefinedTermSet":"https://slopeandsignal.com/guides/glossary/#terms"},{"@type":"DefinedTerm","@id":"https://slopeandsignal.com/guides/glossary/#activation-rate","name":"Activation rate","description":"The share of new signups who reach the first moment where the product is actually useful to them, like sending a first invoice or finishing a first workout plan. It matters more than signups because it predicts who sticks around.","inDefinedTermSet":"https://slopeandsignal.com/guides/glossary/#terms"},{"@type":"DefinedTerm","@id":"https://slopeandsignal.com/guides/glossary/#aha-moment","name":"Aha moment","description":"The point where a new user first gets the value your product promises. Activation is usually defined as reaching it.","inDefinedTermSet":"https://slopeandsignal.com/guides/glossary/#terms"},{"@type":"DefinedTerm","@id":"https://slopeandsignal.com/guides/glossary/#attribution","name":"Attribution","description":"Deciding which channel or campaign gets credit for a sale or signup. Every model, like last click or first touch, is a simplification.","inDefinedTermSet":"https://slopeandsignal.com/guides/glossary/#terms"},{"@type":"DefinedTerm","@id":"https://slopeandsignal.com/guides/glossary/#average-order-value","name":"Average order value (AOV)","description":"Revenue divided by number of orders. Free shipping thresholds and bundles mainly move this number.","inDefinedTermSet":"https://slopeandsignal.com/guides/glossary/#terms"},{"@type":"DefinedTerm","@id":"https://slopeandsignal.com/guides/glossary/#churn","name":"Churn","description":"The share of customers or subscribers who leave in a period. Churn and retention are two sides of the same number.","inDefinedTermSet":"https://slopeandsignal.com/guides/glossary/#terms"},{"@type":"DefinedTerm","@id":"https://slopeandsignal.com/guides/glossary/#cohort-retention","name":"Cohort retention","description":"Grouping customers by when they started, then tracking what share of each group is still active or buying in later weeks or months. It shows whether retention is getting better over time, which an overall average hides.","inDefinedTermSet":"https://slopeandsignal.com/guides/glossary/#terms"},{"@type":"DefinedTerm","@id":"https://slopeandsignal.com/guides/glossary/#conversion-rate","name":"Conversion rate","description":"The share of people who do the thing you want, such as buy or sign up, out of everyone who could have. Always say what it's out of: visitors, sessions or people who reached the step.","inDefinedTermSet":"https://slopeandsignal.com/guides/glossary/#terms"},{"@type":"DefinedTerm","@id":"https://slopeandsignal.com/guides/glossary/#funnel","name":"Funnel","description":"The steps people go through from first visit to the outcome you care about, with a count at each step. The gaps between steps show where people give up.","inDefinedTermSet":"https://slopeandsignal.com/guides/glossary/#terms"},{"@type":"DefinedTerm","@id":"https://slopeandsignal.com/guides/glossary/#guardrail-metric","name":"Guardrail metric","description":"A number that must not get worse while you try to improve another one. A test that lifts signups but raises refunds can still be a loss.","inDefinedTermSet":"https://slopeandsignal.com/guides/glossary/#terms"},{"@type":"DefinedTerm","@id":"https://slopeandsignal.com/guides/glossary/#minimum-detectable-effect","name":"Minimum detectable effect (MDE)","description":"The smallest change a test is set up to catch reliably. Smaller effects need far more traffic: halving the MDE roughly quadruples the sample size.","inDefinedTermSet":"https://slopeandsignal.com/guides/glossary/#terms"},{"@type":"DefinedTerm","@id":"https://slopeandsignal.com/guides/glossary/#north-star-metric","name":"North star metric","description":"One number the whole team agrees best reflects the value customers get, and that tends to lead revenue. Examples are orders a month or active teams a week.","inDefinedTermSet":"https://slopeandsignal.com/guides/glossary/#terms"},{"@type":"DefinedTerm","@id":"https://slopeandsignal.com/guides/glossary/#peeking","name":"Peeking","description":"Checking a test's result again and again and stopping the moment it looks significant. It makes false winners much more likely than the confidence level suggests.","inDefinedTermSet":"https://slopeandsignal.com/guides/glossary/#terms"},{"@type":"DefinedTerm","@id":"https://slopeandsignal.com/guides/glossary/#revenue-per-visitor","name":"Revenue per visitor (RPV)","description":"Total revenue divided by visitors. It combines conversion rate and order size, so a change that gets more orders but smaller ones shows up honestly.","inDefinedTermSet":"https://slopeandsignal.com/guides/glossary/#terms"},{"@type":"DefinedTerm","@id":"https://slopeandsignal.com/guides/glossary/#sample-ratio-mismatch","name":"Sample ratio mismatch (SRM)","description":"When a test meant to split traffic 50/50 ends up noticeably uneven, like 52/48 on a large sample. It means something in the setup is broken, and the result can't be trusted.","inDefinedTermSet":"https://slopeandsignal.com/guides/glossary/#terms"},{"@type":"DefinedTerm","@id":"https://slopeandsignal.com/guides/glossary/#sample-size","name":"Sample size","description":"How many people need to see each version before you can trust the result. It depends on your conversion rate, the effect you want to catch, and your confidence and power settings.","inDefinedTermSet":"https://slopeandsignal.com/guides/glossary/#terms"},{"@type":"DefinedTerm","@id":"https://slopeandsignal.com/guides/glossary/#statistical-power","name":"Statistical power","description":"The chance a test catches a real effect of the size you care about. At 80% power, a real lift of that size still goes unnoticed one time in five.","inDefinedTermSet":"https://slopeandsignal.com/guides/glossary/#terms"},{"@type":"DefinedTerm","@id":"https://slopeandsignal.com/guides/glossary/#statistical-significance","name":"Statistical significance","description":"How unlikely your test result would be if the change made no real difference. At 95% confidence you accept a 1 in 20 chance of calling a winner that isn't one.","inDefinedTermSet":"https://slopeandsignal.com/guides/glossary/#terms"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://slopeandsignal.com/"},{"@type":"ListItem","position":2,"name":"Growth glossary","item":"https://slopeandsignal.com/guides/glossary/"}]}]}
+</script>
+</head>
+<body>
+<header class="top g"><div class="wrap"><a href="/">Slope <span class="amp">&amp;</span> Signal</a><nav><a href="/#price">Price</a><a href="/growth-check/?src=glossary">Free checkup</a></nav></div></header>
+
+<main class="g"><div class="col">
+  <p class="label">Guide</p>
+  <h1>Growth glossary<small>Plain definitions for stores and startups</small></h1>
+  <p class="byline">By <a href="/#about">Ian</a>, Slope &amp; Signal. Updated <time datetime="2026-12-04">December 4, 2026</time>.</p>
+  <p class="lede">The terms that come up in growth audits and A/B testing, each with what it means for a small team. Slope &amp; Signal does growth audits for online stores and software startups.</p>
+  <ul class="toc"><li><a href="#ab-test">A/B test</a></li><li><a href="#activation-rate">Activation rate</a></li><li><a href="#aha-moment">Aha moment</a></li><li><a href="#attribution">Attribution</a></li><li><a href="#average-order-value">Average order value (AOV)</a></li><li><a href="#churn">Churn</a></li><li><a href="#cohort-retention">Cohort retention</a></li><li><a href="#conversion-rate">Conversion rate</a></li><li><a href="#funnel">Funnel</a></li><li><a href="#guardrail-metric">Guardrail metric</a></li><li><a href="#minimum-detectable-effect">Minimum detectable effect (MDE)</a></li><li><a href="#north-star-metric">North star metric</a></li><li><a href="#peeking">Peeking</a></li><li><a href="#revenue-per-visitor">Revenue per visitor (RPV)</a></li><li><a href="#sample-ratio-mismatch">Sample ratio mismatch (SRM)</a></li><li><a href="#sample-size">Sample size</a></li><li><a href="#statistical-power">Statistical power</a></li><li><a href="#statistical-significance">Statistical significance</a></li></ul>
+  <section id="terms" aria-label="Terms">
+  <dl class="gl">
+    <div id="ab-test"><dt>A/B test</dt><dd><p>Showing two versions of a page or flow to randomly split groups of people and comparing how each group behaves. Random assignment is what lets you say the change caused the difference.</p><p class="small">For a small team: only worth it when you have the traffic. Check with the <a href="/tools/ab-test-calculator/">calculator</a> first.</p></dd></div>
+    <div id="activation-rate"><dt>Activation rate</dt><dd><p>The share of new signups who reach the first moment where the product is actually useful to them, like sending a first invoice or finishing a first workout plan. It matters more than signups because it predicts who sticks around.</p><p class="small">For a small team: pick one action that marks it, and measure how many new users do it in their first week.</p></dd></div>
+    <div id="aha-moment"><dt>Aha moment</dt><dd><p>The point where a new user first gets the value your product promises. Activation is usually defined as reaching it.</p><p class="small">For a small team: find it by comparing what retained users did early on with what churned users did.</p></dd></div>
+    <div id="attribution"><dt>Attribution</dt><dd><p>Deciding which channel or campaign gets credit for a sale or signup. Every model, like last click or first touch, is a simplification.</p><p class="small">For a small team: tag every link with UTM parameters and judge channels on trends, not exact credit.</p></dd></div>
+    <div id="average-order-value"><dt>Average order value (AOV)</dt><dd><p>Revenue divided by number of orders. Free shipping thresholds and bundles mainly move this number.</p><p class="small">For a small team: set a free shipping threshold a little above your current AOV, and watch both AOV and conversion.</p></dd></div>
+    <div id="churn"><dt>Churn</dt><dd><p>The share of customers or subscribers who leave in a period. Churn and retention are two sides of the same number.</p><p class="small">For a small team: ask everyone who cancels one question about why. The answers are worth more than the rate.</p></dd></div>
+    <div id="cohort-retention"><dt>Cohort retention</dt><dd><p>Grouping customers by when they started, then tracking what share of each group is still active or buying in later weeks or months. It shows whether retention is getting better over time, which an overall average hides.</p><p class="small">For a small team: a monthly cohort table in a spreadsheet is enough to start.</p></dd></div>
+    <div id="conversion-rate"><dt>Conversion rate</dt><dd><p>The share of people who do the thing you want, such as buy or sign up, out of everyone who could have. Always say what it's out of: visitors, sessions or people who reached the step.</p><p class="small">For a small team: track it per step and per device, not as one site-wide number.</p></dd></div>
+    <div id="funnel"><dt>Funnel</dt><dd><p>The steps people go through from first visit to the outcome you care about, with a count at each step. The gaps between steps show where people give up.</p><p class="small">For a small team: four or five steps is plenty. Fix the biggest gap in people and dollars first.</p></dd></div>
+    <div id="guardrail-metric"><dt>Guardrail metric</dt><dd><p>A number that must not get worse while you try to improve another one. A test that lifts signups but raises refunds can still be a loss.</p><p class="small">For a small team: one or two guardrails per test, usually revenue per visitor and something about quality.</p></dd></div>
+    <div id="minimum-detectable-effect"><dt>Minimum detectable effect (MDE)</dt><dd><p>The smallest change a test is set up to catch reliably. Smaller effects need far more traffic: halving the MDE roughly quadruples the sample size.</p><p class="small">For a small team: set it to the smallest lift worth the effort of shipping, not the smallest you can imagine.</p></dd></div>
+    <div id="north-star-metric"><dt>North star metric</dt><dd><p>One number the whole team agrees best reflects the value customers get, and that tends to lead revenue. Examples are orders a month or active teams a week.</p><p class="small">For a small team: pick it, write it down, and check every project against it.</p></dd></div>
+    <div id="peeking"><dt>Peeking</dt><dd><p>Checking a test's result again and again and stopping the moment it looks significant. It makes false winners much more likely than the confidence level suggests.</p><p class="small">For a small team: pick the end date up front and look once, or use a method built for checking early.</p></dd></div>
+    <div id="revenue-per-visitor"><dt>Revenue per visitor (RPV)</dt><dd><p>Total revenue divided by visitors. It combines conversion rate and order size, so a change that gets more orders but smaller ones shows up honestly.</p><p class="small">For a small team: a good main metric or guardrail for store tests.</p></dd></div>
+    <div id="sample-ratio-mismatch"><dt>Sample ratio mismatch (SRM)</dt><dd><p>When a test meant to split traffic 50/50 ends up noticeably uneven, like 52/48 on a large sample. It means something in the setup is broken, and the result can't be trusted.</p><p class="small">For a small team: check the split before reading any result.</p></dd></div>
+    <div id="sample-size"><dt>Sample size</dt><dd><p>How many people need to see each version before you can trust the result. It depends on your conversion rate, the effect you want to catch, and your confidence and power settings.</p><p class="small">For a small team: count conversions, not visitors. About 1,600 conversions per version catches a 10% lift.</p></dd></div>
+    <div id="statistical-power"><dt>Statistical power</dt><dd><p>The chance a test catches a real effect of the size you care about. At 80% power, a real lift of that size still goes unnoticed one time in five.</p><p class="small">For a small team: low power is the usual reason tests "find nothing." It often means too little traffic.</p></dd></div>
+    <div id="statistical-significance"><dt>Statistical significance</dt><dd><p>How unlikely your test result would be if the change made no real difference. At 95% confidence you accept a 1 in 20 chance of calling a winner that isn't one.</p><p class="small">For a small team: decide the threshold before the test starts, and don't change it afterward.</p></dd></div>
+  </dl>
+  </section>
+  <section id="more" aria-labelledby="more-h">
+    <p class="kicker">Keep reading</p>
+    <h2 id="more-h">Guides</h2>
+    <ul class="related">
+      <li><a href="/guides/what-is-a-growth-audit/">What is a growth audit?</a></li>
+      <li><a href="/guides/growth-audit-cost/">How much does a growth audit cost?</a></li>
+      <li><a href="/guides/growth-audit-vs-cro-agency-vs-fractional/">Audit vs. CRO agency vs. fractional lead</a></li>
+      <li><a href="/guides/enough-traffic-to-ab-test/">Do I have enough traffic to A/B test?</a></li>
+    </ul>
+  </section>
+</div></main>
+
+<div class="g"><div class="col cta">
+  <h2>Know the words, not sure what to fix?</h2>
+  <p>The free checkup takes two minutes and points at the areas worth looking at first.</p>
+  <div class="btns"><a class="btn hot" href="/growth-check/?src=glossary">Take the free checkup</a><a class="btn" href="/#contact">Get in touch</a></div>
+</div></div>
+
+<footer class="g"><div class="wrap"><span>© 2026 Slope &amp; Signal</span><span>Growth audits for stores and startups</span></div></footer>
+<script>
+(function(){
+  if (location.hostname !== 'slopeandsignal.com') return;
+  try {
+    var id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : null; if (!id) return;
+    var q = new URLSearchParams(location.search), utm = {};
+    ['src','utm_source','utm_medium','utm_campaign'].forEach(function(k){ var v = q.get(k); if (v) utm[k] = v.slice(0,80); });
+    fetch('https://cdbaztbdvjnfwoqofwem.supabase.co/rest/v1/ss_events', { method:'POST', keepalive:true,
+      headers:{ 'apikey':'sb_publishable_gw7J93HIngfCrAhiREykXw_3fKfpURd', 'Content-Type':'application/json', 'Prefer':'return=minimal' },
+      body: JSON.stringify({ session_id:id, event:'guide_view', props:{ utm:utm, referrer:(document.referrer||'').slice(0,300) || null }, page:(location.pathname + location.search).slice(0,300) }) }).catch(function(){});
+  } catch(e){}
+})();
+</script>
+</body>
+</html>

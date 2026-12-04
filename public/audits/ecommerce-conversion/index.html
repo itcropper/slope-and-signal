@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ecommerce conversion audit: product page, cart and checkout | Slope &amp; Signal</title>
+<meta name="description" content="Ecommerce conversion audit: product pages, cart and checkout checked the way a phone shopper sees them, with fixes ranked by likely revenue.">
+<link rel="canonical" href="https://slopeandsignal.com/audits/ecommerce-conversion/">
+<meta name="theme-color" content="#0f1013">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Slope &amp; Signal">
+<meta property="og:title" content="Ecommerce conversion audit: product page, cart and checkout">
+<meta property="og:description" content="A Slope &amp; Signal ecommerce conversion audit looks at your product pages, cart and checkout the way a shopper sees them, mostly on a phone, and ranks what to fix by how much money it is likely to bring back.">
+<meta property="og:url" content="https://slopeandsignal.com/audits/ecommerce-conversion/">
+<meta property="og:image" content="https://slopeandsignal.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Slope &amp; Signal wordmark">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://slopeandsignal.com/og.png">
+<link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<!-- FONTS-START -->
+<style>
+@font-face{font-family:'Archivo';font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(/fonts/archivo-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Archivo';font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(/fonts/archivo-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+</style>
+<!-- FONTS-END -->
+<style>
+:root{--bg:#eceef1;--card:#f7f8fa;--ink:#0f1013;--mut:#5b616e;--hot:#ff4d2e;--hot-text:#c2331a;--line:#c9cdd4}
+*{box-sizing:border-box}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.55}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.g{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1280px;margin:0 auto;width:100%}
+.col{max-width:860px;margin:0 auto;width:100%}
+.top{padding-top:18px;padding-bottom:18px;border-bottom:2px solid var(--ink)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:15px;gap:16px}
+.top a{text-decoration:none}
+.top nav{display:flex;gap:20px}
+.amp{color:var(--hot)}
+.label{display:inline-block;margin:48px 0 18px;padding:6px 12px;border:2px solid var(--hot);border-radius:999px;color:var(--hot-text);font-weight:700;font-size:14px;letter-spacing:.02em}
+h1{font-size:clamp(40px,7vw,84px);line-height:.95;margin:0 0 20px;font-weight:900;font-variation-settings:"wdth" 75;text-transform:uppercase;letter-spacing:-.01em}
+h1 small{display:block;font-size:.42em;line-height:1.1;margin-top:10px;color:var(--mut);letter-spacing:0}
+.lede{font-size:20px;margin:0 0 28px;max-width:52ch}
+h2{font-size:clamp(26px,3.6vw,36px);line-height:1.05;margin:0 0 6px;font-weight:900;font-variation-settings:"wdth" 80;text-transform:uppercase}
+h3{font-size:18px;margin:26px 0 8px}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:0 0 6px}
+section{padding:44px 0;border-top:2px solid var(--ink)}
+section > p, section li{max-width:68ch}
+p{margin:0 0 14px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:0 0 40px;border:2px solid var(--ink);background:var(--card)}
+.facts div{padding:14px 16px;border-bottom:1px solid var(--line)}
+.facts div:nth-child(odd){border-right:1px solid var(--line)}
+.facts div:nth-last-child(-n+2){border-bottom:0}
+.facts dt{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.facts dd{margin:2px 0 0;font-weight:600}
+.frame{background:var(--ink);color:var(--bg);border-radius:14px;padding:20px 22px 8px;margin:0 0 40px;font-size:17px}
+.frame p{margin:0 0 12px}
+.frame strong{color:#fff}
+.memo-k{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:0 0 8px}
+.big{font-size:22px;font-weight:700;line-height:1.35;margin:0 0 14px;max-width:46ch}
+.tbl{overflow-x:auto;margin:18px 0 8px;border:2px solid var(--ink);background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:16px}
+caption{caption-side:bottom;text-align:left;font-size:14px;color:var(--mut);padding:10px 14px}
+th,td{padding:10px 14px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+thead th{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);border-bottom:2px solid var(--ink)}
+.note{font-size:15px;color:var(--mut)}
+ol.leaks,ul.plain{padding-left:22px;margin:10px 0 0}
+ol.leaks li,ul.plain li{margin:0 0 10px}
+.cta{padding:56px 0 64px;border-top:2px solid var(--ink)}
+.cta h2{margin-bottom:12px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.btn{display:inline-block;padding:14px 22px;border-radius:999px;text-decoration:none;font-weight:700;border:2px solid var(--ink);transition:background-color .2s,color .2s}
+.btn.hot{background:var(--hot);border-color:var(--hot);color:var(--ink)}
+.btn:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+footer{border-top:2px solid var(--ink);padding-top:18px;padding-bottom:18px;font-size:14px;color:var(--mut)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:640px){
+  .facts{grid-template-columns:1fr}
+  .facts div:nth-child(odd){border-right:0}
+  .facts div:nth-last-child(2){border-bottom:1px solid var(--line)}
+  .top nav a:first-child{display:none}
+}
+
+.related{display:flex;flex-wrap:wrap;gap:8px 18px;margin:8px 0 0;padding:0;list-style:none}
+.related a{font-weight:600;text-underline-offset:3px}
+.related a:hover{color:var(--hot-text)}
+.byline{font-size:15px;color:var(--mut);margin:-8px 0 26px}
+.byline a{text-underline-offset:3px}
+ol.checks{padding-left:24px;margin:14px 0 0}
+ol.checks li{margin:0 0 10px;padding-left:4px}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:2px solid var(--ink);background:var(--card);margin:14px 0 12px}
+.plans div{padding:14px 16px;border-bottom:1px solid var(--line)}
+.plans div:nth-child(odd){border-right:1px solid var(--line)}
+.plans div:nth-last-child(-n+2){border-bottom:0}
+.plans b{display:block;font-size:20px}
+.plans span{font-size:15px;color:var(--mut)}
+@media (max-width:640px){.plans{grid-template-columns:1fr}.plans div:nth-child(odd){border-right:0}.plans div:nth-last-child(2){border-bottom:1px solid var(--line)}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Service","@id":"https://slopeandsignal.com/audits/ecommerce-conversion/#service","name":"Ecommerce conversion audit","serviceType":"Ecommerce conversion audit","description":"A Slope & Signal ecommerce conversion audit looks at your product pages, cart and checkout the way a shopper sees them, mostly on a phone, and ranks what to fix by how much money it is likely to bring back.","url":"https://slopeandsignal.com/audits/ecommerce-conversion/","provider":{"@id":"https://slopeandsignal.com/#business"},"areaServed":"Worldwide","offers":{"@type":"AggregateOffer","priceCurrency":"USD","lowPrice":"250","highPrice":"2500","offerCount":"4"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://slopeandsignal.com/"},{"@type":"ListItem","position":2,"name":"Ecommerce conversion audit","item":"https://slopeandsignal.com/audits/ecommerce-conversion/"}]}]}
+</script>
+</head>
+<body>
+<header class="top g"><div class="wrap"><a href="/">Slope <span class="amp">&amp;</span> Signal</a><nav><a href="/#price">Price</a><a href="/growth-check/?src=audit-ecommerce-conversion">Free checkup</a></nav></div></header>
+
+<main class="g"><div class="col">
+  <p class="label">Audit module</p>
+  <h1>Ecommerce conversion audit for online stores</h1>
+  <p class="lede">A Slope &amp; Signal ecommerce conversion audit looks at your product pages, cart and checkout the way a shopper sees them, mostly on a phone, and ranks what to fix by how much money it is likely to bring back.</p>
+  <dl class="facts">
+    <div><dt>Who it's for</dt><dd>Online stores on Shopify, WooCommerce or anything else, with steady traffic and an add-to-cart or checkout rate that feels low.</dd></div>
+    <div><dt>How long</dt><dd>Part of a one-week audit, or on its own as a Snapshot</dd></div>
+    <div><dt>From</dt><dd>$250 on its own, or with two other modules for $1,000</dd></div>
+    <div><dt>You need to give</dt><dd>Read access to analytics and your store or billing data</dd></div>
+  </dl>
+
+  <section id="checks" aria-labelledby="checks-h">
+    <p class="kicker">The checklist</p>
+    <h2 id="checks-h">What I check</h2>
+    <ol class="checks">
+      <li>The store as a new customer. I shop it on a phone, arriving from an ad and from a search, before I look at any data.</li>
+      <li>The first screen of a product page on a phone. Can you see the price, the options and Add to cart without scrolling?</li>
+      <li>Shipping cost and delivery time. When does a shopper first find out what they will pay?</li>
+      <li>Size, color and variant pickers, and size charts. Do they work on a phone without losing your place?</li>
+      <li>Reviews, returns and other reasons to trust you. Are they near the moment of doubt or hidden in the footer?</li>
+      <li>The cart. Can people change it easily, and does a promo code box send them off looking for codes?</li>
+      <li>Checkout steps and fields, forced account creation, and guest checkout.</li>
+      <li>Express payment options such as Shop Pay, Apple Pay and PayPal, and where they sit on the page.</li>
+      <li>What happens when something goes wrong: a declined card, an address that won't validate, a sold-out size.</li>
+      <li>Page speed on a mid-range phone, on the product page and in checkout.</li>
+      <li>Add-to-cart, checkout start and order rates by device, compared with your own history.</li>
+      <li>Abandoned cart and browse emails: whether they exist, when they send, and whether they fire.</li>
+    </ol>
+  </section>
+
+  <section id="questions" aria-labelledby="q-h">
+    <p class="kicker">What it answers</p>
+    <h2 id="q-h">Questions this answers</h2>
+    <ul class="plain">
+      <li>Why do phone shoppers buy less than desktop shoppers?</li>
+      <li>Where in checkout do people give up?</li>
+      <li>Which fixes are an afternoon of work, and which need a developer?</li>
+      <li>What is each fix likely to be worth?</li>
+    </ul>
+  </section>
+
+  <section id="deliverable" aria-labelledby="d-h">
+    <p class="kicker">At the end</p>
+    <h2 id="d-h">What you get</h2>
+    <p>A ranked list of fixes for the product page, cart and checkout, each with the effort, who does it, the first move and a rough dollar value. Many of them don't need a test or new software.</p>
+    <p>Every audit also ends with the same thing: a ranked list of next steps, each with an owner, a metric and a first move.</p>
+    <p><a href="/sample/#next-steps">The sample report's ranked list comes from an ecommerce conversion review of a made-up store.</a></p>
+    <p>[[IAN: optional. One sentence about a real ecommerce conversion problem you've found before, with no names. Delete if you'd rather not.]]</p>
+  </section>
+
+  <section id="plans" aria-labelledby="p-h">
+    <p class="kicker">Price</p>
+    <h2 id="p-h">Plans that include it</h2>
+    <div class="plans">
+      <div><b>$250 Snapshot</b><span>This module on its own, written findings and a 30-minute call</span></div>
+      <div><b>$500 Focused audit</b><span>This plus one more module, ranked next steps and a 45-minute readout</span></div>
+      <div><b>$1,000 Full audit</b><span>This plus two more modules and a week of digging</span></div>
+      <div><b>$2,500 Full audit plus a month</b><span>The Full audit, then four weekly check-ins while you ship</span></div>
+    </div>
+    <p class="note">Flat fees, no retainer. <a href="/#price">See every plan</a>.</p>
+    <p class="kicker" style="margin-top:26px">Other modules</p>
+    <ul class="related"><li><a href="/audits/funnel-report/">Funnel report audit</a></li><li><a href="/audits/experimentation-setup/">Experimentation setup audit</a></li><li><a href="/#modules">All ten modules</a></li></ul>
+  </section>
+</div></main>
+
+<div class="g"><div class="col cta">
+  <h2>Not sure this is the module you need?</h2>
+  <p>The free checkup takes two minutes and points at the areas worth looking at first. Or tell me what's going on and I'll tell you which module fits.</p>
+  <div class="btns"><a class="btn hot" href="/growth-check/?src=audit-ecommerce-conversion">Take the free checkup</a><a class="btn" href="/#contact">Get in touch</a></div>
+</div></div>
+
+<footer class="g"><div class="wrap"><span>© 2026 Slope &amp; Signal</span><span>Growth audits for stores and startups</span></div></footer>
+<script>
+(function(){
+  if (location.hostname !== 'slopeandsignal.com') return;
+  try {
+    var id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : null; if (!id) return;
+    var q = new URLSearchParams(location.search), utm = {};
+    ['src','utm_source','utm_medium','utm_campaign'].forEach(function(k){ var v = q.get(k); if (v) utm[k] = v.slice(0,80); });
+    fetch('https://cdbaztbdvjnfwoqofwem.supabase.co/rest/v1/ss_events', { method:'POST', keepalive:true,
+      headers:{ 'apikey':'sb_publishable_gw7J93HIngfCrAhiREykXw_3fKfpURd', 'Content-Type':'application/json', 'Prefer':'return=minimal' },
+      body: JSON.stringify({ session_id:id, event:'audit_view', props:{ utm:utm, referrer:(document.referrer||'').slice(0,300) || null }, page:(location.pathname + location.search).slice(0,300) }) }).catch(function(){});
+  } catch(e){}
+})();
+</script>
+</body>
+</html>
